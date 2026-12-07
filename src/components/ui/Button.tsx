@@ -1,16 +1,17 @@
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes } from 'react';
 import { cn } from '../../utils/cn';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   leftIcon?: React.ReactNode;
+  as?: 'button' | 'a';
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', loading, disabled, children, leftIcon, ...props }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
+  ({ className, variant = 'primary', size = 'md', loading, disabled, children, leftIcon, as = 'button', href, ...props }, ref) => {
+    const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
       primary: 'bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent',
@@ -20,16 +21,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes = {
-      sm: 'px-3 py-1.5 text-sm',
-      md: 'px-5 py-2.5 text-base',
-      lg: 'px-7 py-3 text-lg',
+      sm: 'px-4 py-2 text-sm min-h-[40px]',
+      md: 'px-6 py-2.5 text-base min-h-[48px]',
+      lg: 'px-8 py-3 text-lg min-h-[56px]',
     };
 
+    const Component = as === 'a' ? 'a' : 'button';
+
     return (
-      <button
-        ref={ref}
+      <Component
+        ref={ref as React.Ref<HTMLButtonElement | HTMLAnchorElement>}
         className={cn(baseStyles, variants[variant], sizes[size], className)}
-        disabled={disabled || loading}
+        disabled={as === 'button' ? (disabled || loading) : undefined}
+        href={as === 'a' ? href : undefined}
+        aria-disabled={as === 'button' ? (disabled || loading) : undefined}
         {...props}
       >
         {loading && (
@@ -46,7 +51,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
         {children}
-      </button>
+      </Component>
     );
   }
 );

@@ -19,80 +19,98 @@ const CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN;
 
 const cvData = {
   personalInfo: {
-    name: 'Taras',
+    name: 'Taras Lytvynskyi',
     headline: 'Full Stack Developer & AI Automation Engineer',
-    subtitle: 'Building modern web applications, scalable backend systems and AI-powered products.',
-    email: 'taras@example.com',
+    subtitle: 'Building web applications, backend systems, and AI products.',
+    email: 'lytvynskyi.t@gmail.com',
     location: 'Remote',
     availability: 'Open to opportunities',
     socialLinks: [
-      { platform: 'github', url: 'https://github.com/taras', label: 'GitHub', ariaLabel: 'View GitHub profile' },
-      { platform: 'linkedin', url: 'https://linkedin.com/in/taras', label: 'LinkedIn', ariaLabel: 'View LinkedIn profile' },
-      { platform: 'fiverr', url: 'https://fiverr.com/taras', label: 'Fiverr', ariaLabel: 'View Fiverr profile' },
+      { platform: 'github', url: 'https://github.com/tinkltos', label: 'GitHub', ariaLabel: 'View GitHub profile' },
+      { platform: 'linkedin', url: 'https://www.linkedin.com/in/tinkltos/', label: 'LinkedIn', ariaLabel: 'View LinkedIn profile' },
+      { platform: 'fiverr', url: 'https://www.fiverr.com/s/mmzAqNN', label: 'Fiverr', ariaLabel: 'View Fiverr profile' },
     ],
   },
-  summary: 'Full Stack Developer & AI Automation Engineer with 7+ years of experience building production-grade web applications, scalable backend systems, and AI-powered automation solutions. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Proven track record of delivering complex projects from architecture to deployment, optimizing performance, and leading technical initiatives.',
+  summary: 'Full Stack Developer & AI Automation Engineer with 5+ years of experience building production web applications, backend systems, and AI automation. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Track record of delivering complex projects from architecture to deployment.',
   experience: [
     {
       id: 'exp-1',
-      role: 'Senior Full Stack Developer',
-      company: '[Company Name]',
+      role: 'Frontend to Full Stack Developer',
+      company: 'Sport Life CRM',
       location: 'Remote',
       type: 'full-time',
       startDate: '2022-01',
       endDate: '2024-12',
       current: false,
-      description: 'Led full-stack development of web applications and backend services. Architected scalable APIs, implemented CI/CD pipelines, and mentored junior developers.',
+      description: 'CRM development, transition from frontend to full-stack tasks.',
       achievements: [
-        'Reduced API response times by 40% through query optimization and caching',
-        'Implemented automated testing pipeline achieving 85% coverage',
-        'Migrated legacy monolith to modular microservices architecture',
-        'Delivered 10+ production features with zero critical bugs',
+        'Architected and developed full-stack CRM using React/Angular frontend with Node.js/NestJS backend',
+        'Designed REST APIs, implemented PostgreSQL/MongoDB data models',
+        'Built authentication, role-based access, and real-time notifications',
+        'Transitioned from frontend to full-stack development',
       ],
-      technologies: ['React', 'Node.js', 'NestJS', 'PostgreSQL', 'Docker', 'AWS', 'TypeScript'],
+      technologies: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
     },
     {
       id: 'exp-2',
-      role: 'Full Stack Developer',
-      company: '[Company Name]',
+      role: 'Full Stack & Backend Engineering',
+      company: 'Software development',
       location: 'Remote',
       type: 'full-time',
       startDate: '2020-03',
       endDate: '2021-12',
       current: false,
-      description: 'Developed and maintained client-facing web applications and internal tools. Collaborated with product and design teams to deliver user-centric features.',
+      description: 'Node.js, NestJS, React, Angular, databases, REST APIs.',
       achievements: [
-        'Built real-time collaboration features using WebSockets',
-        'Implemented comprehensive design system adopted across 5 projects',
-        'Automated deployment processes reducing release time by 60%',
+        'Developed scalable backend services with Node.js and NestJS',
+        'Built React and Angular frontend applications',
+        'Designed and implemented REST APIs',
+        'Worked with PostgreSQL, MongoDB, and Redis databases',
       ],
-      technologies: ['React', 'Angular', 'TypeScript', 'Express.js', 'MongoDB', 'Redis'],
+      technologies: ['Node.js', 'NestJS', 'Express.js', 'React', 'Angular', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'TypeScript'],
     },
     {
       id: 'exp-3',
-      role: 'Freelance Developer',
-      company: 'Self-employed',
+      role: 'AI & Product Engineering',
+      company: 'Independent projects',
       location: 'Remote',
       type: 'freelance',
-      startDate: '2018-01',
-      endDate: '2020-02',
-      current: false,
-      description: 'Delivered custom web solutions for international clients. Managed full project lifecycle from requirements gathering to deployment and maintenance.',
+      startDate: '2024-01',
+      endDate: undefined,
+      current: true,
+      description: 'NutriBot, AI integrations, automation and Local AI Video Studio.',
       achievements: [
-        'Completed 15+ projects across e-commerce, SaaS, and automation domains',
-        'Maintained 100% client satisfaction rate with repeat engagements',
-        'Built reusable component library accelerating delivery by 30%',
+        'Built NutriBot - AI-powered Telegram nutrition assistant with food recognition',
+        'Developed n8n workflow automation solutions',
+        'Building Local AI Video Studio - privacy-first desktop app with ComfyUI integration',
+        'AI API integrations (OpenAI, LangChain) and Telegram bot development',
       ],
-      technologies: ['React', 'Vue.js', 'Node.js', 'PHP', 'MySQL', 'WordPress'],
+      technologies: ['TypeScript', 'Node.js', 'React', 'Python', 'FastAPI', 'OpenAI API', 'n8n', 'Telegram Bot API', 'ComfyUI', 'SQLite', 'Tauri'],
+    },
+    {
+      id: 'exp-4',
+      role: 'Software Engineering',
+      company: 'Bachelor\'s Degree',
+      location: 'University',
+      type: 'internship',
+      startDate: '2014-09',
+      endDate: '2018-06',
+      current: false,
+      description: 'Education in software engineering.',
+      achievements: [
+        'Focus on software engineering, algorithms, and distributed systems',
+        'Computer Science fundamentals and practical development',
+      ],
+      technologies: ['Java', 'C++', 'Python', 'Algorithms', 'Data Structures', 'Distributed Systems'],
     },
   ],
   education: [
     {
       id: 'edu-1',
       degree: 'Bachelor of Science',
-      field: 'Computer Science',
-      institution: '[University Name]',
-      location: '[City, Country]',
+      field: 'Computer Science / Software Engineering',
+      institution: 'University',
+      location: 'Remote',
       startDate: '2014-09',
       endDate: '2018-06',
       current: false,
@@ -155,45 +173,45 @@ const cvData = {
     {
       id: 'nutribot',
       name: 'NutriBot',
-      tagline: 'AI-powered Telegram nutrition assistant',
-      description: 'A comprehensive nutrition tracking bot with AI food recognition, calorie/macronutrient tracking, and subscription payments via Telegram Stars.',
-      problem: 'Users struggle to accurately track nutrition from meals, especially when eating out or cooking complex dishes. Manual entry is time-consuming and error-prone.',
-      contribution: 'Full-stack development including Telegram Bot API integration, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema design, and Telegram Stars payment integration.',
+      tagline: 'Telegram nutrition assistant with AI food recognition',
+      description: 'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
+      problem: 'Tracking nutrition from meals is tedious and inaccurate, especially when eating out or cooking complex dishes.',
+      contribution: 'Full-stack development: Telegram Bot API, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema, and Telegram Stars payment integration.',
       techStack: ['TypeScript', 'Node.js', 'Telegraf', 'React', 'Telegram Mini Apps', 'OpenAI Vision API', 'n8n', 'PostgreSQL', 'Supabase', 'Telegram Stars API'],
       status: 'completed',
       featured: true,
       images: [],
-      links: [{ type: 'github', url: 'https://github.com/taras/nutribot', label: 'Source Code' }],
+      links: [{ type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Source Code' }],
       startDate: '2024-01',
       endDate: '2024-06',
     },
     {
       id: 'business-crm',
-      name: 'Business CRM',
-      tagline: 'Custom CRM and web application development',
-      description: 'End-to-end business management platform with modular architecture, serving client management, pipeline tracking, and reporting needs.',
-      problem: 'Small to medium businesses need tailored CRM solutions that adapt to their specific workflows without the complexity and cost of enterprise platforms.',
-      contribution: 'Architected and developed full-stack CRM using React/Angular frontend with Node.js/NestJS backend, designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
+      name: 'Sport Life CRM',
+      tagline: 'Custom CRM and web application',
+      description: 'A business management platform with client management, pipeline tracking, and reporting.',
+      problem: 'Small and medium businesses need CRM solutions that fit their workflows without enterprise complexity or cost.',
+      contribution: 'Architected and built full-stack CRM with React/Angular frontend and Node.js/NestJS backend. Designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
       techStack: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
       status: 'completed',
       featured: true,
       images: [],
-      links: [{ type: 'github', url: 'https://github.com/taras/business-crm', label: 'Source Code' }],
+      links: [{ type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Source Code' }],
       startDate: '2023-03',
       endDate: '2023-12',
     },
     {
       id: 'local-ai-video-studio',
       name: 'Local AI Video Studio',
-      tagline: 'Local AI-powered video generation application',
-      description: 'A privacy-first desktop application for AI video generation running entirely locally with ComfyUI integration, workflow management, and media library.',
-      problem: 'Cloud-based AI video generation raises privacy concerns, has recurring costs, and depends on internet connectivity. Local execution solves these but requires complex setup.',
-      contribution: 'Building React frontend with Tauri/Electron, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
+      tagline: 'Local AI video generation desktop app',
+      description: 'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
+      problem: 'Cloud AI video generation has privacy concerns, recurring costs, and requires internet. Local execution solves these but is complex to set up.',
+      contribution: 'Building React frontend with Tauri, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
       techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'ComfyUI', 'SQLite', 'FFmpeg', 'WebSockets', 'Tauri'],
       status: 'in-progress',
       featured: true,
       images: [],
-      links: [{ type: 'github', url: 'https://github.com/taras/local-ai-video-studio', label: 'Source Code' }],
+      links: [{ type: 'github', url: 'https://github.com/tinkltos/local-ai-video-studio', label: 'Source Code' }],
       startDate: '2024-07',
     },
   ],
@@ -239,6 +257,19 @@ async function generateCV() {
     }
   };
 
+  const addSectionTitle = (title) => {
+    y -= 8;
+    addText(title.toUpperCase(), MARGIN, 11, COLORS.accent, fontBold);
+    y -= 4;
+    page.drawLine({
+      start: { x: MARGIN, y },
+      end: { x: PAGE_WIDTH - MARGIN, y },
+      thickness: 1,
+      color: COLORS.border,
+    });
+    y -= 16;
+  };
+
   const wrapText = (text, fontRef, fontSize, maxWidth) => {
     const words = text.split(' ');
     const lines = [];
@@ -262,19 +293,6 @@ async function generateCV() {
       page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
       y = PAGE_HEIGHT - MARGIN;
     }
-  };
-
-  const addSectionTitle = (title) => {
-    y -= 8;
-    addText(title.toUpperCase(), MARGIN, 11, COLORS.accent, fontBold);
-    y -= 4;
-    page.drawLine({
-      start: { x: MARGIN, y },
-      end: { x: PAGE_WIDTH - MARGIN, y },
-      thickness: 1,
-      color: COLORS.border,
-    });
-    y -= 16;
   };
 
   const formatDate = (dateStr) => {
@@ -315,9 +333,9 @@ async function generateCV() {
     checkSpace(80);
     addText(job.role, MARGIN, 12, COLORS.dark, fontBold);
     y -= 2;
-    addText(`${job.company} • ${job.location}`, MARGIN, 10, COLORS.medium, font);
+    addText(`${job.company} - ${job.location}`, MARGIN, 10, COLORS.medium, font);
     y -= 2;
-    const dateRange = `${formatDate(job.startDate)} – ${job.endDate ? formatDate(job.endDate) : 'Present'}`;
+    const dateRange = `${formatDate(job.startDate)} - ${job.endDate ? formatDate(job.endDate) : 'Present'}`;
     addText(dateRange, MARGIN, 9, COLORS.light, font);
     y -= 8;
 
@@ -327,7 +345,7 @@ async function generateCV() {
     if (job.achievements.length > 0) {
       for (const achievement of job.achievements) {
         checkSpace(20);
-        addText('•', MARGIN + 10, 10, COLORS.accent, fontBold);
+        addText('-', MARGIN + 10, 10, COLORS.accent, fontBold);
         addText(achievement, MARGIN + 20, 10, COLORS.dark, font, CONTENT_WIDTH - 20);
         y -= 2;
       }
@@ -358,9 +376,9 @@ async function generateCV() {
     checkSpace(50);
     addText(`${edu.degree} in ${edu.field}`, MARGIN, 11, COLORS.dark, fontBold);
     y -= 2;
-    addText(`${edu.institution} • ${edu.location}`, MARGIN, 10, COLORS.medium, font);
+    addText(`${edu.institution} - ${edu.location}`, MARGIN, 10, COLORS.medium, font);
     y -= 2;
-    const dateRange = `${formatDate(edu.startDate)} – ${edu.endDate ? formatDate(edu.endDate) : 'Present'}`;
+    const dateRange = `${formatDate(edu.startDate)} - ${edu.endDate ? formatDate(edu.endDate) : 'Present'}`;
     addText(dateRange, MARGIN, 9, COLORS.light, font);
     if (edu.description) {
       y -= 6;
@@ -409,7 +427,7 @@ async function generateCV() {
       checkSpace(30);
       addText(cert.name, MARGIN, 10, COLORS.dark, fontBold);
       y -= 2;
-      addText(`${cert.issuer} • ${formatDate(cert.date)}`, MARGIN, 9, COLORS.medium, font);
+      addText(`${cert.issuer} - ${formatDate(cert.date)}`, MARGIN, 9, COLORS.medium, font);
       y -= 8;
     }
   }
@@ -422,12 +440,11 @@ async function generateCV() {
     color: COLORS.border,
   });
   page.drawText(
-    `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} • ${cvData.personalInfo.name} • ${cvData.personalInfo.email}`,
+    `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} - ${cvData.personalInfo.name} - ${cvData.personalInfo.email}`,
     { x: MARGIN, y: MARGIN - 25, size: 8, font, color: COLORS.light }
   );
 
-  const pdfBytes = await pdfDoc.save();
-  return pdfBytes;
+  return pdfDoc.save();
 }
 
 async function main() {

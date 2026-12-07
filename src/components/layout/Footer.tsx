@@ -35,7 +35,7 @@ export function Footer() {
               {personalInfo.socialLinks.map((social) => (
                 <LinkIcon
                   key={social.platform}
-                  platform={social.platform as 'github' | 'linkedin' | 'fiverr' | 'email' | 'website' | 'twitter'}
+                  platform={social.platform as 'github' | 'linkedin' | 'fiverr' | 'email' | 'website'}
                   href={social.url}
                   size="md"
                   aria-label={social.ariaLabel}
@@ -55,7 +55,7 @@ export function Footer() {
                     smooth={true}
                     duration={500}
                     offset={-80}
-                    className="text-text-muted hover:text-accent transition-colors"
+                    className="text-text-muted hover:text-accent transition-colors cursor-pointer"
                     spy={true}
                     activeClass="text-accent"
                   >
@@ -94,7 +94,7 @@ export function Footer() {
             <a href="#privacy" className="hover:text-accent transition-colors">Privacy</a>
             <a href="#terms" className="hover:text-accent transition-colors">Terms</a>
             <span aria-hidden="true">·</span>
-            <span>Built with React, TypeScript, Tailwind CSS & Framer Motion</span>
+            <span>Built with React, TypeScript, Tailwind CSS, Framer Motion</span>
           </div>
         </div>
       </div>

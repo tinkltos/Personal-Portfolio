@@ -22,7 +22,7 @@ export function About() {
           className="section-header"
         >
           <h2 id="about-title" className="section-title">
-            About Me
+            About
           </h2>
           <p className="section-subtitle">
             A brief introduction to my background and what I do.
@@ -42,13 +42,13 @@ export function About() {
                 {cvData.summary}
               </p>
               <p className="text-base text-text-muted leading-relaxed">
-                I specialize in building end-to-end software products — from architecture and API design
-                to polished user interfaces and production deployment. My work spans web applications,
-                backend systems, and AI-powered automation tools that solve real business problems.
+                I build end-to-end software products from architecture and API design
+                to polished interfaces and production deployment. My work spans web applications,
+                backend systems, and AI automation tools that solve real business problems.
               </p>
               <p className="text-base text-text-muted leading-relaxed">
                 Currently focused on AI automation workflows, local-first AI applications, and helping
-                businesses integrate AI capabilities into their existing systems through n8n, custom
+                businesses integrate AI into existing systems through n8n, custom
                 integrations, and Telegram-based products.
               </p>
             </div>

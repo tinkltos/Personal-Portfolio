@@ -282,7 +282,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
           <span className="text-sm text-text-muted">
             {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : 'Present'}
           </span>
-          <span className="text-sm font-medium text-accent">View details →</span>
+          <span className="text-sm font-medium text-accent">View details</span>
         </div>
       </CardContent>
     </Card>

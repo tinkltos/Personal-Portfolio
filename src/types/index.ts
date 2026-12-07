@@ -9,7 +9,7 @@ export interface PersonalInfo {
 }
 
 export interface SocialLink {
-  platform: 'github' | 'linkedin' | 'fiverr' | 'email' | 'twitter';
+  platform: 'github' | 'linkedin' | 'fiverr' | 'email';
   url: string;
   label: string;
   ariaLabel: string;

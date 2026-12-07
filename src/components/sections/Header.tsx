@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { cn } from '../../utils/cn';
 import { LinkIcon } from '../ui/LinkIcon';
+import { Button } from '../ui/Button';
 import { personalInfo } from '../../data/portfolio';
 
 const navigation = [
@@ -52,7 +53,7 @@ export function Header() {
                 smooth={true}
                 duration={500}
                 offset={-80}
-                className="text-sm font-medium text-text-muted hover:text-text transition-colors"
+                className="text-sm font-medium text-text-muted hover:text-text transition-colors cursor-pointer"
                 spy={true}
                 activeClass="text-accent"
               >
@@ -69,9 +70,15 @@ export function Header() {
                   aria-label={social.ariaLabel}
                 />
               ))}
-              <a href="#contact" className="px-4 py-2.5 rounded-lg bg-accent text-white font-medium text-sm hover:bg-accent-hover transition-colors">
+              <Button
+                as="a"
+                href="#contact"
+                variant="primary"
+                size="sm"
+                className="hidden sm:inline-flex"
+              >
                 Contact
-              </a>
+              </Button>
             </div>
           </div>
 
@@ -115,7 +122,7 @@ export function Header() {
                   smooth={true}
                   duration={500}
                   offset={-80}
-                  className="text-base font-medium text-text-muted hover:text-text transition-colors px-2 py-2"
+                  className="text-base font-medium text-text-muted hover:text-text transition-colors px-2 py-2 cursor-pointer"
                   spy={true}
                   activeClass="text-accent"
                   onClick={() => setMobileMenuOpen(false)}
@@ -130,18 +137,20 @@ export function Header() {
                     platform={social.platform}
                     href={social.url}
                     size="md"
-                    showLabel
                     aria-label={social.ariaLabel}
                   />
                 ))}
               </div>
-              <a
+              <Button
+                as="a"
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full px-5 py-2.5 rounded-lg bg-accent text-white font-medium text-base text-center hover:bg-accent-hover transition-colors"
+                variant="primary"
+                size="md"
+                className="w-full"
               >
                 Contact Me
-              </a>
+              </Button>
             </div>
           </div>
         )}

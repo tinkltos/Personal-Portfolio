@@ -41,7 +41,7 @@ export function Expertise() {
             Technical Expertise
           </h2>
           <p className="section-subtitle">
-            Core technologies and tools I work with daily to build robust, scalable software products.
+            Core technologies and tools I use daily to build software products.
           </p>
         </motion.div>
 
@@ -90,7 +90,7 @@ export function Expertise() {
           className="mt-16 text-center"
         >
           <p className="text-text-muted mb-4">
-            Always learning and expanding my toolkit. Currently exploring:
+            Always learning. Currently exploring:
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'].map((tech) => (

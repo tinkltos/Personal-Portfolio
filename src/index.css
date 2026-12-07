@@ -365,3 +365,143 @@ input, textarea, select {
   white-space: nowrap;
   border: 0;
 }
+
+/* Background Component Styles */
+.code-fragments-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.code-fragment {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  user-select: none;
+}
+
+.fragment-dim {
+  color: var(--color-text);
+  opacity: 0.008;
+}
+
+.fragment-subtle {
+  color: var(--color-text-muted);
+  opacity: 0.01;
+}
+
+.fragment-muted {
+  color: var(--color-accent);
+  opacity: 0.012;
+}
+
+@keyframes fragmentFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.code-fragment {
+  animation: fragmentFloat ease-in-out infinite;
+}
+
+.code-fragments-container {
+  opacity: 0;
+  animation: containerFadeIn 2s ease-out forwards;
+}
+
+@keyframes containerFadeIn {
+  to { opacity: 1; }
+}
+
+.ambient-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.light-spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0;
+  animation: lightPulse 12s ease-in-out infinite;
+}
+
+.light-1 {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  left: -100px;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  animation-delay: 0s;
+  animation-duration: 18s;
+}
+
+.light-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -60px;
+  right: -60px;
+  background: radial-gradient(circle, var(--color-accent-muted) 0%, transparent 70%);
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+
+.light-3 {
+  width: 280px;
+  height: 280px;
+  top: 45%;
+  left: 50%;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  animation-delay: 2s;
+  animation-duration: 20s;
+}
+
+@keyframes lightPulse {
+  0%, 100% { opacity: 0; transform: scale(0.9); }
+  25% { opacity: 0.04; transform: scale(1.02); }
+  50% { opacity: 0.02; transform: scale(1); }
+  75% { opacity: 0.03; transform: scale(1.01); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-fragment,
+  .light-spot {
+    animation: none !important;
+  }
+  .code-fragment {
+    opacity: 0.005 !important;
+  }
+  .light-spot {
+    opacity: 0.02 !important;
+  }
+  .code-fragments-container {
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .code-fragment {
+    font-size: 0.45rem;
+  }
+  .light-spot {
+    width: 200px !important;
+    height: 200px !important;
+    filter: blur(80px) !important;
+  }
+  .light-1 { width: 250px !important; height: 250px !important; }
+  .light-2 { width: 200px !important; height: 200px !important; }
+  .light-3 { width: 180px !important; height: 180px !important; }
+}
+
+@media (max-width: 480px) {
+  .code-fragment {
+    font-size: 0.4rem;
+  }
+}

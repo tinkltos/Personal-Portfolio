@@ -1,18 +1,25 @@
 import { motion } from 'framer-motion';
-import { Button } from '../ui/Button';
+import { Link } from 'react-scroll';
 import { LinkIcon } from '../ui/LinkIcon';
+import { Button } from '../ui/Button';
 import { personalInfo } from '../../data/portfolio';
+import { cn } from '../../utils/cn';
+
+// Smooth scroll helper
+const scrollTo = (elementId: string) => {
+  const element = document.getElementById(elementId);
+  if (element) {
+    const headerOffset = 80;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth',
+    });
+  }
+};
 
 export function Hero() {
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const buttonStyles = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-base font-medium rounded-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
-
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-20" aria-labelledby="hero-title">
       <div className="container">
@@ -66,22 +73,33 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.4, ease: 'easeOut' }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           >
-            <a
+            <Button
+              as="a"
               href="#projects"
-              className={`${buttonStyles} bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent`}
+              variant="primary"
+              size="md"
+              className="w-full sm:w-auto"
             >
               View Projects
-            </a>
-            <Button variant="secondary" size="lg" onClick={scrollToContact}>
+            </Button>
+            <Button
+              variant="secondary"
+              size="md"
+              className="w-full sm:w-auto cursor-pointer"
+              onClick={() => scrollTo('contact')}
+            >
               Contact Me
             </Button>
-            <a
+            <Button
+              as="a"
               href="/cv.pdf"
               download
-              className={`${buttonStyles} text-text hover:bg-border-light focus-visible:ring-border`}
+              variant="ghost"
+              size="md"
+              className="w-full sm:w-auto"
             >
               Download CV
-            </a>
+            </Button>
           </motion.div>
 
           <motion.div
@@ -95,7 +113,7 @@ export function Hero() {
             {personalInfo.socialLinks.map((social) => (
               <LinkIcon
                 key={social.platform}
-                platform={social.platform as 'github' | 'linkedin' | 'fiverr' | 'email' | 'website' | 'twitter'}
+                platform={social.platform as 'github' | 'linkedin' | 'fiverr' | 'email' | 'website'}
                 href={social.url}
                 size="lg"
                 aria-label={social.ariaLabel}

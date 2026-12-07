@@ -19,7 +19,7 @@ export function Experience() {
             Experience
           </h2>
           <p className="section-subtitle">
-            Professional journey and educational background.
+            Professional journey and education.
           </p>
         </motion.div>
 
@@ -65,7 +65,7 @@ export function Experience() {
                             </span>
                             <span className="flex items-center gap-1">
                               <Calendar className="w-4 h-4" aria-hidden="true" />
-                              {formatDate(job.startDate)} – {job.endDate ? formatDate(job.endDate) : 'Present'}
+                              {formatDate(job.startDate)} - {job.endDate ? formatDate(job.endDate) : 'Present'}
                             </span>
                           </div>
                         </div>
@@ -129,7 +129,7 @@ export function Experience() {
                         </span>
                         <span className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" aria-hidden="true" />
-                          {formatDate(edu.startDate)} – {edu.endDate ? formatDate(edu.endDate) : 'Present'}
+                          {formatDate(edu.startDate)} - {edu.endDate ? formatDate(edu.endDate) : 'Present'}
                         </span>
                       </div>
                     </div>
