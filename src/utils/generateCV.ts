@@ -2,19 +2,20 @@ import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { cvData } from '../data/portfolio';
 
 const COLORS = {
-  dark: rgb(0.1, 0.1, 0.18),
-  medium: rgb(0.42, 0.45, 0.5),
-  light: rgb(0.61, 0.64, 0.67),
-  accent: rgb(0.12, 0.25, 0.69),
-  accentLight: rgb(0.86, 0.91, 0.98),
+  dark: rgb(0.12, 0.13, 0.16),
+  medium: rgb(0.35, 0.38, 0.42),
+  light: rgb(0.55, 0.58, 0.62),
+  accent: rgb(0.15, 0.28, 0.65),
+  accentLight: rgb(0.90, 0.93, 0.98),
+  border: rgb(0.85, 0.87, 0.90),
   white: rgb(1, 1, 1),
-  border: rgb(0.9, 0.9, 0.92),
 };
 
-const MARGIN = 50;
-const PAGE_WIDTH = 595.28; // A4 width in points
-const PAGE_HEIGHT = 841.89; // A4 height in points
+const MARGIN = 60;
+const PAGE_WIDTH = 595.28;
+const PAGE_HEIGHT = 841.89;
 const CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN;
+const LINE_HEIGHT = 1.5;
 
 async function generateCV(): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
@@ -24,50 +25,37 @@ async function generateCV(): Promise<Uint8Array> {
   let page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - MARGIN;
 
-  const addText = (
+  const drawText = (
     text: string,
     x: number,
     fontSize: number,
     color = COLORS.dark,
     fontRef = font,
-    maxWidth?: number
+    options: { maxWidth?: number; lineHeight?: number } = {}
   ) => {
+    const { maxWidth, lineHeight = LINE_HEIGHT } = options;
     if (maxWidth) {
       const lines = wrapText(text, fontRef, fontSize, maxWidth);
       lines.forEach((line, i) => {
         page.drawText(line, {
           x,
-          y: y - i * (fontSize * 1.4),
+          y: y - i * fontSize * lineHeight,
           size: fontSize,
           font: fontRef,
           color,
         });
       });
-      y -= lines.length * fontSize * 1.4;
+      y -= lines.length * fontSize * lineHeight;
     } else {
       page.drawText(text, { x, y, size: fontSize, font: fontRef, color });
-      y -= fontSize * 1.4;
+      y -= fontSize * lineHeight;
     }
-  };
-
-  const addSectionTitle = (title: string) => {
-    y -= 8;
-    addText(title.toUpperCase(), MARGIN, 11, COLORS.accent, fontBold);
-    y -= 4;
-    page.drawLine({
-      start: { x: MARGIN, y },
-      end: { x: PAGE_WIDTH - MARGIN, y },
-      thickness: 1,
-      color: COLORS.border,
-    });
-    y -= 16;
   };
 
   const wrapText = (text: string, fontRef: any, fontSize: number, maxWidth: number): string[] => {
     const words = text.split(' ');
     const lines: string[] = [];
     let currentLine = '';
-
     for (const word of words) {
       const testLine = currentLine + (currentLine ? ' ' : '') + word;
       const width = fontRef.widthOfTextAtSize(testLine, fontSize);
@@ -82,164 +70,214 @@ async function generateCV(): Promise<Uint8Array> {
     return lines;
   };
 
-  const checkSpace = (needed: number) => {
-    if (y - needed < MARGIN) {
+  const ensureSpaceForSection = (minSpace: number) => {
+    if (y - minSpace < MARGIN) {
       page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
       y = PAGE_HEIGHT - MARGIN;
     }
   };
 
-  // Header - Name and Title
-  checkSpace(60);
-  addText(cvData.personalInfo.name, MARGIN, 28, COLORS.dark, fontBold);
-  y -= 4;
-  addText(cvData.personalInfo.headline, MARGIN, 14, COLORS.accent, font);
-  y -= 4;
-  addText(cvData.personalInfo.subtitle, MARGIN, 11, COLORS.medium, font, CONTENT_WIDTH);
-  y -= 12;
+  const formatDate = (dateStr: string): string => {
+    const [year, month] = dateStr.split('-');
+    const date = new Date(parseInt(year), parseInt(month) - 1);
+    return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  };
 
-  // Contact info
-  const contactInfo = [
+  const addSectionTitle = (title: string) => {
+    ensureSpaceForSection(30);
+    y -= 4;
+    drawText(title.toUpperCase(), MARGIN, 10.5, COLORS.accent, fontBold);
+    y -= 2;
+    page.drawLine({
+      start: { x: MARGIN, y },
+      end: { x: PAGE_WIDTH - MARGIN, y },
+      thickness: 0.75,
+      color: COLORS.border,
+    });
+    y -= 14;
+  };
+
+  const addBulletPoint = (text: string, indent = MARGIN + 12, bulletIndent = MARGIN + 4) => {
+    ensureSpaceForSection(20);
+    drawText('\u2022', bulletIndent, 10, COLORS.accent, fontBold);
+    drawText(text, indent, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH - 12, lineHeight: 1.55 });
+  };
+
+  // ========== HEADER ==========
+  ensureSpaceForSection(70);
+  drawText(cvData.personalInfo.name, MARGIN, 26, COLORS.dark, fontBold);
+  y -= 2;
+  drawText(cvData.personalInfo.headline, MARGIN, 13, COLORS.accent, font);
+  y -= 2;
+  drawText(cvData.personalInfo.subtitle, MARGIN, 10, COLORS.medium, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.5 });
+  y -= 10;
+
+  const contacts = [
     `Email: ${cvData.personalInfo.email}`,
     `Location: ${cvData.personalInfo.location}`,
-    `GitHub: ${cvData.personalInfo.socialLinks.find(s => s.platform === 'github')?.url || 'N/A'}`,
-    `LinkedIn: ${cvData.personalInfo.socialLinks.find(s => s.platform === 'linkedin')?.url || 'N/A'}`,
+    `GitHub: github.com/tinkltos`,
+    `LinkedIn: linkedin.com/in/tinkltos`,
   ];
-
-  contactInfo.forEach((info) => {
-    addText(info, MARGIN, 9, COLORS.medium, font);
+  let contactX = MARGIN;
+  contacts.forEach((contact, i) => {
+    const textWidth = font.widthOfTextAtSize(contact, 8.5);
+    if (contactX + textWidth > PAGE_WIDTH - MARGIN && i > 0) {
+      y -= 12;
+      contactX = MARGIN;
+    }
+    drawText(contact, contactX, 8.5, COLORS.light, font);
+    contactX += textWidth + 20;
   });
   y -= 16;
 
-  // Professional Summary
+  // ========== PROFESSIONAL SUMMARY ==========
   addSectionTitle('Professional Summary');
-  addText(cvData.summary, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-  y -= 12;
+  drawText(cvData.summary, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+  y -= 8;
 
-  // Experience
+  // ========== PROFESSIONAL EXPERIENCE ==========
   addSectionTitle('Professional Experience');
-  for (const job of cvData.experience) {
-    checkSpace(80);
-    addText(job.role, MARGIN, 12, COLORS.dark, fontBold);
-    y -= 2;
-    addText(`${job.company} • ${job.location}`, MARGIN, 10, COLORS.medium, font);
-    y -= 2;
-    const dateRange = `${formatDate(job.startDate)} – ${job.endDate ? formatDate(job.endDate) : 'Present'}`;
-    addText(dateRange, MARGIN, 9, COLORS.light, font);
-    y -= 8;
 
-    addText(job.description, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-    y -= 6;
+  for (const job of cvData.experience) {
+    const descLines = wrapText(job.description, font, 9.5, CONTENT_WIDTH).length;
+    const achievementLines = job.achievements.length;
+    const techLines = Math.ceil(job.technologies.join(', ').length / (CONTENT_WIDTH / 5.5));
+    const estimatedHeight = 50 + descLines * 15 + achievementLines * 16 + techLines * 15;
+    ensureSpaceForSection(Math.min(estimatedHeight, 200));
+
+    drawText(job.role, MARGIN, 11.5, COLORS.dark, fontBold);
+    y -= 1;
+
+    const companyLine = `${job.company}  \u2022  ${job.location}`;
+    drawText(companyLine, MARGIN, 9.5, COLORS.medium, font);
+    y -= 1;
+
+    const dateRange = `${formatDate(job.startDate)} \u2013 ${job.endDate ? formatDate(job.endDate) : 'Present'}`;
+    drawText(dateRange, MARGIN, 8.5, COLORS.light, font);
+    y -= 7;
+
+    drawText(job.description, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+    y -= 5;
 
     if (job.achievements.length > 0) {
       for (const achievement of job.achievements) {
-        checkSpace(20);
-        addText('•', MARGIN + 10, 10, COLORS.accent, fontBold);
-        addText(achievement, MARGIN + 20, 10, COLORS.dark, font, CONTENT_WIDTH - 20);
-        y -= 2;
+        addBulletPoint(achievement);
+        y -= 1;
       }
     }
 
     if (job.technologies.length > 0) {
-      checkSpace(20);
-      addText('Technologies: ', MARGIN, 9, COLORS.medium, fontBold);
-      let techX = MARGIN + fontBold.widthOfTextAtSize('Technologies: ', 9);
+      ensureSpaceForSection(25);
+      drawText('Technologies:', MARGIN, 8.5, COLORS.medium, fontBold);
+      y -= 1;
+
+      let techX = MARGIN;
+      const techLabelWidth = fontBold.widthOfTextAtSize('Technologies: ', 8.5);
+      techX += techLabelWidth;
+
       job.technologies.forEach((tech, i) => {
         const techText = tech + (i < job.technologies.length - 1 ? ', ' : '');
-        const techWidth = font.widthOfTextAtSize(techText, 9);
+        const techWidth = font.widthOfTextAtSize(techText, 8.5);
         if (techX + techWidth > PAGE_WIDTH - MARGIN) {
-          y -= 14;
+          y -= 13;
           techX = MARGIN;
         }
-        addText(techText, techX, 9, COLORS.accent, font);
+        drawText(techText, techX, 8.5, COLORS.accent, font);
         techX += techWidth;
       });
-      y -= 4;
-    }
-    y -= 10;
-  }
-
-  // Education
-  addSectionTitle('Education');
-  for (const edu of cvData.education) {
-    checkSpace(50);
-    addText(`${edu.degree} in ${edu.field}`, MARGIN, 11, COLORS.dark, fontBold);
-    y -= 2;
-    addText(`${edu.institution} • ${edu.location}`, MARGIN, 10, COLORS.medium, font);
-    y -= 2;
-    const dateRange = `${formatDate(edu.startDate)} – ${edu.endDate ? formatDate(edu.endDate) : 'Present'}`;
-    addText(dateRange, MARGIN, 9, COLORS.light, font);
-    if (edu.description) {
-      y -= 6;
-      addText(edu.description, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-    }
-    y -= 10;
-  }
-
-  // Skills
-  addSectionTitle('Technical Skills');
-  for (const category of cvData.skills) {
-    checkSpace(40);
-    addText(category.category, MARGIN, 11, COLORS.dark, fontBold);
-    y -= 4;
-    const skillsText = category.skills.map(s => s.name).join(', ');
-    addText(skillsText, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-    y -= 10;
-  }
-
-  // Projects
-  addSectionTitle('Featured Projects');
-  for (const project of cvData.projects.filter(p => p.featured)) {
-    checkSpace(60);
-    addText(project.name, MARGIN, 12, COLORS.dark, fontBold);
-    y -= 2;
-    addText(project.tagline, MARGIN, 10, COLORS.accent, font);
-    y -= 6;
-    addText(project.description, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-    y -= 6;
-    addText(`Technologies: ${project.techStack.join(', ')}`, MARGIN, 9, COLORS.medium, font, CONTENT_WIDTH);
-    y -= 10;
-  }
-
-  // Languages
-  if (cvData.languages.length > 0) {
-    addSectionTitle('Languages');
-    const langText = cvData.languages.map(l => `${l.name} (${l.level})`).join(', ');
-    addText(langText, MARGIN, 10, COLORS.dark, font, CONTENT_WIDTH);
-    y -= 10;
-  }
-
-  // Certifications
-  if (cvData.certifications.length > 0) {
-    addSectionTitle('Certifications');
-    for (const cert of cvData.certifications) {
-      checkSpace(30);
-      addText(cert.name, MARGIN, 10, COLORS.dark, fontBold);
       y -= 2;
-      addText(`${cert.issuer} • ${formatDate(cert.date)}`, MARGIN, 9, COLORS.medium, font);
-      y -= 8;
     }
+    y -= 8;
   }
 
-  // Footer
+  // ========== EDUCATION ==========
+  addSectionTitle('Education');
+
+  for (const edu of cvData.education) {
+    ensureSpaceForSection(55);
+    drawText(`${edu.degree} in ${edu.field}`, MARGIN, 11, COLORS.dark, fontBold);
+    y -= 1;
+    drawText(`${edu.institution}  \u2022  ${edu.location}`, MARGIN, 9.5, COLORS.medium, font);
+    y -= 1;
+    const dateRange = `${formatDate(edu.startDate)} \u2013 ${edu.endDate ? formatDate(edu.endDate) : 'Present'}`;
+    drawText(dateRange, MARGIN, 8.5, COLORS.light, font);
+    if (edu.description) {
+      y -= 5;
+      drawText(edu.description, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+    }
+    y -= 8;
+  }
+
+  // ========== TECHNICAL SKILLS ==========
+  addSectionTitle('Technical Skills');
+
+  for (const category of cvData.skills) {
+    ensureSpaceForSection(35);
+    drawText(category.category, MARGIN, 10.5, COLORS.dark, fontBold);
+    y -= 3;
+
+    const skillsText = category.skills.map(s => s.name).join(', ');
+    drawText(skillsText, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+    y -= 7;
+  }
+
+  // ========== FEATURED PROJECTS ==========
+  addSectionTitle('Featured Projects');
+
+  const featuredProjects = cvData.projects.filter(p => p.featured);
+  for (const project of featuredProjects) {
+    ensureSpaceForSection(65);
+
+    drawText(project.name, MARGIN, 11.5, COLORS.dark, fontBold);
+    y -= 1;
+    drawText(project.tagline, MARGIN, 9.5, COLORS.accent, font);
+    y -= 4;
+    drawText(project.description, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+    y -= 4;
+
+    const techText = `Technologies: ${project.techStack.join(', ')}`;
+    drawText(techText, MARGIN, 8.5, COLORS.medium, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.5 });
+    y -= 8;
+  }
+
+  // ========== LANGUAGES ==========
+  addSectionTitle('Languages');
+  const langText = cvData.languages.map(l => `${l.name} (${l.level})`).join(', ');
+  drawText(langText, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
+  y -= 8;
+
+  // ========== CERTIFICATIONS ==========
+  addSectionTitle('Certifications');
+  for (const cert of cvData.certifications) {
+    ensureSpaceForSection(30);
+    drawText(cert.name, MARGIN, 10, COLORS.dark, fontBold);
+    y -= 1;
+    drawText(`${cert.issuer}  \u2022  ${formatDate(cert.date)}`, MARGIN, 9, COLORS.medium, font);
+    y -= 6;
+  }
+
+  // ========== FOOTER ==========
+  if (y - 40 < MARGIN) {
+    page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+    y = PAGE_HEIGHT - MARGIN;
+  }
+  y -= 10;
   page.drawLine({
-    start: { x: MARGIN, y: MARGIN - 10 },
-    end: { x: PAGE_WIDTH - MARGIN, y: MARGIN - 10 },
+    start: { x: MARGIN, y: MARGIN - 8 },
+    end: { x: PAGE_WIDTH - MARGIN, y: MARGIN - 8 },
     thickness: 0.5,
     color: COLORS.border,
   });
-  page.drawText(
-    `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} • ${cvData.personalInfo.name} • ${cvData.personalInfo.email}`,
-    { x: MARGIN, y: MARGIN - 25, size: 8, font, color: COLORS.light }
-  );
+  const footerText = `Generated ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}  \u2022  ${cvData.personalInfo.name}  \u2022  ${cvData.personalInfo.email}`;
+  page.drawText(footerText, {
+    x: MARGIN,
+    y: MARGIN - 22,
+    size: 7.5,
+    font,
+    color: COLORS.light,
+  });
 
   return pdfDoc.save();
-}
-
-function formatDate(dateStr: string): string {
-  const [year, month] = dateStr.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 }
 
 export { generateCV };

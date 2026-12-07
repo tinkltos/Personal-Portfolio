@@ -5,7 +5,7 @@ export function useCV() {
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const downloadCV = useCallback(async (filename = 'Taras_CV.pdf') => {
+  const downloadCV = useCallback(async (filename = 'Taras_Lytvynskyi_CV.pdf') => {
     setGenerating(true);
     setError(null);
 

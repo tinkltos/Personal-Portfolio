@@ -117,7 +117,7 @@ export function Hero() {
               <Button
                 as="a"
                 href="/cv.pdf"
-                download
+                download="Taras_Lytvynskyi_CV.pdf"
                 variant="ghost"
                 size="md"
                 leftIcon={<Download className="w-4 h-4" aria-hidden="true" />}

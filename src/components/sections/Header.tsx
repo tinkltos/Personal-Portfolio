@@ -147,7 +147,7 @@ export function Header() {
             <Button
               as="a"
               href="/cv.pdf"
-              download
+              download="Taras_Lytvynskyi_CV.pdf"
               variant="secondary"
               size="sm"
               leftIcon={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -224,7 +224,7 @@ export function Header() {
                 <Button
                   as="a"
                   href="/cv.pdf"
-                  download
+                  download="Taras_Lytvynskyi_CV.pdf"
                   onClick={() => setMobileMenuOpen(false)}
                   variant="primary"
                   size="sm"
