@@ -70,15 +70,18 @@ Click **Save and Deploy**.
    - For subdomain (`portfolio.yourdomain.com`): Add CNAME record
 5. Wait for SSL certificate provisioning (usually < 5 minutes)
 
-## Step 6: Configure Redirects (Optional)
+## Step 6: Enable SPA Routing in Cloudflare Pages Dashboard
 
-Create `public/_redirects` for SPA routing and legacy URLs:
+Instead of using a `_redirects` file (which causes an infinite redirect loop on Cloudflare Pages due to HTML extension stripping), enable the built-in SPA routing:
 
-```
-/*    /index.html   200
-```
+1. In Cloudflare Pages project → **Settings** → **Build & deployments**
+2. Scroll to **Single Page Application (SPA) routing**
+3. Toggle **Enable** to ON
+4. Save and redeploy
 
-This ensures client-side routing works on refresh.
+This automatically serves `index.html` for all routes that don't match static assets, without redirect loops.
+
+> **Note:** Do NOT create a `public/_redirects` file with `/* /index.html 200` — this triggers Cloudflare error 100324 (infinite loop detected).
 
 ## Step 7: Security Headers (Optional)
 
@@ -110,8 +113,9 @@ Create `public/_headers` for security headers:
 
 ### 404 on Refresh
 
-- Ensure `_redirects` file is in `public/` with `/* /index.html 200`
-- Cloudflare Pages serves this automatically for SPAs
+- Ensure **Single Page Application (SPA) routing** is enabled in Pages project settings (Settings → Build & deployments)
+- Do NOT add a `_redirects` file — it causes infinite loop error 100324
+- Cloudflare Pages serves index.html automatically for SPAs when the setting is enabled
 
 ### CV Not Downloading
 
