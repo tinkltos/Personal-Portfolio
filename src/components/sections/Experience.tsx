@@ -13,7 +13,7 @@ export function Experience() {
     });
 
   return (
-    <section id="experience" className="section border-t border-border/60" aria-labelledby="experience-title">
+    <section id="experience" className="section border-t border-border" aria-labelledby="experience-title">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

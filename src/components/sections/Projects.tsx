@@ -70,7 +70,7 @@ export function Projects() {
   const featuredProjects = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="section border-t border-border/60" aria-labelledby="projects-title">
+    <section id="projects" className="section border-t border-border" aria-labelledby="projects-title">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

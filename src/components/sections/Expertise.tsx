@@ -25,7 +25,7 @@ const exploring = ['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'];
 
 export function Expertise() {
   return (
-    <section id="expertise" className="section border-t border-border/60" aria-labelledby="expertise-title">
+    <section id="expertise" className="section border-t border-border" aria-labelledby="expertise-title">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

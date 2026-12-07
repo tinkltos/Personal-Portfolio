@@ -12,7 +12,7 @@ const focusAreas = [
 
 export function About() {
   return (
-    <section id="about" className="section border-t border-border/60" aria-labelledby="about-title">
+    <section id="about" className="section border-t border-border" aria-labelledby="about-title">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

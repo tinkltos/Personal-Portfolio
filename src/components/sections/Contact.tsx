@@ -60,7 +60,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section border-t border-border/60" aria-labelledby="contact-title">
+    <section id="contact" className="section border-t border-border" aria-labelledby="contact-title">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
