@@ -1,0 +1,21 @@
+{
+  "name": "Taras | Full Stack Developer & AI Automation Engineer",
+  "short_name": "Taras Portfolio",
+  "description": "Full Stack Developer & AI Automation Engineer building modern web applications, scalable backend systems, and AI-powered products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["developer", "portfolio", "technology"],
+  "lang": "en",
+  "dir": "ltr"
+}

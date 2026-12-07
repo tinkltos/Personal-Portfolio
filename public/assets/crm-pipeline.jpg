@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#f3f4f6"/>
+  <rect x="50" y="50" width="700" height="350" rx="12" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="400" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#1e40af" font-weight="600">Sales Pipeline</text>
+  <rect x="70" y="130" width="150" height="250" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="145" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280" font-weight="600">Lead</text>
+  <text x="145" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#1e40af" font-weight="700">12</text>
+  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">$45,000</text>
+  <rect x="80" y="220" width="130" height="60" rx="6" fill="#eff6ff" stroke="#1e40af"/>
+  <text x="145" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">TechCorp Inc</text>
+  <text x="145" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">$15,000</text>
+  <rect x="80" y="290" width="130" height="60" rx="6" fill="#eff6ff" stroke="#1e40af"/>
+  <text x="145" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">StartupLabs</text>
+  <text x="145" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">$8,000</text>
+  <rect x="240" y="130" width="150" height="250" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="315" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280" font-weight="600">Qualified</text>
+  <text x="315" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#f59e0b" font-weight="700">8</text>
+  <text x="315" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">$180,000</text>
+  <rect x="250" y="220" width="130" height="60" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="315" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#f59e0b">DataFlow Co</text>
+  <text x="315" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#f59e0b">$65,000</text>
+  <rect x="410" y="130" width="150" height="250" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="485" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280" font-weight="600">Proposal</text>
+  <text x="485" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#8b5cf6" font-weight="700">5</text>
+  <text x="485" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">$320,000</text>
+  <rect x="420" y="220" width="130" height="60" rx="6" fill="#f5f0ff" stroke="#8b5cf6"/>
+  <text x="485" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#8b5cf6">EnterpriseXYZ</text>
+  <text x="485" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#8b5cf6">$120,000</text>
+  <rect x="580" y="130" width="150" height="250" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="655" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280" font-weight="600">Closed</text>
+  <text x="655" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#16a34a" font-weight="700">9</text>
+  <text x="655" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">$675,000</text>
+  <rect x="590" y="220" width="130" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="655" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#16a34a">GlobalTech</text>
+  <text x="655" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#16a34a">$200,000</text>
+  <rect x="590" y="290" width="130" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="655" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#16a34a">InnovateInc</text>
+  <text x="655" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#16a34a">$95,000</text>
+  <text x="400" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Kanban Pipeline View • Drag & Drop • Real-time Updates</text>
+</svg>
