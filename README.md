@@ -1,4 +1,4 @@
-# Taras — Personal Portfolio Website
+# Taras - Personal Portfolio Website
 
 A production-ready personal portfolio website for a Full Stack Developer & AI Automation Engineer. Built with React 19, TypeScript, Vite, Tailwind CSS, and Framer Motion.
 
