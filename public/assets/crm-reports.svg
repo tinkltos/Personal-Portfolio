@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#0B0D12"/>
+  <rect x="48" y="36" width="864" height="468" rx="18" fill="#11141C" stroke="rgba(255,255,255,0.1)"/>
+  <text x="80" y="80" font-family="JetBrains Mono, monospace" font-size="11" fill="#60A5FA" letter-spacing="1.2">SPORT LIFE CRM · ANALYTICS ENGINE</text>
+  <text x="80" y="108" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#F5F5F7">Reporting, RBAC &amp; WebSocket Notifications</text>
+
+  <!-- Chart Surface -->
+  <rect x="80" y="140" width="800" height="250" rx="14" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <line x1="120" y1="200" x2="840" y2="200" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+  <line x1="120" y1="255" x2="840" y2="255" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+  <line x1="120" y1="310" x2="840" y2="310" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+
+  <path d="M 130 330 C 200 285, 250 265, 320 278 C 390 292, 430 232, 500 222 C 570 212, 620 245, 690 198 C 750 165, 795 178, 835 162" stroke="#3B82F6" stroke-width="3" fill="none"/>
+  <circle cx="130" cy="330" r="5" fill="#60A5FA"/>
+  <circle cx="320" cy="278" r="5" fill="#60A5FA"/>
+  <circle cx="500" cy="222" r="5" fill="#60A5FA"/>
+  <circle cx="690" cy="198" r="5" fill="#60A5FA"/>
+  <circle cx="835" cy="162" r="5" fill="#34D399"/>
+
+  <text x="130" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280">Q1</text>
+  <text x="320" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280">Q2</text>
+  <text x="500" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280">Q3</text>
+  <text x="690" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280">Q4</text>
+  <text x="835" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34D399">LIVE</text>
+
+  <!-- Architecture footer pills -->
+  <rect x="80" y="410" width="254" height="58" rx="12" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="102" y="435" font-family="JetBrains Mono, monospace" font-size="11" fill="#60A5FA">BACKEND</text>
+  <text x="102" y="454" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#F5F5F7">NestJS · REST + WebSockets</text>
+
+  <rect x="353" y="410" width="254" height="58" rx="12" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="375" y="435" font-family="JetBrains Mono, monospace" font-size="11" fill="#34D399">STORAGE</text>
+  <text x="375" y="454" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#F5F5F7">PostgreSQL · MongoDB</text>
+
+  <rect x="626" y="410" width="254" height="58" rx="12" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="648" y="435" font-family="JetBrains Mono, monospace" font-size="11" fill="#FBBF24">SECURITY</text>
+  <text x="648" y="454" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#F5F5F7">Role-Based Access Control</text>
+</svg>

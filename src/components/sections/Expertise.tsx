@@ -1,101 +1,160 @@
 import { motion } from 'framer-motion';
-import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
-import { Badge } from '../ui/Badge';
-import { skillCategories } from '../../data/portfolio';
+import { Award, Cpu, Database, Layout, Server, ArrowUpRight } from 'lucide-react';
+import { skillCategories, certifications } from '../../data/portfolio';
 
-const categoryIcons: Record<string, React.ReactNode> = {
-  Frontend: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-    </svg>
-  ),
-  Backend: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-    </svg>
-  ),
-  Database: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-    </svg>
-  ),
-  'AI & Automation': (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-  ),
+const categoryMeta: Record<string, { icon: React.ReactNode; subtitle: string }> = {
+  Frontend: {
+    icon: <Layout className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
+    subtitle: 'Component architecture & motion',
+  },
+  Backend: {
+    icon: <Server className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
+    subtitle: 'APIs, services & containerization',
+  },
+  Database: {
+    icon: <Database className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
+    subtitle: 'Relational, document & caching',
+  },
+  'AI & Automation': {
+    icon: <Cpu className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
+    subtitle: 'LLMs, bots & workflow orchestration',
+  },
 };
+
+const exploring = ['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'];
 
 export function Expertise() {
   return (
-    <section id="expertise" className="section bg-bg" aria-labelledby="expertise-title">
+    <section id="expertise" className="section border-t border-border/60" aria-labelledby="expertise-title">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <span className="section-kicker">03 / Technical Stack</span>
           <h2 id="expertise-title" className="section-title">
             Technical Expertise
           </h2>
           <p className="section-subtitle">
-            Core technologies and tools I use daily to build software products.
+            Core languages, frameworks, and infrastructure tools I work with to ship production software.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category, index) => (
-            <motion.article
-              key={category.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card className="h-full">
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 rounded-xl bg-accent-light text-accent">
-                      {categoryIcons[category.category]}
+        <div className="grid md:grid-cols-2 gap-6">
+          {skillCategories.map((category, index) => {
+            const meta = categoryMeta[category.category];
+            return (
+              <motion.article
+                key={category.category}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                className="surface-panel rounded-2xl overflow-hidden flex flex-col"
+              >
+                <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border bg-white/[0.02]">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-accent-light border border-accent-bright/20 flex items-center justify-center shrink-0">
+                      {meta?.icon}
                     </div>
-                    <CardTitle className="text-lg">{category.category}</CardTitle>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold text-text truncate">
+                        {category.category}
+                      </h3>
+                      {meta?.subtitle && (
+                        <p className="text-xs text-text-light truncate">{meta.subtitle}</p>
+                      )}
+                    </div>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2" role="list">
-                    {category.skills.map((skill) => (
-                      <Badge
-                        key={skill.name}
-                        variant="outline"
-                        role="listitem"
-                        title={skill.level ? `Level: ${skill.level}${skill.years ? `, ${skill.years}+ years` : ''}` : ''}
-                      >
+                  <span className="font-mono text-xs text-text-light shrink-0">
+                    {category.skills.length} items
+                  </span>
+                </div>
+
+                <div className="p-5 grid sm:grid-cols-2 gap-2.5" role="list">
+                  {category.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      role="listitem"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.04] transition-colors"
+                    >
+                      <span className="text-sm font-medium text-text truncate">
                         {skill.name}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.article>
-          ))}
+                      </span>
+                      {skill.years && (
+                        <span className="font-mono text-[11px] text-text-light shrink-0">
+                          {skill.years}y+
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
 
+        {/* Exploring + Certifications Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 text-center"
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mt-6 grid lg:grid-cols-12 gap-6"
         >
-          <p className="text-text-muted mb-4">
-            Always learning. Currently exploring:
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'].map((tech) => (
-              <Badge key={tech} variant="neutral">{tech}</Badge>
-            ))}
+          <div className="lg:col-span-6 surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs text-accent-bright uppercase tracking-wider">
+                Currently Exploring
+              </span>
+              <p className="text-sm text-text-muted mt-1">
+                Systems programming, local desktop runtimes, and scalable inference infrastructure.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {exploring.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-text"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-accent-bright uppercase tracking-wider flex items-center gap-2">
+                <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                Certifications
+              </span>
+              <span className="font-mono text-xs text-text-light">{certifications.length} verified</span>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {certifications.map((cert) => (
+                <a
+                  key={cert.name}
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-2 p-3 rounded-xl bg-white/[0.025] border border-white/[0.07] hover:border-border-strong hover:bg-white/[0.05] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-text leading-snug group-hover:text-white">
+                      {cert.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-text-light mt-1">
+                      {cert.issuer} · {cert.date}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-text-light group-hover:text-accent-bright shrink-0 mt-0.5" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

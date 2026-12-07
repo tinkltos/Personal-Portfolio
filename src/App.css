@@ -1,9 +1,9 @@
-/* Portfolio-specific styles that complement Tailwind */
+/* Portfolio-specific utilities */
 
 @keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -12,7 +12,7 @@
 }
 
 .animate-slide-down {
-  animation: slideDown 0.2s ease-out forwards;
+  animation: slideDown 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Scrollbar styling */
@@ -26,40 +26,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-light);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-/* Focus visible polyfill for older browsers */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Print styles for CV */
 @media print {
   .no-print {
     display: none !important;
-  }
-}
-
-/* Selection */
-::selection {
-  background-color: var(--color-accent-light);
-  color: var(--color-accent);
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

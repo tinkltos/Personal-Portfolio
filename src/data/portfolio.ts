@@ -59,8 +59,8 @@ export const projects: Project[] = [
     featured: true,
     images: [
       { src: '/assets/nutribot-hero.jpg', alt: 'NutriBot main interface showing food recognition', caption: 'Main bot interface' },
-      { src: '/assets/nutribot-miniapp.jpg', alt: 'NutriBot Mini App dashboard', caption: 'Mini App dashboard' },
-      { src: '/assets/nutribot-flow.jpg', alt: 'NutriBot n8n workflow automation', caption: 'Automation workflow' },
+      { src: '/assets/nutribot-miniapp.svg', alt: 'NutriBot Mini App dashboard', caption: 'Mini App dashboard' },
+      { src: '/assets/nutribot-flow.svg', alt: 'NutriBot n8n workflow automation', caption: 'Automation workflow' },
     ],
     links: [
       { type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Source Code' },
@@ -93,8 +93,8 @@ export const projects: Project[] = [
     featured: true,
     images: [
       { src: '/assets/crm-dashboard.jpg', alt: 'Sport Life CRM dashboard', caption: 'Main dashboard' },
-      { src: '/assets/crm-pipeline.jpg', alt: 'Sport Life CRM pipeline view', caption: 'Sales pipeline' },
-      { src: '/assets/crm-reports.jpg', alt: 'Sport Life CRM reporting', caption: 'Analytics & reports' },
+      { src: '/assets/crm-pipeline.svg', alt: 'Sport Life CRM pipeline view', caption: 'Sales pipeline' },
+      { src: '/assets/crm-reports.svg', alt: 'Sport Life CRM reporting', caption: 'Analytics & reports' },
     ],
     links: [
       { type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Source Code' },

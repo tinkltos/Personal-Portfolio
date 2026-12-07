@@ -1,140 +1,342 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-scroll';
+import { ArrowRight, Check, Copy, Download, Terminal } from 'lucide-react';
 import { LinkIcon } from '../ui/LinkIcon';
 import { Button } from '../ui/Button';
-import { personalInfo } from '../../data/portfolio';
+import { personalInfo, languages, certifications } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
 
-// Smooth scroll helper
 const scrollTo = (elementId: string) => {
   const element = document.getElementById(elementId);
   if (element) {
-    const headerOffset = 80;
-    const elementPosition = element.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth',
-    });
+    const headerOffset = 76;
+    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
   }
 };
 
+type TabKey = 'profile' | 'runtime';
+
 export function Hero() {
+  const [activeTab, setActiveTab] = useState<TabKey>('profile');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
+  };
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-20" aria-labelledby="hero-title">
+    <section
+      id="home"
+      className="relative min-h-[min(100vh,860px)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24"
+      aria-labelledby="hero-title"
+    >
       <div className="container">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="mb-8"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-light text-accent text-sm font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Primary Editorial Positioning */}
+          <div className="lg:col-span-7 min-w-0">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-6"
+            >
+              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono text-text-muted">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-65" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>{personalInfo.availability}</span>
+                <span className="text-text-light" aria-hidden="true">·</span>
+                <span className="text-text-light">{personalInfo.location}</span>
               </span>
-              {personalInfo.availability}
-            </span>
-          </motion.div>
+            </motion.div>
 
-          <motion.h1
-            id="hero-title"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-            className="text-5xl lg:text-6xl xl:text-7xl font-bold text-text tracking-tight leading-tight mb-6"
-          >
-            {personalInfo.name}
-          </motion.h1>
+            <motion.h1
+              id="hero-title"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold text-text tracking-[-0.035em] leading-[1.08] mb-5"
+            >
+              {personalInfo.name}
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-            className="text-xl lg:text-2xl text-text-muted max-w-3xl mx-auto mb-10 leading-relaxed"
-          >
-            {personalInfo.headline}
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="text-lg sm:text-xl lg:text-[1.375rem] font-medium text-text/90 tracking-[-0.015em] mb-4"
+            >
+              {personalInfo.headline}
+            </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-            className="text-lg lg:text-xl text-text-muted max-w-2xl mx-auto mb-12 leading-relaxed"
-          >
-            {personalInfo.subtitle}
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed mb-8"
+            >
+              {personalInfo.subtitle} Focused on clean product interfaces, resilient TypeScript &amp; Node.js APIs, and practical AI automation.
+            </motion.p>
 
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center gap-3 mb-9"
+            >
+              <Button
+                as="a"
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('projects');
+                }}
+                variant="primary"
+                size="md"
+                className="w-full sm:w-auto"
+              >
+                <span>View Projects</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                className="w-full sm:w-auto"
+                onClick={() => scrollTo('contact')}
+              >
+                Contact Me
+              </Button>
+              <Button
+                as="a"
+                href="/cv.pdf"
+                download
+                variant="ghost"
+                size="md"
+                leftIcon={<Download className="w-4 h-4" aria-hidden="true" />}
+                className="w-full sm:w-auto"
+              >
+                Download CV
+              </Button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-3"
+              role="list"
+              aria-label="Social links"
+            >
+              {personalInfo.socialLinks.map((social) => (
+                <LinkIcon
+                  key={social.platform}
+                  platform={social.platform}
+                  href={social.url}
+                  size="md"
+                  aria-label={social.ariaLabel}
+                  role="listitem"
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right: Refined IDE Inspector Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4, ease: 'easeOut' }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 min-w-0"
           >
-            <Button
-              as="a"
-              href="#projects"
-              variant="primary"
-              size="md"
-              className="w-full sm:w-auto"
-            >
-              View Projects
-            </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              className="w-full sm:w-auto cursor-pointer"
-              onClick={() => scrollTo('contact')}
-            >
-              Contact Me
-            </Button>
-            <Button
-              as="a"
-              href="/cv.pdf"
-              download
-              variant="ghost"
-              size="md"
-              className="w-full sm:w-auto"
-            >
-              Download CV
-            </Button>
-          </motion.div>
+            <div className="surface-panel rounded-2xl overflow-hidden">
+              {/* Editor Tab Chrome */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-white/[0.02]">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
+                </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: 'easeOut' }}
-            className="flex items-center justify-center gap-4"
-            role="list"
-            aria-label="Social links"
-          >
-            {personalInfo.socialLinks.map((social) => (
-              <LinkIcon
-                key={social.platform}
-                platform={social.platform as 'github' | 'linkedin' | 'fiverr' | 'email' | 'website'}
-                href={social.url}
-                size="lg"
-                aria-label={social.ariaLabel}
-                role="listitem"
-              />
-            ))}
+                <div className="flex items-center gap-1 bg-black/30 p-0.5 rounded-lg border border-white/[0.06]" role="tablist" aria-label="Developer profile specification">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'profile'}
+                    onClick={() => setActiveTab('profile')}
+                    className={cn(
+                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors',
+                      activeTab === 'profile'
+                        ? 'bg-white/[0.1] text-text'
+                        : 'text-text-light hover:text-text-muted'
+                    )}
+                  >
+                    profile.ts
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'runtime'}
+                    onClick={() => setActiveTab('runtime')}
+                    className={cn(
+                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors',
+                      activeTab === 'runtime'
+                        ? 'bg-white/[0.1] text-text'
+                        : 'text-text-light hover:text-text-muted'
+                    )}
+                  >
+                    stack.json
+                  </button>
+                </div>
+
+                <span className="font-mono text-[11px] text-text-light hidden sm:inline">
+                  UTF-8
+                </span>
+              </div>
+
+              {/* Code Content */}
+              <div className="p-4 sm:p-5 font-mono text-[11.5px] sm:text-[13px] leading-[1.7] overflow-x-auto">
+                {activeTab === 'profile' ? (
+                  <pre className="text-text-muted">
+                    <code>
+                      <CodeLine n={1}>
+                        <span className="text-purple-300">export const</span>{' '}
+                        <span className="text-accent-bright">engineer</span>{' '}
+                        <span className="text-text-light">=</span> {'{'}
+                      </CodeLine>
+                      <CodeLine n={2}>
+                        {'  '}name<span className="text-text-light">:</span>{' '}
+                        <span className="text-emerald-300">"{personalInfo.name}"</span>,
+                      </CodeLine>
+                      <CodeLine n={3}>
+                        {'  '}role<span className="text-text-light">:</span>{' '}
+                        <span className="text-emerald-300">"Full Stack &amp; AI Automation"</span>,
+                      </CodeLine>
+                      <CodeLine n={4}>
+                        {'  '}location<span className="text-text-light">:</span>{' '}
+                        <span className="text-emerald-300">"{personalInfo.location}"</span>,
+                      </CodeLine>
+                      <CodeLine n={5}>
+                        {'  '}status<span className="text-text-light">:</span>{' '}
+                        <span className="text-emerald-300">"{personalInfo.availability}"</span>,
+                      </CodeLine>
+                      <CodeLine n={6}>
+                        {'  '}focus<span className="text-text-light">:</span> [
+                      </CodeLine>
+                      <CodeLine n={7}>
+                        {'    '}<span className="text-emerald-300">"Web Applications"</span>,
+                      </CodeLine>
+                      <CodeLine n={8}>
+                        {'    '}<span className="text-emerald-300">"Backend &amp; API Systems"</span>,
+                      </CodeLine>
+                      <CodeLine n={9}>
+                        {'    '}<span className="text-emerald-300">"n8n &amp; Telegram AI Bots"</span>,
+                      </CodeLine>
+                      <CodeLine n={10}>
+                        {'  '}],
+                      </CodeLine>
+                      <CodeLine n={11}>
+                        {'}'} <span className="text-purple-300">as const</span>;
+                      </CodeLine>
+                    </code>
+                  </pre>
+                ) : (
+                  <pre className="text-text-muted">
+                    <code>
+                      <CodeLine n={1}>{'{'}</CodeLine>
+                      <CodeLine n={2}>
+                        {'  '}<span className="text-accent-bright">"core"</span>
+                        <span className="text-text-light">:</span> [
+                        <span className="text-emerald-300">"TypeScript"</span>,{' '}
+                        <span className="text-emerald-300">"React"</span>,{' '}
+                        <span className="text-emerald-300">"Node.js"</span>],
+                      </CodeLine>
+                      <CodeLine n={3}>
+                        {'  '}<span className="text-accent-bright">"data"</span>
+                        <span className="text-text-light">:</span> [
+                        <span className="text-emerald-300">"PostgreSQL"</span>,{' '}
+                        <span className="text-emerald-300">"MongoDB"</span>,{' '}
+                        <span className="text-emerald-300">"Redis"</span>],
+                      </CodeLine>
+                      <CodeLine n={4}>
+                        {'  '}<span className="text-accent-bright">"ai"</span>
+                        <span className="text-text-light">:</span> [
+                        <span className="text-emerald-300">"OpenAI"</span>,{' '}
+                        <span className="text-emerald-300">"n8n"</span>,{' '}
+                        <span className="text-emerald-300">"ComfyUI"</span>],
+                      </CodeLine>
+                      <CodeLine n={5}>
+                        {'  '}<span className="text-accent-bright">"languages"</span>
+                        <span className="text-text-light">:</span> [
+                        {languages.map((l, i) => (
+                          <span key={l.name}>
+                            <span className="text-emerald-300">"{l.name}"</span>
+                            {i < languages.length - 1 ? ', ' : ''}
+                          </span>
+                        ))}
+                        ],
+                      </CodeLine>
+                      <CodeLine n={6}>
+                        {'  '}<span className="text-accent-bright">"certified"</span>
+                        <span className="text-text-light">:</span> [
+                      </CodeLine>
+                      {certifications.map((c, i) => (
+                        <CodeLine key={c.name} n={7 + i}>
+                          {'    '}<span className="text-emerald-300">"{c.name}"</span>
+                          {i < certifications.length - 1 ? ',' : ''}
+                        </CodeLine>
+                      ))}
+                      <CodeLine n={7 + certifications.length}>{'  ]'}</CodeLine>
+                      <CodeLine n={8 + certifications.length}>{'}'}</CodeLine>
+                    </code>
+                  </pre>
+                )}
+              </div>
+
+              {/* Terminal Copy Bar */}
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-border bg-black/25">
+                <div className="flex items-center gap-2 min-w-0 font-mono text-xs text-text-muted">
+                  <Terminal className="w-3.5 h-3.5 text-accent-bright shrink-0" aria-hidden="true" />
+                  <span className="truncate">{personalInfo.email}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-text transition-colors shrink-0"
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                      <span className="text-emerald-300">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
-          aria-hidden="true"
-        >
-          <svg className="w-6 h-6 text-text-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </motion.div>
       </div>
     </section>
+  );
+}
+
+function CodeLine({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <span className="flex">
+      <span className="select-none w-7 shrink-0 text-right pr-3 text-text-light/50">{n}</span>
+      <span className="flex-1 whitespace-pre">{children}</span>
+    </span>
   );
 }

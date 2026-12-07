@@ -4,8 +4,8 @@
   "description": "Full Stack Developer & AI Automation Engineer building modern web applications, scalable backend systems, and AI-powered products.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#1e40af",
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
   "orientation": "portrait-primary",
   "icons": [
     {

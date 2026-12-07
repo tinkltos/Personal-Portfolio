@@ -11,9 +11,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const baseStyles = 'rounded-2xl overflow-hidden transition-all duration-200';
 
     const variants = {
-      default: 'bg-bg-elevated border border-border',
-      interactive: 'bg-bg-elevated border border-border cursor-pointer hover:border-border-light hover:shadow-xl hover:-translate-y-1',
-      bordered: 'bg-transparent border-2 border-border',
+      default: 'surface-panel',
+      interactive:
+        'surface-panel cursor-pointer hover:border-border-strong hover:shadow-xl hover:-translate-y-1',
+      bordered: 'bg-bg-elevated/70 border border-border hover:border-border-strong',
     };
 
     const paddings = {
@@ -55,7 +56,7 @@ export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn('text-xl font-semibold text-text', className)}
+      className={cn('text-lg font-semibold tracking-tight text-text', className)}
       {...props}
     />
   )
@@ -67,7 +68,7 @@ export interface CardDescriptionProps extends HTMLAttributes<HTMLParagraphElemen
 
 export const CardDescription = forwardRef<HTMLParagraphElement, CardDescriptionProps>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn('text-text-muted mt-1', className)} {...props} />
+    <p ref={ref} className={cn('text-text-muted mt-1.5 text-sm leading-relaxed', className)} {...props} />
   )
 );
 

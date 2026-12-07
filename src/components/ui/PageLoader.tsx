@@ -27,7 +27,11 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
   const [progress, setProgress] = useState(0);
   const [finalMessage, setFinalMessage] = useState('');
   const [showLoader, setShowLoader] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
 
   const messageIndexRef = useRef(0);
   const progressIntervalRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
@@ -131,8 +135,6 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mediaQuery.matches);
-
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mediaQuery.addEventListener('change', handler);
 

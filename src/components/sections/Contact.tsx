@@ -1,148 +1,196 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/Card';
+import {
+  Mail,
+  MapPin,
+  Clock,
+  ArrowUpRight,
+  GitBranch,
+  Briefcase,
+  Check,
+  Copy,
+  Send,
+} from 'lucide-react';
 import { Button } from '../ui/Button';
 import { personalInfo } from '../../data/portfolio';
-import { Mail, MapPin, Clock, ExternalLink, GitBranch, Briefcase } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 const contactMethods = [
   {
     title: 'Email',
-    description: 'Best for project inquiries',
+    subtitle: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    label: personalInfo.email,
     icon: Mail,
+    external: false,
   },
   {
     title: 'GitHub',
-    description: 'Open source and code samples',
-    href: personalInfo.socialLinks.find(s => s.platform === 'github')?.url || '#',
+    subtitle: 'github.com/tinkltos',
+    href: personalInfo.socialLinks.find((s) => s.platform === 'github')?.url || '#',
     icon: GitBranch,
+    external: true,
   },
   {
     title: 'LinkedIn',
-    description: 'Professional network',
-    href: personalInfo.socialLinks.find(s => s.platform === 'linkedin')?.url || '#',
-    icon: ExternalLink,
+    subtitle: 'linkedin.com/in/tinkltos',
+    href: personalInfo.socialLinks.find((s) => s.platform === 'linkedin')?.url || '#',
+    icon: ArrowUpRight,
+    external: true,
   },
   {
     title: 'Fiverr',
-    description: 'Freelance services',
-    href: personalInfo.socialLinks.find(s => s.platform === 'fiverr')?.url || '#',
+    subtitle: 'Freelance services',
+    href: personalInfo.socialLinks.find((s) => s.platform === 'fiverr')?.url || '#',
     icon: Briefcase,
+    external: true,
   },
 ];
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore if clipboard unavailable
+    }
+  };
+
   return (
-    <section id="contact" className="section bg-bg" aria-labelledby="contact-title">
+    <section id="contact" className="section border-t border-border/60" aria-labelledby="contact-title">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <span className="section-kicker">05 / Get In Touch</span>
           <h2 id="contact-title" className="section-title">
-            Contact
+            Let&apos;s build something together.
           </h2>
           <p className="section-subtitle">
-            Open to discussing new projects, ideas, or opportunities.
+            Available for full-stack product engineering, backend systems, and AI automation projects.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="lg:col-span-5 space-y-5 min-w-0"
           >
-            <Card>
-              <CardHeader>
-                <CardTitle>Let's Work Together</CardTitle>
-                <CardDescription>
-                  Whether you're a startup founder, agency, or recruiter, I'd love to hear from you.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {contactMethods.map((method, index) => (
-                  <motion.a
+            <div className="surface-panel rounded-2xl p-6 space-y-5">
+              <div>
+                <h3 className="text-lg font-semibold text-text">Direct Channels</h3>
+                <p className="text-sm text-text-muted mt-1">
+                  Reach out directly via email or connect on any platform below.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-black/30 border border-white/[0.08]">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Mail className="w-4 h-4 text-accent-bright shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-xs sm:text-sm text-text truncate">
+                    {personalInfo.email}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] font-mono text-xs text-text transition-colors shrink-0"
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                      <span className="text-emerald-300">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="space-y-2.5">
+                {contactMethods.map((method) => (
+                  <a
                     key={method.title}
                     href={method.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="group flex items-center gap-4 p-4 rounded-xl bg-border-light/50 hover:bg-border-light transition-colors"
-                    aria-label={method.title === 'Email' ? `Send email to ${method.label}` : `Visit ${method.title} profile`}
+                    target={method.external ? '_blank' : undefined}
+                    rel={method.external ? 'noopener noreferrer' : undefined}
+                    className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
+                    aria-label={
+                      method.title === 'Email'
+                        ? `Send email to ${method.subtitle}`
+                        : `Visit ${method.title} profile`
+                    }
                   >
-                    <div className="p-3 rounded-xl bg-accent-light text-accent flex-shrink-0">
-                      <method.icon className="w-5 h-5" aria-hidden="true" />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-lg bg-accent-light border border-accent-bright/20 text-accent-bright flex items-center justify-center shrink-0">
+                        <method.icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-text group-hover:text-white">
+                          {method.title}
+                        </p>
+                        <p className="font-mono text-xs text-text-light truncate">{method.subtitle}</p>
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-text mb-0.5 group-hover:text-accent transition-colors">{method.title}</h4>
-                      <p className="text-sm text-text-muted">{method.description}</p>
-                    </div>
-                    <ExternalLink className="w-5 h-5 text-text-light group-hover:text-accent transition-colors flex-shrink-0" aria-hidden="true" />
-                  </motion.a>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-text-light group-hover:text-accent-bright transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
                 ))}
+              </div>
 
-                <div className="pt-4 border-t border-border grid grid-cols-2 gap-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.4 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-border-light/50 hover:bg-border-light transition-colors"
-                  >
-                    <div className="p-3 rounded-xl bg-accent-light text-accent flex-shrink-0">
-                      <MapPin className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-text-muted">Location</p>
-                      <p className="font-medium text-text">{personalInfo.location}</p>
-                    </div>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.5 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-border-light/50 hover:bg-border-light transition-colors"
-                  >
-                    <div className="p-3 rounded-xl bg-accent-light text-accent flex-shrink-0">
-                      <Clock className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-text-muted">Availability</p>
-                      <p className="font-medium text-text">{personalInfo.availability}</p>
-                    </div>
-                  </motion.div>
+              <div className="pt-4 border-t border-border grid grid-cols-2 gap-3">
+                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-text-light uppercase mb-1">
+                    <MapPin className="w-3 h-3 text-accent-bright" aria-hidden="true" />
+                    Location
+                  </div>
+                  <p className="text-sm font-medium text-text">{personalInfo.location}</p>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-text-light uppercase mb-1">
+                    <Clock className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+                    Status
+                  </div>
+                  <p className="text-sm font-medium text-text">{personalInfo.availability}</p>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
+          {/* Right: Inquiry Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-7 min-w-0"
           >
-            <Card>
-              <CardHeader>
-                <CardTitle>Send a Message</CardTitle>
-                <CardDescription>
-                  Fill out the form and I'll get back to you.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ContactForm />
-              </CardContent>
-            </Card>
+            <div className="surface-panel rounded-2xl p-6 sm:p-8">
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-text">Send a Message</h3>
+                <p className="text-sm text-text-muted mt-1">
+                  Share your project scope or opportunity details to compose a pre-filled email.
+                </p>
+              </div>
+              <ContactForm />
+            </div>
           </motion.div>
         </div>
       </div>
@@ -150,37 +198,83 @@ export function Contact() {
   );
 }
 
+interface FormErrors {
+  name?: string;
+  email?: string;
+  subject?: string;
+  message?: string;
+}
+
+const subjectLabels: Record<string, string> = {
+  project: 'Project Inquiry',
+  freelance: 'Freelance Work',
+  collaboration: 'Collaboration',
+  job: 'Job Opportunity',
+  other: 'General Inquiry',
+};
+
 function ContactForm() {
-  const [formData, setFormData] = React.useState({
+  const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
-  const [status, setStatus] = React.useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<'idle' | 'ready'>('idle');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!formData.name.trim()) next.name = 'Please enter your name.';
+    if (!formData.email.trim()) {
+      next.email = 'Please enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      next.email = 'Please enter a valid email address.';
+    }
+    if (!formData.subject) next.subject = 'Please select a topic.';
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      next.message = 'Please include at least 10 characters about your project.';
+    }
+    return next;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('submitting');
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatus('idle');
+      return;
+    }
 
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setErrors({});
+    const topicLabel = subjectLabels[formData.subject] || formData.subject;
+    const subjectLine = encodeURIComponent(`[Portfolio] ${topicLabel} from ${formData.name.trim()}`);
+    const bodyText = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nTopic: ${topicLabel}\n\n${formData.message.trim()}`
+    );
 
-    setStatus('success');
-    setFormData({ name: '', email: '', subject: '', message: '' });
-
-    setTimeout(() => setStatus('idle'), 5000);
+    window.location.href = `mailto:${personalInfo.email}?subject=${subjectLine}&body=${bodyText}`;
+    setStatus('ready');
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
-  const inputClass = "w-full px-4 py-3.5 rounded-xl bg-bg border border-border text-text placeholder-text-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all min-h-[48px]";
-  const labelClass = "block text-sm font-medium text-text mb-2";
+  const inputBase =
+    'w-full px-4 py-3 rounded-xl bg-[#0a0c10] border text-sm text-text placeholder:text-text-light/70 focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors min-h-[44px]';
+  const labelClass = 'block text-xs font-mono uppercase tracking-wider text-text-muted mb-2';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      <div className="grid sm:grid-cols-2 gap-5">
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className={labelClass}>
             Name <span className="text-error" aria-hidden="true">*</span>
@@ -192,11 +286,19 @@ function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            className={inputClass}
-            placeholder="Your name"
             aria-required="true"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'name-error' : undefined}
+            className={cn(inputBase, errors.name ? 'border-error/70' : 'border-border-strong')}
+            placeholder="Your name"
           />
+          {errors.name && (
+            <p id="name-error" className="text-xs text-error mt-1.5" role="alert">
+              {errors.name}
+            </p>
+          )}
         </div>
+
         <div>
           <label htmlFor="email" className={labelClass}>
             Email <span className="text-error" aria-hidden="true">*</span>
@@ -208,16 +310,23 @@ function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             required
-            className={inputClass}
-            placeholder="your@email.com"
             aria-required="true"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            className={cn(inputBase, errors.email ? 'border-error/70' : 'border-border-strong')}
+            placeholder="you@company.com"
           />
+          {errors.email && (
+            <p id="email-error" className="text-xs text-error mt-1.5" role="alert">
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
 
       <div>
         <label htmlFor="subject" className={labelClass}>
-          Subject <span className="text-error" aria-hidden="true">*</span>
+          Topic <span className="text-error" aria-hidden="true">*</span>
         </label>
         <select
           id="subject"
@@ -225,8 +334,10 @@ function ContactForm() {
           value={formData.subject}
           onChange={handleChange}
           required
-          className={inputClass}
           aria-required="true"
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? 'subject-error' : undefined}
+          className={cn(inputBase, errors.subject ? 'border-error/70' : 'border-border-strong')}
         >
           <option value="">Select a topic</option>
           <option value="project">Project Inquiry</option>
@@ -235,6 +346,11 @@ function ContactForm() {
           <option value="job">Job Opportunity</option>
           <option value="other">Other</option>
         </select>
+        {errors.subject && (
+          <p id="subject-error" className="text-xs text-error mt-1.5" role="alert">
+            {errors.subject}
+          </p>
+        )}
       </div>
 
       <div>
@@ -248,47 +364,56 @@ function ContactForm() {
           onChange={handleChange}
           required
           rows={5}
-          className={inputClass + " resize-y min-h-[140px]"}
-          placeholder="Tell me about your project, timeline, and budget..."
           aria-required="true"
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'message-error' : undefined}
+          className={cn(
+            inputBase,
+            'resize-y min-h-[132px]',
+            errors.message ? 'border-error/70' : 'border-border-strong'
+          )}
+          placeholder="Tell me about your project, timeline, and goals..."
         />
+        {errors.message && (
+          <p id="message-error" className="text-xs text-error mt-1.5" role="alert">
+            {errors.message}
+          </p>
+        )}
       </div>
 
-      <Button type="submit" className="w-full sm:w-auto min-h-[48px]" size="md" loading={status === 'submitting'}>
-        {status === 'submitting' ? 'Sending...' : status === 'success' ? 'Message Sent!' : 'Send Message'}
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <Button
+          type="submit"
+          variant="primary"
+          size="md"
+          leftIcon={<Send className="w-4 h-4" aria-hidden="true" />}
+          className="w-full sm:w-auto"
+        >
+          Compose Email
+        </Button>
 
-      {status === 'success' && (
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
+        <span className="font-mono text-xs text-text-light">
+          Opens your default mail client
+        </span>
+      </div>
+
+      {status === 'ready' && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-success text-sm flex items-center gap-2"
+          className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-sm flex items-start gap-2.5"
           role="status"
         >
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-          Thanks for reaching out. I'll get back to you soon.
-        </motion.p>
+          <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            Email draft prepared for{' '}
+            <a href={`mailto:${personalInfo.email}`} className="underline font-medium">
+              {personalInfo.email}
+            </a>
+            . If your mail app didn&apos;t open, use the copy button on the left.
+          </span>
+        </motion.div>
       )}
-
-      {status === 'error' && (
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-error text-sm flex items-center gap-2"
-          role="alert"
-        >
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-          Something went wrong. Please try again or email me directly.
-        </motion.p>
-      )}
-
-      <p className="text-xs text-text-light text-center">
-        By submitting this form, you agree to your data being processed in accordance with my privacy policy.
-      </p>
     </form>
   );
 }

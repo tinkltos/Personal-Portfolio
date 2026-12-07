@@ -1,107 +1,119 @@
 import { motion } from 'framer-motion';
-import { personalInfo, cvData } from '../../data/portfolio';
-import { Badge } from '../ui/Badge';
+import { Globe, MapPin, Sparkles } from 'lucide-react';
+import { personalInfo, cvData, languages } from '../../data/portfolio';
+
+const focusAreas = [
+  { index: '01', name: 'Full Stack Development', detail: 'React, Angular, TypeScript interfaces' },
+  { index: '02', name: 'Backend Engineering', detail: 'Node.js, NestJS, Express, FastAPI' },
+  { index: '03', name: 'API & Data Architecture', detail: 'REST, GraphQL, WebSockets, PostgreSQL' },
+  { index: '04', name: 'Business Automation', detail: 'n8n pipelines & Telegram Mini Apps' },
+  { index: '05', name: 'AI Integrations', detail: 'OpenAI APIs, LangChain, local ComfyUI' },
+];
 
 export function About() {
-  const focusAreas = [
-    'Full Stack Development',
-    'Backend Engineering',
-    'API Architecture',
-    'Business Automation',
-    'AI Integrations',
-  ];
-
   return (
-    <section id="about" className="section bg-bg" aria-labelledby="about-title">
+    <section id="about" className="section border-t border-border/60" aria-labelledby="about-title">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <span className="section-kicker">01 / About</span>
           <h2 id="about-title" className="section-title">
-            About
+            Engineering products end to end.
           </h2>
           <p className="section-subtitle">
-            A brief introduction to my background and what I do.
+            From system design and database modeling to refined user interfaces and production deployment.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Narrative */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="lg:col-span-7 space-y-6 min-w-0"
           >
-            <div className="space-y-6">
-              <p className="text-lg text-text-muted leading-relaxed">
-                {cvData.summary}
-              </p>
-              <p className="text-base text-text-muted leading-relaxed">
-                I build end-to-end software products from architecture and API design
-                to polished interfaces and production deployment. My work spans web applications,
-                backend systems, and AI automation tools that solve real business problems.
-              </p>
-              <p className="text-base text-text-muted leading-relaxed">
-                Currently focused on AI automation workflows, local-first AI applications, and helping
-                businesses integrate AI into existing systems through n8n, custom
-                integrations, and Telegram-based products.
-              </p>
-            </div>
+            <p className="text-lg text-text leading-relaxed font-normal">
+              {cvData.summary}
+            </p>
+            <p className="text-base text-text-muted leading-relaxed">
+              I build end-to-end software products from architecture and API design
+              to polished interfaces and production deployment. My work spans web applications,
+              backend systems, and AI automation tools that solve real business problems.
+            </p>
+            <p className="text-base text-text-muted leading-relaxed">
+              Currently focused on AI automation workflows, local-first AI applications, and helping
+              businesses integrate AI into existing systems through n8n, custom
+              integrations, and Telegram-based products.
+            </p>
 
-            <div className="flex flex-wrap gap-2" role="list" aria-label="Focus areas">
-              {focusAreas.map((area) => (
-                <Badge key={area} variant="outline" role="listitem">
-                  {area}
-                </Badge>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
-              <div>
-                <p className="text-sm text-text-light">Location</p>
-                <p className="text-base font-medium text-text">{personalInfo.location}</p>
+            <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-border">
+              <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
+                <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
+                  Location
+                </div>
+                <p className="text-sm font-medium text-text">{personalInfo.location}</p>
               </div>
-              <div>
-                <p className="text-sm text-text-light">Availability</p>
-                <p className="text-base font-medium text-text">{personalInfo.availability}</p>
+              <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
+                <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                  Availability
+                </div>
+                <p className="text-sm font-medium text-text">{personalInfo.availability}</p>
+              </div>
+              <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
+                <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
+                  <Globe className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
+                  Languages
+                </div>
+                <p className="text-sm font-medium text-text">
+                  {languages.map((l) => l.name).join(' · ')}
+                </p>
               </div>
             </div>
           </motion.div>
 
+          {/* Structured Capabilities Inspector */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="lg:col-span-5 min-w-0"
           >
-            <div className="aspect-square max-w-md mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-accent-light to-transparent rounded-2xl blur-2xl opacity-30" aria-hidden="true" />
-              <div className="relative rounded-2xl border border-border bg-bg-elevated p-8 h-full flex items-center justify-center">
-                <div className="text-center max-w-xs">
-                  <svg
-                    className="w-24 h-24 mx-auto text-accent mb-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                    />
-                  </svg>
-                  <h3 className="text-xl font-semibold text-text mb-2">Software Craftsmanship</h3>
-                  <p className="text-text-muted">
-                    Clean code, thoughtful architecture, and attention to detail in every project.
-                  </p>
+            <div className="surface-panel rounded-2xl overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-white/[0.02]">
+                <span className="font-mono text-xs text-text-muted">capabilities.manifest</span>
+                <span className="font-mono text-[11px] text-accent-bright">5 domains</span>
+              </div>
+              <ul className="divide-y divide-border" role="list" aria-label="Core focus areas">
+                {focusAreas.map((area) => (
+                  <li key={area.index} className="px-5 py-3.5 flex items-start gap-4 hover:bg-white/[0.02] transition-colors">
+                    <span className="font-mono text-xs text-accent-bright pt-0.5 shrink-0">
+                      {area.index}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-text">{area.name}</p>
+                      <p className="text-xs text-text-muted mt-0.5">{area.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="px-5 py-3.5 border-t border-border bg-black/20 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs text-text-light">Communication</span>
+                <div className="flex flex-wrap gap-3 font-mono text-xs text-text-muted">
+                  {languages.map((lang) => (
+                    <span key={lang.name}>
+                      {lang.name} <span className="text-text-light">({lang.level})</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

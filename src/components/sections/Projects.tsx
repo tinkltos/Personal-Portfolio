@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, GitBranch, ExternalLink } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, GitBranch, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Card, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { projects } from '../../data/portfolio';
@@ -13,6 +13,12 @@ const statusConfig = {
   planned: { label: 'Planned', variant: 'neutral' as const },
 };
 
+const previewSurfaceByProject: Record<string, string> = {
+  nutribot: 'bg-[#e9edf2] p-2',
+  'business-crm': 'bg-[#09161b] p-2',
+  'local-ai-video-studio': 'bg-[#0b0d12]',
+};
+
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -23,51 +29,74 @@ export function Projects() {
     document.body.style.overflow = 'hidden';
   };
 
-  const closeProject = () => {
+  const closeProject = useCallback(() => {
     setSelectedProject(null);
     document.body.style.overflow = '';
-  };
+  }, []);
 
-  const nextImage = () => {
+  const nextImage = useCallback(() => {
     if (selectedProject) {
       setCurrentImageIndex((prev) => (prev + 1) % selectedProject.images.length);
     }
-  };
+  }, [selectedProject]);
 
-  const prevImage = () => {
+  const prevImage = useCallback(() => {
     if (selectedProject) {
-      setCurrentImageIndex((prev) => (prev - 1 + selectedProject.images.length) % selectedProject.images.length);
+      setCurrentImageIndex(
+        (prev) => (prev - 1 + selectedProject.images.length) % selectedProject.images.length
+      );
     }
-  };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeProject();
+      if (e.key === 'ArrowRight' && selectedProject.images.length > 1) nextImage();
+      if (e.key === 'ArrowLeft' && selectedProject.images.length > 1) prevImage();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject, closeProject, nextImage, prevImage]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
 
   const featuredProjects = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
+    <section id="projects" className="section border-t border-border/60" aria-labelledby="projects-title">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <span className="section-kicker">02 / Selected Work</span>
           <h2 id="projects-title" className="section-title">
             Featured Projects
           </h2>
           <p className="section-subtitle">
-            Selected work showcasing full-stack development, AI integration, and automation solutions.
+            Production web applications, custom CRM platforms, and AI-powered tools built from architecture to release.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featuredProjects.map((project, index) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="flex"
             >
               <ProjectCard project={project} onClick={() => openProject(project)} />
             </motion.article>
@@ -82,130 +111,171 @@ export function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md"
             onClick={closeProject}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-bg-elevated rounded-2xl border border-border"
+              exit={{ opacity: 0, scale: 0.97, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#101218] rounded-2xl border border-border-strong shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-bg-elevated/80 backdrop-blur-sm border border-border text-text-muted hover:text-text hover:bg-border-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                onClick={closeProject}
-                aria-label="Close project details"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="p-6 lg:p-8">
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 id="project-modal-title" className="text-2xl lg:text-3xl font-bold text-text">
-                        {selectedProject.name}
-                      </h3>
-                      <Badge variant={statusConfig[selectedProject.status].variant}>
-                        {statusConfig[selectedProject.status].label}
-                      </Badge>
-                    </div>
-                    <p className="text-accent font-medium">{selectedProject.tagline}</p>
+              <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 sm:px-8 py-5 bg-[#101218]/95 backdrop-blur-xl border-b border-border">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                    <h3 id="project-modal-title" className="text-xl sm:text-2xl font-semibold text-text">
+                      {selectedProject.name}
+                    </h3>
+                    <Badge variant={statusConfig[selectedProject.status].variant} size="sm">
+                      {statusConfig[selectedProject.status].label}
+                    </Badge>
                   </div>
+                  <p className="text-sm text-accent-bright font-medium">{selectedProject.tagline}</p>
                 </div>
 
-                {selectedProject.images.length > 0 && (
-                  <div className="relative aspect-video rounded-xl overflow-hidden bg-border-light mb-6">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={currentImageIndex}
-                        src={selectedProject.images[currentImageIndex].src}
-                        alt={selectedProject.images[currentImageIndex].alt}
-                        className="w-full h-full object-cover"
-                        initial={{ opacity: 0, scale: 1.02 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.3 }}
-                      />
-                    </AnimatePresence>
+                <button
+                  type="button"
+                  className="p-2 rounded-xl bg-white/[0.05] border border-border text-text-muted hover:text-text hover:bg-white/[0.1] transition-colors shrink-0"
+                  onClick={closeProject}
+                  aria-label="Close project details"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
 
-                    {selectedProject.images.length > 1 && (
-                      <>
-                        <button
-                          onClick={prevImage}
-                          className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-bg-elevated/80 backdrop-blur-sm border border-border text-text hover:bg-border-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          aria-label="Previous image"
-                        >
-                          <ChevronLeft className="w-5 h-5" />
-                        </button>
-                        <button
-                          onClick={nextImage}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-bg-elevated/80 backdrop-blur-sm border border-border text-text hover:bg-border-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          aria-label="Next image"
-                        >
-                          <ChevronRight className="w-5 h-5" />
-                        </button>
-                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
-                          {selectedProject.images.map((_, i) => (
+              <div className="p-5 sm:p-8 space-y-7">
+                {selectedProject.images.length > 0 && (
+                  <div className="rounded-xl overflow-hidden border border-border bg-[#0b0d12]">
+                    <div
+                      className={cn(
+                        'relative aspect-video overflow-hidden flex items-center justify-center',
+                        currentImageIndex === 0
+                          ? previewSurfaceByProject[selectedProject.id] || 'bg-[#0b0d12]'
+                          : 'bg-[#0b0d12]'
+                      )}
+                    >
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={selectedProject.images[currentImageIndex].src}
+                          src={selectedProject.images[currentImageIndex].src}
+                          alt={selectedProject.images[currentImageIndex].alt}
+                          className={cn(
+                            'w-full h-full',
+                            currentImageIndex === 0 && selectedProject.id !== 'local-ai-video-studio'
+                              ? 'object-contain'
+                              : 'object-cover'
+                          )}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                        />
+                      </AnimatePresence>
+
+                      {selectedProject.images.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={prevImage}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white hover:bg-black/90 transition-colors"
+                            aria-label="Previous image"
+                          >
+                            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={nextImage}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white hover:bg-black/90 transition-colors"
+                            aria-label="Next image"
+                          >
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-border bg-white/[0.02]">
+                      <span className="text-xs font-mono text-text-muted">
+                        {selectedProject.images[currentImageIndex].caption ||
+                          selectedProject.images[currentImageIndex].alt}
+                      </span>
+
+                      {selectedProject.images.length > 1 && (
+                        <div className="flex items-center gap-1.5">
+                          {selectedProject.images.map((img, i) => (
                             <button
-                              key={i}
+                              key={img.src}
+                              type="button"
                               onClick={() => setCurrentImageIndex(i)}
                               className={cn(
-                                'w-2 h-2 rounded-full transition-all',
-                                i === currentImageIndex ? 'bg-accent w-6' : 'bg-text-light hover:bg-text-muted'
+                                'h-1.5 rounded-full transition-all',
+                                i === currentImageIndex
+                                  ? 'bg-accent-bright w-6'
+                                  : 'bg-white/20 w-2 hover:bg-white/40'
                               )}
                               aria-label={`Go to image ${i + 1}`}
                               aria-current={i === currentImageIndex ? 'true' : 'false'}
                             />
                           ))}
                         </div>
-                      </>
-                    )}
-
-                    {selectedProject.images[currentImageIndex].caption && (
-                      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-white text-sm">
-                        {selectedProject.images[currentImageIndex].caption}
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 )}
 
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-sm font-semibold text-text-light uppercase tracking-wider mb-3">Overview</h4>
+                    <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
+                      Overview
+                    </h4>
                     <p className="text-text-muted leading-relaxed">{selectedProject.description}</p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6 p-5 rounded-xl bg-white/[0.025] border border-border">
                     <div>
-                      <h4 className="text-sm font-semibold text-text-light uppercase tracking-wider mb-3">Problem</h4>
-                      <p className="text-text-muted leading-relaxed">{selectedProject.problem}</p>
+                      <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
+                        Problem
+                      </h4>
+                      <p className="text-sm text-text-muted leading-relaxed">{selectedProject.problem}</p>
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-text-light uppercase tracking-wider mb-3">My Contribution</h4>
-                      <p className="text-text-muted leading-relaxed">{selectedProject.contribution}</p>
+                      <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
+                        Contribution
+                      </h4>
+                      <p className="text-sm text-text-muted leading-relaxed">
+                        {selectedProject.contribution}
+                      </p>
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-semibold text-text-light uppercase tracking-wider mb-3">Technology Stack</h4>
+                    <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-3">
+                      Technology Stack
+                    </h4>
                     <div className="flex flex-wrap gap-2" role="list">
                       {selectedProject.techStack.map((tech) => (
-                        <Badge key={tech} variant="neutral" role="listitem">
+                        <span
+                          key={tech}
+                          role="listitem"
+                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-text-muted"
+                        >
                           {tech}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
                   </div>
 
                   {selectedProject.links.length > 0 && (
-                    <div className="pt-4 border-t border-border">
-                      <h4 className="text-sm font-semibold text-text-light uppercase tracking-wider mb-3">Links</h4>
+                    <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
+                      <span className="font-mono text-xs text-text-light">
+                        {formatDate(selectedProject.startDate)} –{' '}
+                        {selectedProject.endDate ? formatDate(selectedProject.endDate) : 'Present'}
+                      </span>
                       <div className="flex flex-wrap gap-3">
                         {selectedProject.links.map((link) => (
                           <a
@@ -213,10 +283,14 @@ export function Projects() {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-accent text-accent hover:bg-accent-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-white/[0.06] border border-white/[0.12] text-text hover:bg-white/[0.12] hover:border-white/[0.2] transition-colors"
                           >
-                            {link.type === 'github' ? <GitBranch className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
-                            {link.label}
+                            {link.type === 'github' ? (
+                              <GitBranch className="w-4 h-4 text-accent-bright" aria-hidden="true" />
+                            ) : (
+                              <ExternalLink className="w-4 h-4 text-accent-bright" aria-hidden="true" />
+                            )}
+                            <span>{link.label}</span>
                           </a>
                         ))}
                       </div>
@@ -233,56 +307,92 @@ export function Projects() {
 }
 
 function ProjectCard({ project, onClick }: { project: Project; onClick: () => void }) {
+  const surfaceClass = previewSurfaceByProject[project.id] || 'bg-[#0b0d12]';
+  const isContainPreview = project.id !== 'local-ai-video-studio';
+
   return (
-    <Card variant="interactive" onClick={onClick} className="h-full flex flex-col">
-      <div className="relative aspect-video overflow-hidden bg-border-light">
+    <Card
+      variant="interactive"
+      padding="none"
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-label={`Inspect project ${project.name}`}
+      className="w-full flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+    >
+      <div className={cn('relative aspect-[16/10] overflow-hidden border-b border-border', surfaceClass)}>
         {project.images[0] ? (
           <img
             src={project.images[0].src}
             alt={project.images[0].alt}
-            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+            className={cn(
+              'w-full h-full transition-transform duration-300 group-hover:scale-[1.03]',
+              isContainPreview ? 'object-contain rounded-lg' : 'object-cover'
+            )}
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-text-light">
-            <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+          <div className="w-full h-full flex items-center justify-center text-text-light font-mono text-xs">
+            No preview
           </div>
         )}
-        <div className="absolute top-3 right-3 flex gap-1.5">
-          <Badge variant={statusConfig[project.status].variant} className="shadow-md">
+      </div>
+
+      <CardContent className="flex-1 flex flex-col p-6">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <span className="font-mono text-xs text-text-light">
+            {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : 'Present'}
+          </span>
+          <Badge variant={statusConfig[project.status].variant} size="sm">
             {statusConfig[project.status].label}
           </Badge>
         </div>
-      </div>
 
-      <CardContent className="flex-1 flex flex-col p-5">
         <div className="mb-3">
-          <h3 className="text-lg font-semibold text-text mb-1">{project.name}</h3>
-          <p className="text-sm text-accent font-medium">{project.tagline}</p>
+          <h3 className="text-xl font-semibold text-text tracking-tight group-hover:text-white transition-colors">
+            {project.name}
+          </h3>
+          <p className="text-sm text-accent-bright font-medium mt-1">{project.tagline}</p>
         </div>
 
-        <p className="text-text-muted text-sm leading-relaxed mb-4 flex-1">{project.description}</p>
+        <p className="text-text-muted text-sm leading-relaxed mb-5 flex-1">
+          {project.description}
+        </p>
 
-        <div className="flex flex-wrap gap-1.5 mb-4" role="list">
-          {project.techStack.slice(0, 5).map((tech) => (
-            <Badge key={tech} variant="neutral" className="text-xs" role="listitem">
+        <div className="flex flex-wrap gap-1.5 mb-5" role="list" aria-label="Technologies used">
+          {project.techStack.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              role="listitem"
+              className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-[11px] text-text-muted"
+            >
               {tech}
-            </Badge>
+            </span>
           ))}
-          {project.techStack.length > 5 && (
-            <Badge variant="neutral" className="text-xs" role="listitem">
-              +{project.techStack.length - 5} more
-            </Badge>
+          {project.techStack.length > 4 && (
+            <span
+              role="listitem"
+              className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.06] font-mono text-[11px] text-text-light"
+            >
+              +{project.techStack.length - 4}
+            </span>
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-border">
-          <span className="text-sm text-text-muted">
-            {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : 'Present'}
+        <div className="flex items-center justify-between pt-4 border-t border-border text-sm">
+          <span className="font-mono text-xs text-text-light">
+            {project.images.length} {project.images.length === 1 ? 'preview' : 'views'}
           </span>
-          <span className="text-sm font-medium text-accent">View details</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-text group-hover:text-accent-bright transition-colors">
+            <span>Inspect case study</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </span>
         </div>
       </CardContent>
     </Card>

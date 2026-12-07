@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#0B0D12"/>
+  <rect x="48" y="36" width="864" height="468" rx="18" fill="#11141C" stroke="rgba(255,255,255,0.1)"/>
+  <!-- Window Chrome -->
+  <rect x="48" y="36" width="864" height="48" rx="18" fill="#151924"/>
+  <rect x="48" y="66" width="864" height="18" fill="#151924"/>
+  <line x1="48" y1="84" x2="912" y2="84" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="76" cy="60" r="5" fill="#3B82F6"/>
+  <text x="96" y="64" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">NutriBot Mini App</text>
+  <text x="232" y="64" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280">React · Telegram Mini Apps SDK</text>
+  <rect x="780" y="48" width="108" height="24" rx="12" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)"/>
+  <text x="834" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34D399">Pro Active</text>
+
+  <!-- Left KPI Card: Daily Calories -->
+  <rect x="76" y="108" width="380" height="216" rx="14" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="104" y="140" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280" letter-spacing="1">DAILY ENERGY</text>
+  <text x="104" y="182" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700" fill="#F5F5F7">1,847</text>
+  <text x="208" y="182" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="500" fill="#6B7280">/ 2,200 kcal</text>
+  <rect x="104" y="206" width="324" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+  <rect x="104" y="206" width="272" height="8" rx="4" fill="#3B82F6"/>
+  <text x="104" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9CA3B4">353 kcal remaining for dinner target</text>
+  <rect x="104" y="264" width="100" height="36" rx="8" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.28)"/>
+  <text x="154" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#60A5FA">Photo Log</text>
+  <rect x="216" y="264" width="100" height="36" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="266" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9CA3B4">Voice Log</text>
+
+  <!-- Right Column: Macros + Recent Meals -->
+  <rect x="480" y="108" width="404" height="100" rx="14" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="506" y="138" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280" letter-spacing="1">MACRONUTRIENTS</text>
+  <text x="506" y="172" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#34D399">Protein 142g</text>
+  <text x="634" y="172" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#60A5FA">Carbs 189g</text>
+  <text x="756" y="172" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#FBBF24">Fat 67g</text>
+  <rect x="506" y="186" width="110" height="5" rx="2.5" fill="#34D399"/>
+  <rect x="634" y="186" width="104" height="5" rx="2.5" fill="#60A5FA"/>
+  <rect x="756" y="186" width="84" height="5" rx="2.5" fill="#FBBF24"/>
+
+  <rect x="480" y="224" width="404" height="100" rx="14" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="506" y="254" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280" letter-spacing="1">AI VISION RECOGNITION</text>
+  <text x="506" y="284" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#F5F5F7">Tuna Poke Bowl · 713 kcal</text>
+  <text x="506" y="305" font-family="JetBrains Mono, monospace" font-size="12" fill="#9CA3B4">Parsed via OpenAI Vision → Supabase</text>
+
+  <!-- Bottom Timeline Strip -->
+  <rect x="76" y="348" width="808" height="128" rx="14" fill="#0D1017" stroke="rgba(255,255,255,0.08)"/>
+  <text x="104" y="380" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B7280" letter-spacing="1">MEAL LOG STREAM</text>
+  <rect x="104" y="398" width="240" height="54" rx="10" fill="#141822" stroke="rgba(255,255,255,0.06)"/>
+  <text x="122" y="421" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">Iced Latte</text>
+  <text x="122" y="440" font-family="JetBrains Mono, monospace" font-size="11" fill="#9CA3B4">170 kcal · P 7g · C 31g</text>
+  <rect x="360" y="398" width="240" height="54" rx="10" fill="#141822" stroke="rgba(255,255,255,0.06)"/>
+  <text x="378" y="421" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">Omega-3 Eggs</text>
+  <text x="378" y="440" font-family="JetBrains Mono, monospace" font-size="11" fill="#9CA3B4">195 kcal · P 17g · F 13g</text>
+  <rect x="616" y="398" width="240" height="54" rx="10" fill="#141822" stroke="rgba(255,255,255,0.06)"/>
+  <text x="634" y="421" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">Subscription Billing</text>
+  <text x="634" y="440" font-family="JetBrains Mono, monospace" font-size="11" fill="#60A5FA">Telegram Stars API</text>
+</svg>
