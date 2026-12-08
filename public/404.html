@@ -1,49 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>Site Temporarily Unavailable</title>
+    <meta name="theme-color" content="#08090c" />
+    <title>404 — Сторінку не знайдено | Тарас Литвинський</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: system-ui, -apple-system, sans-serif;
-        background: #0a0a0f;
-        color: #e8e8ed;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #08090c;
+        color: #f5f5f7;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 2rem;
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
-      .container { text-align: center; max-width: 400px; }
-      h1 { font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
-      p { color: #888; margin-bottom: 1.5rem; }
-      .retry { 
-        display: inline-flex; 
-        align-items: center; 
-        gap: 0.5rem; 
-        padding: 0.75rem 1.5rem; 
-        background: #1e1e2e; 
-        color: #e8e8ed; 
-        border: 1px solid #333;
-        border-radius: 0.5rem; 
-        font-weight: 500; 
+      .card {
+        width: 100%;
+        max-width: 440px;
+        padding: 2rem;
+        border-radius: 1rem;
+        background: linear-gradient(180deg, rgba(22, 25, 34, 0.8) 0%, rgba(16, 18, 24, 0.94) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+      }
+      .code {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #60a5fa;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.75rem;
+      }
+      p {
+        color: #9ca3b4;
+        font-size: 0.9375rem;
+        margin-bottom: 1.5rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1.25rem;
+        border-radius: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
         text-decoration: none;
-        transition: background 0.2s, border-color 0.2s;
+        transition: background 0.18s ease, border-color 0.18s ease;
       }
-      .retry:hover { background: #2a2a3e; border-color: #444; }
-      @media (max-width: 480px) { h1 { font-size: 2rem; } }
+      .btn-primary {
+        background: #f5f5f7;
+        color: #08090c;
+      }
+      .btn-primary:hover { background: #ffffff; }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: #f5f5f7;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>Сайт недоступний</h1>
-      <p>Спробуйте оновити сторінку або зайдіть пізніше.</p>
-      <a href="/" class="retry" onclick="window.location.reload(); return false;">Оновити сторінку</a>
-    </div>
+    <main class="card">
+      <div class="code">HTTP 404</div>
+      <h1>Сторінку не знайдено</h1>
+      <p>Запитана адреса не існує або була переміщена. Перейдіть на головну сторінку портфоліо.</p>
+      <div class="actions">
+        <a href="/uk" class="btn btn-primary">Українською</a>
+        <a href="/en" class="btn btn-secondary">English version</a>
+      </div>
+    </main>
   </body>
 </html>

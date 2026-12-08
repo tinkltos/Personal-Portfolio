@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail,
@@ -10,19 +10,15 @@ import {
   Check,
   Copy,
   Send,
+  ChevronDown,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { usePersonalInfo } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
-import { useTranslation } from '../../i18n';
+import { useTranslation, type TranslationKeys } from '../../i18n';
 
-const subjectLabels: Record<string, string> = {
-  project: 'Project Inquiry',
-  freelance: 'Freelance Work',
-  collaboration: 'Collaboration',
-  job: 'Job Opportunity',
-  other: 'General Inquiry',
-};
+type SubjectKey = 'project' | 'freelance' | 'collaboration' | 'job' | 'other';
+type ContactMethodId = 'email' | 'github' | 'linkedin' | 'fiverr';
 
 interface FormErrors {
   name?: string;
@@ -31,7 +27,24 @@ interface FormErrors {
   message?: string;
 }
 
-function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; email: string }) {
+function getTopicLabel(subject: string, t: TranslationKeys): string {
+  switch (subject as SubjectKey) {
+    case 'project':
+      return t.contact.projectInquiry;
+    case 'freelance':
+      return t.contact.freelanceWork;
+    case 'collaboration':
+      return t.contact.collaboration;
+    case 'job':
+      return t.contact.jobOpportunity;
+    case 'other':
+      return t.contact.other;
+    default:
+      return subject;
+  }
+}
+
+function ContactForm({ t, email }: { t: TranslationKeys; email: string }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -40,6 +53,11 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'ready'>('idle');
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const subjectRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -62,14 +80,20 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setStatus('idle');
+      if (validationErrors.name) nameRef.current?.focus();
+      else if (validationErrors.email) emailRef.current?.focus();
+      else if (validationErrors.subject) subjectRef.current?.focus();
+      else if (validationErrors.message) messageRef.current?.focus();
       return;
     }
 
     setErrors({});
-    const topicLabel = subjectLabels[formData.subject] || formData.subject;
-    const subjectLine = encodeURIComponent(`[Portfolio] ${topicLabel} from ${formData.name.trim()}`);
+    const topicLabel = getTopicLabel(formData.subject, t);
+    const subjectLine = encodeURIComponent(
+      `[Portfolio] ${topicLabel} — ${formData.name.trim()}`
+    );
     const bodyText = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nTopic: ${topicLabel}\n\n${formData.message.trim()}`
+      `${t.contact.mailtoLabels.name}: ${formData.name.trim()}\n${t.contact.mailtoLabels.email}: ${formData.email.trim()}\n${t.contact.mailtoLabels.topic}: ${topicLabel}\n\n${formData.message.trim()}`
     );
 
     window.location.href = `mailto:${email}?subject=${subjectLine}&body=${bodyText}`;
@@ -87,7 +111,7 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
   };
 
   const inputBase =
-    'w-full px-4 py-3 rounded-xl bg-[#0a0c10] border text-sm text-text placeholder:text-text-light/70 focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors min-h-[44px]';
+    'w-full px-4 py-3 rounded-xl bg-[#0a0c10] border text-sm text-text placeholder:text-text-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:border-transparent transition-colors min-h-[44px]';
   const labelClass = 'block text-xs font-mono uppercase tracking-wider text-text-muted mb-2';
 
   return (
@@ -95,9 +119,13 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className={labelClass}>
-            {t.contact.name} <span className="text-error" aria-hidden="true">{t.contact.required}</span>
+            {t.contact.name}{' '}
+            <span className="text-error" aria-hidden="true">
+              {t.contact.required}
+            </span>
           </label>
           <input
+            ref={nameRef}
             type="text"
             id="name"
             name="name"
@@ -119,9 +147,13 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
 
         <div>
           <label htmlFor="email" className={labelClass}>
-            {t.contact.email} <span className="text-error" aria-hidden="true">{t.contact.required}</span>
+            {t.contact.email}{' '}
+            <span className="text-error" aria-hidden="true">
+              {t.contact.required}
+            </span>
           </label>
           <input
+            ref={emailRef}
             type="email"
             id="email"
             name="email"
@@ -144,26 +176,41 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
 
       <div>
         <label htmlFor="subject" className={labelClass}>
-          {t.contact.subject} <span className="text-error" aria-hidden="true">{t.contact.required}</span>
+          {t.contact.subject}{' '}
+          <span className="text-error" aria-hidden="true">
+            {t.contact.required}
+          </span>
         </label>
-        <select
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleChange}
-          required
-          aria-required="true"
-          aria-invalid={Boolean(errors.subject)}
-          aria-describedby={errors.subject ? 'subject-error' : undefined}
-          className={cn(inputBase, errors.subject ? 'border-error/70' : 'border-border-strong')}
-        >
-          <option value="">{t.contact.selectTopic}</option>
-          <option value="project">{t.contact.projectInquiry}</option>
-          <option value="freelance">{t.contact.freelanceWork}</option>
-          <option value="collaboration">{t.contact.collaboration}</option>
-          <option value="job">{t.contact.jobOpportunity}</option>
-          <option value="other">{t.contact.other}</option>
-        </select>
+        <div className="relative">
+          <select
+            ref={subjectRef}
+            id="subject"
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.subject)}
+            aria-describedby={errors.subject ? 'subject-error' : undefined}
+            className={cn(
+              inputBase,
+              'appearance-none pr-10',
+              !formData.subject && 'text-text-light',
+              errors.subject ? 'border-error/70' : 'border-border-strong'
+            )}
+          >
+            <option value="">{t.contact.selectTopic}</option>
+            <option value="project">{t.contact.projectInquiry}</option>
+            <option value="freelance">{t.contact.freelanceWork}</option>
+            <option value="collaboration">{t.contact.collaboration}</option>
+            <option value="job">{t.contact.jobOpportunity}</option>
+            <option value="other">{t.contact.other}</option>
+          </select>
+          <ChevronDown
+            className="w-4 h-4 text-text-muted pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+        </div>
         {errors.subject && (
           <p id="subject-error" className="text-xs text-error mt-1.5" role="alert">
             {errors.subject}
@@ -173,9 +220,13 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
 
       <div>
         <label htmlFor="message" className={labelClass}>
-          {t.contact.message} <span className="text-error" aria-hidden="true">{t.contact.required}</span>
+          {t.contact.message}{' '}
+          <span className="text-error" aria-hidden="true">
+            {t.contact.required}
+          </span>
         </label>
         <textarea
+          ref={messageRef}
           id="message"
           name="message"
           value={formData.message}
@@ -210,9 +261,7 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
           {t.contact.composeEmail}
         </Button>
 
-        <span className="font-mono text-xs text-text-light">
-          {t.contact.opensMailClient}
-        </span>
+        <span className="font-mono text-xs text-text-light">{t.contact.opensMailClient}</span>
       </div>
 
       {status === 'ready' && (
@@ -224,7 +273,7 @@ function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; 
         >
           <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            {t.contact.successTitle} {' '}
+            {t.contact.successTitle}{' '}
             <a href={`mailto:${email}`} className="underline font-medium">
               {email}
             </a>
@@ -240,42 +289,61 @@ export function Contact() {
   const { t } = useTranslation();
   const personalInfo = usePersonalInfo();
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personalInfo.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Ignore if clipboard unavailable
+      // Clipboard unavailable
     }
   };
 
-  const contactMethods = [
+  const contactMethods: ReadonlyArray<{
+    id: ContactMethodId;
+    title: string;
+    subtitle: string;
+    href: string;
+    icon: typeof Mail;
+    external: boolean;
+  }> = [
     {
-      titleKey: 'contact.methods.email.title',
+      id: 'email',
+      title: t.contact.methods.email.title,
       subtitle: personalInfo.email,
       href: `mailto:${personalInfo.email}`,
       icon: Mail,
       external: false,
     },
     {
-      titleKey: 'contact.methods.github.title',
+      id: 'github',
+      title: t.contact.methods.github.title,
       subtitle: 'github.com/tinkltos',
       href: personalInfo.socialLinks.find((s) => s.platform === 'github')?.url || '#',
       icon: GitBranch,
       external: true,
     },
     {
-      titleKey: 'contact.methods.linkedin.title',
+      id: 'linkedin',
+      title: t.contact.methods.linkedin.title,
       subtitle: 'linkedin.com/in/tinkltos',
       href: personalInfo.socialLinks.find((s) => s.platform === 'linkedin')?.url || '#',
       icon: ArrowUpRight,
       external: true,
     },
     {
-      titleKey: 'contact.methods.fiverr.title',
-      subtitle: t.common.freelanceServices || 'Freelance services',
+      id: 'fiverr',
+      title: t.contact.methods.fiverr.title,
+      subtitle: t.common.freelanceServices,
       href: personalInfo.socialLinks.find((s) => s.platform === 'fiverr')?.url || '#',
       icon: Briefcase,
       external: true,
@@ -296,9 +364,7 @@ export function Contact() {
           <h2 id="contact-title" className="section-title">
             {t.contact.title}
           </h2>
-          <p className="section-subtitle">
-            {t.contact.subtitle}
-          </p>
+          <p className="section-subtitle">{t.contact.subtitle}</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -343,20 +409,23 @@ export function Contact() {
                     </>
                   )}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? t.contact.copiedAnnouncement : ''}
+                </span>
               </div>
 
               <div className="space-y-2.5">
                 {contactMethods.map((method) => (
                   <a
-                    key={method.titleKey}
+                    key={method.id}
                     href={method.href}
                     target={method.external ? '_blank' : undefined}
                     rel={method.external ? 'noopener noreferrer' : undefined}
                     className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
                     aria-label={
-                      method.titleKey === 'contact.methods.email.title'
+                      method.id === 'email'
                         ? `${t.contact.sendEmail} ${method.subtitle}`
-                        : `${t.contact.visitProfile} ${t[method.titleKey]}`
+                        : `${t.contact.visitProfile} ${method.title}`
                     }
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -365,9 +434,11 @@ export function Contact() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-text group-hover:text-white">
-                          {t[method.titleKey]}
+                          {method.title}
                         </p>
-                        <p className="font-mono text-xs text-text-light truncate">{method.subtitle}</p>
+                        <p className="font-mono text-xs text-text-light truncate">
+                          {method.subtitle}
+                        </p>
                       </div>
                     </div>
                     <ArrowUpRight
@@ -380,14 +451,14 @@ export function Contact() {
 
               <div className="pt-4 border-t border-border grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-text-light uppercase mb-1">
+                  <div className="flex items-center gap-1.5 font-mono text-xs text-text-light uppercase mb-1">
                     <MapPin className="w-3 h-3 text-accent-bright" aria-hidden="true" />
                     {t.contact.location}
                   </div>
                   <p className="text-sm font-medium text-text">{personalInfo.location}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-text-light uppercase mb-1">
+                  <div className="flex items-center gap-1.5 font-mono text-xs text-text-light uppercase mb-1">
                     <Clock className="w-3 h-3 text-emerald-400" aria-hidden="true" />
                     {t.contact.status}
                   </div>

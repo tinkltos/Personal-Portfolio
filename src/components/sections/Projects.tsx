@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, GitBranch, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Card, CardContent } from '../ui/Card';
@@ -6,45 +6,81 @@ import { Badge } from '../ui/Badge';
 import { useProjects } from '../../data/portfolio';
 import type { Project } from '../../types';
 import { cn } from '../../utils/cn';
-import { useTranslation } from '../../i18n';
+import { useTranslation, type TranslationKeys, type Locale } from '../../i18n';
+import { formatMonthYear } from '../../utils/date';
 
-const statusConfig = {
-  completed: { labelKey: 'projects.status.completed', variant: 'success' as const },
-  'in-progress': { labelKey: 'projects.status.inProgress', variant: 'default' as const },
-  planned: { labelKey: 'projects.status.planned', variant: 'neutral' as const },
-};
+const statusVariants = {
+  completed: 'success',
+  'in-progress': 'default',
+  planned: 'neutral',
+} as const;
+
+function getStatusLabel(status: Project['status'], t: TranslationKeys): string {
+  switch (status) {
+    case 'completed':
+      return t.projects.status.completed;
+    case 'in-progress':
+      return t.projects.status.inProgress;
+    case 'planned':
+      return t.projects.status.planned;
+  }
+}
+
+function getViewsLabel(count: number, t: TranslationKeys, locale: Locale): string {
+  if (count === 1) return t.projects.preview;
+  if (locale === 'uk') {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return t.projects.viewsOne;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return t.projects.viewsFew;
+    return t.projects.viewsMany;
+  }
+  return t.projects.viewsMany;
+}
 
 const previewSurfaceByProject: Record<string, string> = {
-  nutribot: 'bg-[#e9edf2] p-2',
+  nutribot: 'bg-[#0d1016] p-2.5',
   'business-crm': 'bg-[#09161b] p-2',
   'local-ai-video-studio': 'bg-[#0b0d12]',
 };
 
 export function Projects() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const projects = useProjects();
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const openProject = (project: Project) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const selectedProject = selectedProjectId
+    ? projects.find((p) => p.id === selectedProjectId) ?? null
+    : null;
+
+  const openProject = (projectId: string) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     setCurrentImageIndex(0);
-    setSelectedProject(project);
+    setSelectedProjectId(projectId);
     document.body.style.overflow = 'hidden';
   };
 
   const closeProject = useCallback(() => {
-    setSelectedProject(null);
+    setSelectedProjectId(null);
     document.body.style.overflow = '';
+    requestAnimationFrame(() => {
+      previousFocusRef.current?.focus?.();
+    });
   }, []);
 
   const nextImage = useCallback(() => {
-    if (selectedProject) {
+    if (selectedProject && selectedProject.images.length > 0) {
       setCurrentImageIndex((prev) => (prev + 1) % selectedProject.images.length);
     }
   }, [selectedProject]);
 
   const prevImage = useCallback(() => {
-    if (selectedProject) {
+    if (selectedProject && selectedProject.images.length > 0) {
       setCurrentImageIndex(
         (prev) => (prev - 1 + selectedProject.images.length) % selectedProject.images.length
       );
@@ -53,13 +89,47 @@ export function Projects() {
 
   useEffect(() => {
     if (!selectedProject) return;
+
+    const rafId = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeProject();
-      if (e.key === 'ArrowRight' && selectedProject.images.length > 1) nextImage();
-      if (e.key === 'ArrowLeft' && selectedProject.images.length > 1) prevImage();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeProject();
+        return;
+      }
+      if (e.key === 'ArrowRight' && selectedProject.images.length > 1) {
+        nextImage();
+        return;
+      }
+      if (e.key === 'ArrowLeft' && selectedProject.images.length > 1) {
+        prevImage();
+        return;
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedProject, closeProject, nextImage, prevImage]);
@@ -73,7 +143,11 @@ export function Projects() {
   const featuredProjects = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="section border-t border-border" aria-labelledby="projects-title">
+    <section
+      id="projects"
+      className="section border-t border-border"
+      aria-labelledby="projects-title"
+    >
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -86,9 +160,7 @@ export function Projects() {
           <h2 id="projects-title" className="section-title">
             {t.projects.title}
           </h2>
-          <p className="section-subtitle">
-            {t.projects.subtitle}
-          </p>
+          <p className="section-subtitle">{t.projects.subtitle}</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -99,9 +171,17 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="flex"
+              className={cn(
+                'flex',
+                featuredProjects.length === 3 && index === 2 && 'md:col-span-2 lg:col-span-1'
+              )}
             >
-              <ProjectCard project={project} onClick={() => openProject(project)} t={t} />
+              <ProjectCard
+                project={project}
+                onOpen={() => openProject(project.id)}
+                t={t}
+                locale={locale}
+              />
             </motion.article>
           ))}
         </div>
@@ -121,31 +201,38 @@ export function Projects() {
             aria-labelledby="project-modal-title"
           >
             <motion.div
+              ref={modalRef}
               initial={{ opacity: 0, scale: 0.97, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 16 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#101218] rounded-2xl border border-border-strong shadow-2xl"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-bg-elevated rounded-2xl border border-border-strong shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 sm:px-8 py-5 bg-[#101218]/95 backdrop-blur-xl border-b border-border">
+              <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 sm:px-8 py-5 bg-bg-elevated/95 backdrop-blur-xl border-b border-border">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                    <h3 id="project-modal-title" className="text-xl sm:text-2xl font-semibold text-text">
+                    <h3
+                      id="project-modal-title"
+                      className="text-xl sm:text-2xl font-semibold text-text"
+                    >
                       {selectedProject.name}
                     </h3>
-                    <Badge variant={statusConfig[selectedProject.status].variant} size="sm">
-                      {t[statusConfig[selectedProject.status].labelKey]}
+                    <Badge variant={statusVariants[selectedProject.status]} size="sm">
+                      {getStatusLabel(selectedProject.status, t)}
                     </Badge>
                   </div>
-                  <p className="text-sm text-accent-bright font-medium">{selectedProject.tagline}</p>
+                  <p className="text-sm text-accent-bright font-medium">
+                    {selectedProject.tagline}
+                  </p>
                 </div>
 
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   className="p-2 rounded-xl bg-white/[0.05] border border-border text-text-muted hover:text-text hover:bg-white/[0.1] transition-colors shrink-0"
                   onClick={closeProject}
-                  aria-label="Close project details"
+                  aria-label={t.projects.closeDetails}
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -167,10 +254,13 @@ export function Projects() {
                           key={selectedProject.images[currentImageIndex].src}
                           src={selectedProject.images[currentImageIndex].src}
                           alt={selectedProject.images[currentImageIndex].alt}
+                          width={1280}
+                          height={720}
+                          decoding="async"
                           className={cn(
                             'w-full h-full',
                             currentImageIndex === 0 && selectedProject.id !== 'local-ai-video-studio'
-                              ? 'object-contain'
+                              ? 'object-contain rounded-lg'
                               : 'object-cover'
                           )}
                           initial={{ opacity: 0 }}
@@ -186,7 +276,7 @@ export function Projects() {
                             type="button"
                             onClick={prevImage}
                             className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white hover:bg-black/90 transition-colors"
-                            aria-label="Previous image"
+                            aria-label={t.projects.previousImage}
                           >
                             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -194,7 +284,7 @@ export function Projects() {
                             type="button"
                             onClick={nextImage}
                             className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white hover:bg-black/90 transition-colors"
-                            aria-label="Next image"
+                            aria-label={t.projects.nextImage}
                           >
                             <ChevronRight className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -216,12 +306,12 @@ export function Projects() {
                               type="button"
                               onClick={() => setCurrentImageIndex(i)}
                               className={cn(
-                                'h-1.5 rounded-full transition-all',
+                                'h-1.5 rounded-full transition-[width,background-color] duration-200',
                                 i === currentImageIndex
                                   ? 'bg-accent-bright w-6'
                                   : 'bg-white/20 w-2 hover:bg-white/40'
                               )}
-                              aria-label={`${t.projects.views} ${i + 1}`}
+                              aria-label={`${getViewsLabel(selectedProject.images.length, t, locale)} ${i + 1}`}
                               aria-current={i === currentImageIndex ? 'true' : 'false'}
                             />
                           ))}
@@ -244,7 +334,9 @@ export function Projects() {
                       <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
                         {t.projects.problem}
                       </h4>
-                      <p className="text-sm text-text-muted leading-relaxed">{selectedProject.problem}</p>
+                      <p className="text-sm text-text-muted leading-relaxed">
+                        {selectedProject.problem}
+                      </p>
                     </div>
                     <div>
                       <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
@@ -260,24 +352,25 @@ export function Projects() {
                     <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-3">
                       {t.projects.techStack}
                     </h4>
-                    <div className="flex flex-wrap gap-2" role="list">
+                    <ul className="flex flex-wrap gap-2">
                       {selectedProject.techStack.map((tech) => (
-                        <span
+                        <li
                           key={tech}
-                          role="listitem"
                           className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-text-muted"
                         >
                           {tech}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
                   {selectedProject.links.length > 0 && (
                     <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
                       <span className="font-mono text-xs text-text-light">
-                        {formatDate(selectedProject.startDate)} –{' '}
-                        {selectedProject.endDate ? formatDate(selectedProject.endDate) : t.projects.present}
+                        {formatMonthYear(selectedProject.startDate, locale)} –{' '}
+                        {selectedProject.endDate
+                          ? formatMonthYear(selectedProject.endDate, locale)
+                          : t.projects.present}
                       </span>
                       <div className="flex flex-wrap gap-3">
                         {selectedProject.links.map((link) => (
@@ -291,7 +384,10 @@ export function Projects() {
                             {link.type === 'github' ? (
                               <GitBranch className="w-4 h-4 text-accent-bright" aria-hidden="true" />
                             ) : (
-                              <ExternalLink className="w-4 h-4 text-accent-bright" aria-hidden="true" />
+                              <ExternalLink
+                                className="w-4 h-4 text-accent-bright"
+                                aria-hidden="true"
+                              />
                             )}
                             <span>{link.label}</span>
                           </a>
@@ -309,7 +405,17 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ project, onClick, t }: { project: Project; onClick: () => void; t: ReturnType<typeof useTranslation>['t'] }) {
+function ProjectCard({
+  project,
+  onOpen,
+  t,
+  locale,
+}: {
+  project: Project;
+  onOpen: () => void;
+  t: TranslationKeys;
+  locale: Locale;
+}) {
   const surfaceClass = previewSurfaceByProject[project.id] || 'bg-[#0b0d12]';
   const isContainPreview = project.id !== 'local-ai-video-studio';
 
@@ -317,32 +423,37 @@ function ProjectCard({ project, onClick, t }: { project: Project; onClick: () =>
     <Card
       variant="interactive"
       padding="none"
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`${t.projects.viewDetails} ${project.name}`}
-      className="w-full flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+      className="relative w-full flex flex-col group focus-within:ring-2 focus-within:ring-focus"
     >
-      <div className={cn('relative aspect-[16/10] overflow-hidden border-b border-border', surfaceClass)}>
+      <div
+        className={cn(
+          'relative aspect-[16/10] overflow-hidden border-b border-border',
+          surfaceClass
+        )}
+      >
         {project.images[0] ? (
-          <img
-            src={project.images[0].src}
-            alt={project.images[0].alt}
+          <div
             className={cn(
-              'w-full h-full transition-transform duration-300 group-hover:scale-[1.03]',
-              isContainPreview ? 'object-contain rounded-lg' : 'object-cover'
+              'w-full h-full overflow-hidden',
+              project.id === 'nutribot' && 'rounded-lg bg-[#e9edf2] p-1.5 ring-1 ring-white/10'
             )}
-            loading="lazy"
-          />
+          >
+            <img
+              src={project.images[0].src}
+              alt={project.images[0].alt}
+              width={640}
+              height={400}
+              decoding="async"
+              className={cn(
+                'w-full h-full transition-transform duration-300 group-hover:scale-[1.03]',
+                isContainPreview ? 'object-contain rounded-md' : 'object-cover'
+              )}
+              loading="lazy"
+            />
+          </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center text-text-light font-mono text-xs">
-            No preview
+            {t.projects.noPreview}
           </div>
         )}
       </div>
@@ -350,10 +461,11 @@ function ProjectCard({ project, onClick, t }: { project: Project; onClick: () =>
       <CardContent className="flex-1 flex flex-col p-6">
         <div className="flex items-center justify-between gap-3 mb-3">
           <span className="font-mono text-xs text-text-light">
-            {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : t.projects.present}
+            {formatMonthYear(project.startDate, locale)} –{' '}
+            {project.endDate ? formatMonthYear(project.endDate, locale) : t.projects.present}
           </span>
-          <Badge variant={statusConfig[project.status].variant} size="sm">
-            {t[statusConfig[project.status].labelKey]}
+          <Badge variant={statusVariants[project.status]} size="sm">
+            {getStatusLabel(project.status, t)}
           </Badge>
         </div>
 
@@ -364,46 +476,42 @@ function ProjectCard({ project, onClick, t }: { project: Project; onClick: () =>
           <p className="text-sm text-accent-bright font-medium mt-1">{project.tagline}</p>
         </div>
 
-        <p className="text-text-muted text-sm leading-relaxed mb-5 flex-1">
-          {project.description}
-        </p>
+        <p className="text-text-muted text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
 
-        <div className="flex flex-wrap gap-1.5 mb-5" role="list" aria-label={t.projects.techStack}>
+        <ul className="flex flex-wrap gap-1.5 mb-5" aria-label={t.projects.techStack}>
           {project.techStack.slice(0, 4).map((tech) => (
-            <span
+            <li
               key={tech}
-              role="listitem"
-              className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-[11px] text-text-muted"
+              className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-xs text-text-muted"
             >
               {tech}
-            </span>
+            </li>
           ))}
           {project.techStack.length > 4 && (
-            <span
-              role="listitem"
-              className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.06] font-mono text-[11px] text-text-light"
-            >
+            <li className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.06] font-mono text-xs text-text-light">
               +{project.techStack.length - 4}
-            </span>
+            </li>
           )}
-        </div>
+        </ul>
 
         <div className="flex items-center justify-between pt-4 border-t border-border text-sm">
           <span className="font-mono text-xs text-text-light">
-            {project.images.length} {project.images.length === 1 ? t.projects.preview : t.projects.views}
+            {project.images.length} {getViewsLabel(project.images.length, t, locale)}
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-text group-hover:text-accent-bright transition-colors">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${t.projects.viewDetails}: ${project.name}`}
+            className="inline-flex items-center gap-1.5 font-medium text-text group-hover:text-accent-bright transition-colors focus-visible:outline-none after:absolute after:inset-0"
+          >
             <span>{t.projects.viewDetails}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-          </span>
+            <ArrowUpRight
+              className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </CardContent>
     </Card>
   );
-}
-
-function formatDate(dateStr: string): string {
-  const [year, month] = dateStr.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 }

@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] transition-all duration-150 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.985]';
+      'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] transition-[color,background-color,border-color,box-shadow,transform] duration-150 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.985]';
 
     const variants = {
       primary:

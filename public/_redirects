@@ -1,14 +1,14 @@
 # Language routing for multilingual SEO
 # Ukrainian (default) - serve index.html
-/uk/*  /index.html   200
 /uk    /index.html   200
+/uk/   /index.html   200
 
 # English - serve en.html
-/en/*  /en.html   200
 /en    /en.html   200
+/en/   /en.html   200
 
-# Root redirects to Ukrainian (x-default)
+# Root serves Ukrainian default (x-default)
 /      /index.html   200
 
-# SPA fallback for all other routes
-/*     /index.html   200
+# Return 404 for unknown routes (prevents Soft 404s and Cloudflare redirect loops)
+/*     /404.html   404

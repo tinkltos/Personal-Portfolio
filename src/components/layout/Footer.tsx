@@ -6,12 +6,14 @@ import { useTranslation } from '../../i18n';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const footerLinks = [
-  { labelKey: 'nav.about', id: 'about' },
-  { labelKey: 'nav.projects', id: 'projects' },
-  { labelKey: 'nav.expertise', id: 'expertise' },
-  { labelKey: 'nav.experience', id: 'experience' },
-  { labelKey: 'nav.contact', id: 'contact' },
+type FooterNavId = 'about' | 'projects' | 'expertise' | 'experience' | 'contact';
+
+const footerLinks: ReadonlyArray<{ id: FooterNavId }> = [
+  { id: 'about' },
+  { id: 'projects' },
+  { id: 'expertise' },
+  { id: 'experience' },
+  { id: 'contact' },
 ];
 
 function scrollToSection(id: string) {
@@ -31,10 +33,7 @@ export function Footer() {
   const personalInfo = usePersonalInfo();
 
   return (
-    <footer
-      className="relative z-10 border-t border-border bg-[#06070a]"
-      role="contentinfo"
-    >
+    <footer className="relative z-10 border-t border-border bg-bg-deep" role="contentinfo">
       <div className="container py-12 lg:py-16">
         <div className="grid md:grid-cols-12 gap-8 lg:gap-12">
           <div className="md:col-span-5 space-y-4">
@@ -59,25 +58,25 @@ export function Footer() {
               {personalInfo.headline}. {personalInfo.subtitle}
             </p>
 
-            <div className="flex items-center gap-2.5 pt-1" role="list" aria-label={t.common.socialLinks}>
+            <ul className="flex items-center gap-2.5 pt-1" aria-label={t.common.socialLinks}>
               {personalInfo.socialLinks.map((social) => (
-                <LinkIcon
-                  key={social.platform}
-                  platform={social.platform}
-                  href={social.url}
-                  size="sm"
-                  aria-label={social.ariaLabel}
-                  role="listitem"
-                />
+                <li key={social.platform}>
+                  <LinkIcon
+                    platform={social.platform}
+                    href={social.url}
+                    size="sm"
+                    aria-label={social.ariaLabel}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <nav className="md:col-span-3 space-y-3" aria-label={t.footer.navigation}>
-            <h3 className="font-mono text-xs uppercase tracking-wider text-text-light">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-text-light">
               {t.footer.navigation}
-            </h3>
-            <ul className="space-y-2.5" role="list">
+            </h2>
+            <ul className="space-y-2.5">
               {footerLinks.map((link) => (
                 <li key={link.id}>
                   <a
@@ -88,7 +87,7 @@ export function Footer() {
                     }}
                     className="text-sm text-text-muted hover:text-text transition-colors"
                   >
-                    {t[link.labelKey]}
+                    {t.nav[link.id]}
                   </a>
                 </li>
               ))}
@@ -96,9 +95,9 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-4 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-text-light">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-text-light">
               {t.footer.contact}
-            </h3>
+            </h2>
             <address className="not-italic space-y-2.5 text-sm text-text-muted">
               <a
                 href={`mailto:${personalInfo.email}`}
@@ -109,7 +108,9 @@ export function Footer() {
               </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent-bright shrink-0" aria-hidden="true" />
-                <span>{personalInfo.location} · {personalInfo.availability}</span>
+                <span>
+                  {personalInfo.location} · {personalInfo.availability}
+                </span>
               </div>
             </address>
           </div>

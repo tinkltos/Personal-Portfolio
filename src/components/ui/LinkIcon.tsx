@@ -85,7 +85,7 @@ export const LinkIcon = forwardRef<HTMLAnchorElement, LinkIconProps>(
         rel={isExternal ? 'noopener noreferrer' : undefined}
         className={cn(
           'inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white/[0.04] text-text-muted',
-          'transition-all duration-150',
+          'transition-[color,background-color,border-color] duration-150',
           'hover:bg-white/[0.09] hover:border-border-strong hover:text-text',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
           showLabel ? `px-3.5 py-2 ${s.text}` : s.box,

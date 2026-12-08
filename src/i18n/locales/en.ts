@@ -8,36 +8,27 @@ export const en = {
     experience: 'Experience',
     contact: 'Contact',
     home: 'Home',
-  },
-
-  // Header
-  header: {
-    downloadCV: 'Download CV',
-    resume: 'Resume',
-    cv: 'CV',
+    mainNavigation: 'Main navigation',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
   },
 
   // Hero
   hero: {
     availability: 'Open to opportunities',
-    location: 'Remote',
-    headline: 'Full Stack Developer & AI Automation Engineer',
-    subtitle: 'Building web applications, backend systems, and AI products.',
-    subtitleExtra: 'Focused on clean product interfaces, resilient TypeScript & Node.js APIs, and practical AI automation.',
+    subtitleExtra:
+      'Focused on clean product interfaces, resilient TypeScript & Node.js APIs, and practical AI automation.',
     viewProjects: 'View Projects',
     contactMe: 'Contact Me',
     downloadCV: 'Download CV',
+    cvHref: '/cv-en.pdf',
+    cvFilename: 'Taras_Lytvynskyi_CV_EN.pdf',
     copyEmail: 'Copy email',
     copied: 'Copied',
+    copiedAnnouncement: 'Email address copied to clipboard',
     profileTab: 'profile.ts',
     stackTab: 'stack.json',
     utf8: 'UTF-8',
-    core: 'core',
-    data: 'data',
-    ai: 'ai',
-    languages: 'languages',
-    certified: 'certified',
-    terminal: 'Terminal',
     tabsLabel: 'Developer profile specification',
     role: 'Full Stack & AI Automation',
     focus: {
@@ -51,16 +42,38 @@ export const en = {
   about: {
     kicker: '01 / About',
     title: 'Engineering products end to end.',
-    subtitle: 'From system design and database modeling to refined user interfaces and production deployment.',
-    summary: 'Full Stack Developer & AI Automation Engineer with 5+ years of experience building production web applications, backend systems, and AI automation. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Track record of delivering complex projects from architecture to deployment.',
-    description1: 'I build end-to-end software products from architecture and API design to polished interfaces and production deployment. My work spans web applications, backend systems, and AI automation tools that solve real business problems.',
-    description2: 'Currently focused on AI automation workflows, local-first AI applications, and helping businesses integrate AI into existing systems through n8n, custom integrations, and Telegram-based products.',
+    subtitle:
+      'From system design and database modeling to refined user interfaces and production deployment.',
+    description1:
+      'I build end-to-end software products from architecture and API design to polished interfaces and production deployment. My work spans web applications, backend systems, and AI automation tools that solve real business problems.',
+    description2:
+      'Currently focused on AI automation workflows, local-first AI applications, and helping businesses integrate AI into existing systems through n8n, custom integrations, and Telegram-based products.',
     focusAreas: [
-      { index: '01', nameKey: 'about.focusAreas.01.name', detailKey: 'about.focusAreas.01.detail' },
-      { index: '02', nameKey: 'about.focusAreas.02.name', detailKey: 'about.focusAreas.02.detail' },
-      { index: '03', nameKey: 'about.focusAreas.03.name', detailKey: 'about.focusAreas.03.detail' },
-      { index: '04', nameKey: 'about.focusAreas.04.name', detailKey: 'about.focusAreas.04.detail' },
-      { index: '05', nameKey: 'about.focusAreas.05.name', detailKey: 'about.focusAreas.05.detail' },
+      {
+        index: '01',
+        name: 'Full Stack Development',
+        detail: 'React, Angular, TypeScript interfaces',
+      },
+      {
+        index: '02',
+        name: 'Backend Engineering',
+        detail: 'Node.js, NestJS, Express, FastAPI',
+      },
+      {
+        index: '03',
+        name: 'API & Data Architecture',
+        detail: 'REST, GraphQL, WebSockets, PostgreSQL',
+      },
+      {
+        index: '04',
+        name: 'Business Automation',
+        detail: 'n8n pipelines & Telegram Mini Apps',
+      },
+      {
+        index: '05',
+        name: 'AI Integrations',
+        detail: 'OpenAI APIs, LangChain, local ComfyUI',
+      },
     ],
     location: 'Location',
     availability: 'Availability',
@@ -68,73 +81,33 @@ export const en = {
     communication: 'Communication',
     capabilitiesManifest: 'capabilities.manifest',
     domains: 'domains',
-    currentlyExploring: 'Currently Exploring',
-    exploringDescription: 'Systems programming, local desktop runtimes, and scalable inference infrastructure.',
-    certifications: 'Certifications',
-    verified: 'verified',
     coreFocusAreas: 'Core focus areas',
-  },
-  'about.focusAreas.01': {
-    name: 'Full Stack Development',
-    detail: 'React, Angular, TypeScript interfaces',
-  },
-  'about.focusAreas.02': {
-    name: 'Backend Engineering',
-    detail: 'Node.js, NestJS, Express, FastAPI',
-  },
-  'about.focusAreas.03': {
-    name: 'API & Data Architecture',
-    detail: 'REST, GraphQL, WebSockets, PostgreSQL',
-  },
-  'about.focusAreas.04': {
-    name: 'Business Automation',
-    detail: 'n8n pipelines & Telegram Mini Apps',
-  },
-  'about.focusAreas.05': {
-    name: 'AI Integrations',
-    detail: 'OpenAI APIs, LangChain, local ComfyUI',
   },
 
   // Projects
   projects: {
     kicker: '02 / Selected Work',
     title: 'Featured Projects',
-    subtitle: 'Production web applications, custom CRM platforms, and AI-powered tools built from architecture to release.',
+    subtitle:
+      'Production web applications, custom CRM platforms, and AI-powered tools built from architecture to release.',
     viewDetails: 'View Details',
+    closeDetails: 'Close project details',
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
+    noPreview: 'No preview',
     problem: 'Problem',
     contribution: 'My Contribution',
     techStack: 'Technology Stack',
-    views: 'views',
+    viewsOne: 'view',
+    viewsFew: 'views',
+    viewsMany: 'views',
     preview: 'preview',
     present: 'Present',
     overview: 'Overview',
-    sourceCode: 'Source Code',
-    tryBot: 'Try Bot',
     status: {
       completed: 'Completed',
       inProgress: 'In Progress',
       planned: 'Planned',
-    },
-    nutribot: {
-      name: 'NutriBot',
-      tagline: 'Telegram nutrition assistant with AI food recognition',
-      description: 'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
-      problem: 'Tracking nutrition from meals is tedious and inaccurate, especially when eating out or cooking complex dishes.',
-      contribution: 'Full-stack development: Telegram Bot API, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema, and Telegram Stars payment integration.',
-    },
-    sportLifeCRM: {
-      name: 'Sport Life CRM',
-      tagline: 'Custom CRM and web application',
-      description: 'A business management platform with client management, pipeline tracking, and reporting.',
-      problem: 'Small and medium businesses need CRM solutions that fit their workflows without enterprise complexity or cost.',
-      contribution: 'Architected and built full-stack CRM with React/Angular frontend and Node.js/NestJS backend. Designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
-    },
-    localAIVideoStudio: {
-      name: 'Local AI Video Studio',
-      tagline: 'Local AI video generation desktop app',
-      description: 'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
-      problem: 'Cloud AI video generation has privacy concerns, recurring costs, and requires internet. Local execution solves these but is complex to set up.',
-      contribution: 'Building React frontend with Tauri, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
     },
   },
 
@@ -142,7 +115,8 @@ export const en = {
   expertise: {
     kicker: '03 / Technical Stack',
     title: 'Technical Expertise',
-    subtitle: 'Core languages, frameworks, and infrastructure tools I use daily to ship production software.',
+    subtitle:
+      'Core languages, frameworks, and infrastructure tools I use daily to ship production software.',
     frontend: {
       title: 'Frontend',
       subtitle: 'Component architecture & motion',
@@ -160,8 +134,10 @@ export const en = {
       subtitle: 'LLMs, bots & workflow orchestration',
     },
     items: 'items',
+    yearsSuffix: 'y+',
     currentlyExploring: 'Currently Exploring',
-    exploringDescription: 'Systems programming, local desktop runtimes, and scalable inference infrastructure.',
+    exploringDescription:
+      'Systems programming, local desktop runtimes, and scalable inference infrastructure.',
     certifications: 'Certifications',
     verified: 'verified',
   },
@@ -170,38 +146,28 @@ export const en = {
   experience: {
     kicker: '04 / Career',
     title: 'Experience & Education',
-    subtitle: 'Progression across frontend interfaces, backend systems, and AI automation products.',
+    subtitle:
+      'Progression across frontend interfaces, backend systems, and AI automation products.',
     professionalExperience: 'Professional Experience',
     education: 'Education',
     current: 'Current',
-    role: 'Role',
-    company: 'Company',
-    location: 'Location',
-    dateRange: '{startDate} – {endDate}',
     present: 'Present',
-    description: 'Description',
-    achievements: 'Achievements',
-    technologies: 'Technologies',
-    degree: 'Degree',
-    field: 'Field',
-    institution: 'Institution',
-    softwareEngineering: 'Software Engineering',
-    bachelorsDegree: 'Bachelor\'s Degree',
-    university: 'University',
-    computerScience: 'Computer Science / Software Engineering',
+    degreeConnector: 'in',
   },
 
   // Contact
   contact: {
     kicker: '05 / Get In Touch',
-    title: 'Let\'s build something together.',
-    subtitle: 'Available for full-stack product engineering, backend systems, and AI automation projects.',
+    title: "Let's build something together.",
+    subtitle:
+      'Available for full-stack product engineering, backend systems, and AI automation projects.',
     directChannels: 'Direct Channels',
     directChannelsDescription: 'Reach out directly via email or connect on any platform below.',
     location: 'Location',
     status: 'Status',
     sendMessage: 'Send a Message',
-    sendMessageDescription: 'Share your project scope or opportunity details to compose a pre-filled email.',
+    sendMessageDescription:
+      'Share your project scope or opportunity details to compose a pre-filled email.',
     name: 'Name',
     email: 'Email',
     subject: 'Subject',
@@ -218,7 +184,7 @@ export const en = {
     composeEmail: 'Compose Email',
     opensMailClient: 'Opens your default mail client',
     successTitle: 'Email draft prepared for',
-    successDescription: 'If your mail app didn\'t open, use the copy button on the left.',
+    successDescription: "If your mail app didn't open, use the copy button on the left.",
     required: '*',
     validation: {
       nameRequired: 'Please enter your name.',
@@ -230,8 +196,14 @@ export const en = {
     copyEmail: 'Copy email',
     copy: 'Copy',
     copied: 'Copied',
+    copiedAnnouncement: 'Email address copied to clipboard',
     sendEmail: 'Send email to',
     visitProfile: 'Visit profile',
+    mailtoLabels: {
+      name: 'Name',
+      email: 'Email',
+      topic: 'Topic',
+    },
     methods: {
       email: {
         title: 'Email',
@@ -254,70 +226,26 @@ export const en = {
     contact: 'Connect',
     builtWith: 'Built with React, TypeScript & Tailwind CSS',
     backToTop: 'Back to top',
-    rightsReserved: 'All rights reserved',
   },
 
-  // Page Loader
-  loader: {
-    messages: [
-      '> Initializing environment',
-      '> Loading components',
-      '> Establishing connection',
-      '> Compiling interface',
-      '> Checking dependencies',
-      '> System ready',
-    ],
-    finalMessages: [
-      'ACCESS GRANTED',
-      'SYSTEM READY',
-      'INITIALIZATION COMPLETE',
-      'BOOT SEQUENCE FINISHED',
-    ],
-  },
-
-  // CV
-  cv: {
-    professionalSummary: 'Professional Summary',
-    professionalExperience: 'Professional Experience',
-    education: 'Education',
-    technicalSkills: 'Technical Skills',
-    featuredProjects: 'Featured Projects',
-    languages: 'Languages',
-    certifications: 'Certifications',
-    technologies: 'Technologies',
-    present: 'Present',
-    generatedOn: 'Generated on',
-    email: 'Email',
-    location: 'Location',
-    availability: 'Availability',
+  // Not Found
+  notFound: {
+    code: 'HTTP 404',
+    title: 'Page not found',
+    description: 'The requested page does not exist. Return to the main portfolio page.',
+    goUk: 'Українською',
+    goEn: 'English version',
   },
 
   // Common
   common: {
-    present: 'Present',
-    viewDetails: 'View Details',
-    sourceCode: 'Source Code',
-    tryDemo: 'Try Demo',
-    loading: 'Loading...',
-    error: 'Error',
-    success: 'Success',
-    save: 'Save',
-    cancel: 'Cancel',
-    confirm: 'Confirm',
-    close: 'Close',
-    copy: 'Copy',
-    copied: 'Copied',
-    download: 'Download',
-    print: 'Print',
-    share: 'Share',
-    search: 'Search',
-    filter: 'Filter',
-    sort: 'Sort',
+    skipToContent: 'Skip to main content',
     language: 'Language',
     ukrainian: 'Ukrainian',
     english: 'English',
     chooseLanguage: 'Choose your language',
-    languageDescription: 'Select your preferred language. You can always change it later from the menu.',
+    languageDescription:
+      'Select your preferred language. You can always change it later from the menu.',
     selectUkrainian: 'Українська',
     selectEnglish: 'English',
     continue: 'Continue',
@@ -329,9 +257,11 @@ export const en = {
 
   // SEO
   seo: {
-    title: 'Taras Lytvynskyi | Full Stack Developer & AI Automation Engineer',
-    description: 'Full Stack Developer & AI Automation Engineer building web applications, backend systems, and AI products.',
-    ogTitle: 'Taras Lytvynskyi | Full Stack Developer & AI Automation Engineer',
-    ogDescription: 'Full Stack Developer & AI Automation Engineer building web applications, backend systems, and AI products.',
+    title: 'Taras Lytvynskyi — Full Stack Developer & AI Automation Engineer',
+    description:
+      'Software Engineer from Ukraine specializing in Full Stack development, Node.js backend systems, CRM solutions, API integrations and AI automation.',
+    ogTitle: 'Taras Lytvynskyi — Full Stack Developer & AI Automation Engineer',
+    ogDescription:
+      'Software Engineer from Ukraine specializing in Full Stack development, Node.js backend systems, CRM solutions, API integrations and AI automation.',
   },
 };

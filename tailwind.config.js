@@ -2,28 +2,30 @@
 export default {
   content: [
     "./index.html",
+    "./en.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        bg: 'var(--color-bg)',
-        'bg-elevated': 'var(--color-bg-elevated)',
-        'bg-subtle': 'var(--color-bg-subtle)',
-        text: 'var(--color-text)',
-        'text-muted': 'var(--color-text-muted)',
-        'text-light': 'var(--color-text-light)',
+        bg: 'rgb(var(--color-bg-rgb) / <alpha-value>)',
+        'bg-deep': 'rgb(var(--color-bg-deep-rgb) / <alpha-value>)',
+        'bg-elevated': 'rgb(var(--color-bg-elevated-rgb) / <alpha-value>)',
+        'bg-subtle': 'rgb(var(--color-bg-subtle-rgb) / <alpha-value>)',
+        text: 'rgb(var(--color-text-rgb) / <alpha-value>)',
+        'text-muted': 'rgb(var(--color-text-muted-rgb) / <alpha-value>)',
+        'text-light': 'rgb(var(--color-text-light-rgb) / <alpha-value>)',
         border: 'var(--color-border)',
         'border-light': 'var(--color-border-light)',
         'border-strong': 'var(--color-border-strong)',
-        accent: 'var(--color-accent)',
-        'accent-hover': 'var(--color-accent-hover)',
-        'accent-bright': 'var(--color-accent-bright)',
+        accent: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+        'accent-hover': 'rgb(var(--color-accent-hover-rgb) / <alpha-value>)',
+        'accent-bright': 'rgb(var(--color-accent-bright-rgb) / <alpha-value>)',
         'accent-light': 'var(--color-accent-light)',
         'accent-muted': 'var(--color-accent-muted)',
-        focus: 'var(--color-focus)',
-        error: 'var(--color-error)',
-        success: 'var(--color-success)',
+        focus: 'rgb(var(--color-focus-rgb) / <alpha-value>)',
+        error: 'rgb(var(--color-error-rgb) / <alpha-value>)',
+        success: 'rgb(var(--color-success-rgb) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-sans)'],
@@ -46,7 +48,7 @@ export default {
       transitionDuration: {
         fast: '150ms',
         base: '200ms',
-        slow: '300ms',
+        slow: '320ms',
       },
       transitionTimingFunction: {
         default: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -54,4 +56,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

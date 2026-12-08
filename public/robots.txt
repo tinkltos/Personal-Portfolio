@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://taras.dev/sitemap.xml
-Host: https://taras.dev

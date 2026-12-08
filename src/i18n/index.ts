@@ -1,4 +1,5 @@
-export { I18nProvider, useI18n, useTranslation } from './I18nContext';
+export { I18nProvider } from './I18nContext';
+export { useI18n, useTranslation } from './useTranslation';
 export { LanguageSelector } from '../components/ui/LanguageSelector';
 export { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 export type { Locale, TranslationKeys } from './locales';

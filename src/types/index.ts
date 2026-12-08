@@ -43,7 +43,10 @@ export interface ProjectLink {
   label: string;
 }
 
+export type SkillCategoryId = 'frontend' | 'backend' | 'database' | 'aiAutomation';
+
 export interface SkillCategory {
+  id: SkillCategoryId;
   category: string;
   skills: Skill[];
 }

@@ -5,8 +5,7 @@ export { uk, en };
 
 export type Locale = 'uk' | 'en';
 
-// Use the actual translation structure but allow any string indexing for dynamic keys
-export type TranslationKeys = typeof uk & Record<string, any>;
+export type TranslationKeys = typeof uk;
 
 export const LOCALES: Locale[] = ['uk', 'en'];
 export const DEFAULT_LOCALE: Locale = 'uk';
@@ -21,7 +20,7 @@ export const localeCodes: Record<Locale, string> = {
   en: 'en',
 };
 
-export const allTranslations = {
+export const allTranslations: Record<Locale, TranslationKeys> = {
   uk,
   en,
-} as const;
+};

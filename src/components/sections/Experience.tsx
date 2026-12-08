@@ -3,21 +3,25 @@ import { Briefcase, GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { useExperience, useEducation } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
+import { formatMonthYear } from '../../utils/date';
 
 export function Experience() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const experience = useExperience();
   const education = useEducation();
-  const workExperience = [...experience]
-    .filter((job) => job.company !== "Bachelor's Degree")
-    .sort((a, b) => {
-      if (a.current && !b.current) return -1;
-      if (!a.current && b.current) return 1;
-      return b.startDate.localeCompare(a.startDate);
-    });
+
+  const workExperience = [...experience].sort((a, b) => {
+    if (a.current && !b.current) return -1;
+    if (!a.current && b.current) return 1;
+    return b.startDate.localeCompare(a.startDate);
+  });
 
   return (
-    <section id="experience" className="section border-t border-border" aria-labelledby="experience-title">
+    <section
+      id="experience"
+      className="section border-t border-border"
+      aria-labelledby="experience-title"
+    >
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -30,9 +34,7 @@ export function Experience() {
           <h2 id="experience-title" className="section-title">
             {t.experience.title}
           </h2>
-          <p className="section-subtitle">
-            {t.experience.subtitle}
-          </p>
+          <p className="section-subtitle">{t.experience.subtitle}</p>
         </motion.div>
 
         <div className="space-y-14">
@@ -64,8 +66,8 @@ export function Experience() {
                     <span
                       className={
                         job.current
-                          ? 'absolute -left-[29.5px] sm:-left-[33.5px] top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-[#08090c]'
-                          : 'absolute -left-[29.5px] sm:-left-[33.5px] top-6 w-3 h-3 rounded-full bg-bg-subtle border-2 border-accent-bright ring-4 ring-[#08090c]'
+                          ? 'absolute -left-[29.5px] sm:-left-[33.5px] top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-bg'
+                          : 'absolute -left-[29.5px] sm:-left-[33.5px] top-6 w-3 h-3 rounded-full bg-bg-subtle border-2 border-accent-bright ring-4 ring-bg'
                       }
                       aria-hidden="true"
                     />
@@ -91,7 +93,8 @@ export function Experience() {
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                            {formatDate(job.startDate)} – {job.endDate ? formatDate(job.endDate) : t.experience.present}
+                            {formatMonthYear(job.startDate, locale)} –{' '}
+                            {job.endDate ? formatMonthYear(job.endDate, locale) : t.experience.present}
                           </span>
                         </div>
                       </div>
@@ -101,7 +104,7 @@ export function Experience() {
                       </p>
 
                       {job.achievements.length > 0 && (
-                        <ul className="space-y-2 mb-5" role="list">
+                        <ul className="space-y-2 mb-5">
                           {job.achievements.map((achievement, i) => (
                             <li
                               key={i}
@@ -117,17 +120,16 @@ export function Experience() {
                         </ul>
                       )}
 
-                      <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border" role="list">
+                      <ul className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
                         {job.technologies.map((tech) => (
-                          <span
+                          <li
                             key={tech}
-                            role="listitem"
-                            className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-[11px] text-text-muted"
+                            className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-xs text-text-muted"
                           >
                             {tech}
-                          </span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   </motion.article>
                 ))}
@@ -155,7 +157,7 @@ export function Experience() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                     <div>
                       <h4 className="text-lg font-semibold text-text">
-                        {edu.degree} in {edu.field}
+                        {edu.degree} {t.experience.degreeConnector} {edu.field}
                       </h4>
                       <p className="text-sm text-accent-bright font-medium mt-0.5">
                         {edu.institution}
@@ -172,7 +174,8 @@ export function Experience() {
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                        {formatDate(edu.startDate)} – {edu.endDate ? formatDate(edu.endDate) : t.experience.present}
+                        {formatMonthYear(edu.startDate, locale)} –{' '}
+                        {edu.endDate ? formatMonthYear(edu.endDate, locale) : t.experience.present}
                       </span>
                     </div>
                   </div>
@@ -184,10 +187,4 @@ export function Experience() {
       </div>
     </section>
   );
-}
-
-function formatDate(dateStr: string): string {
-  const [year, month] = dateStr.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 }

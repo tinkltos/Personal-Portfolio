@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download, Terminal } from 'lucide-react';
 import { LinkIcon } from '../ui/LinkIcon';
@@ -16,14 +16,6 @@ const scrollTo = (elementId: string) => {
   }
 };
 
-const handleCopyEmail = async (email: string) => {
-  try {
-    await navigator.clipboard.writeText(email);
-  } catch {
-    // Fallback ignored if clipboard blocked
-  }
-};
-
 type TabKey = 'profile' | 'runtime';
 
 export function Hero() {
@@ -31,7 +23,36 @@ export function Hero() {
   const personalInfo = usePersonalInfo();
   const languages = useLanguages();
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
-  const [copied] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const profileTabRef = useRef<HTMLButtonElement>(null);
+  const runtimeTabRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next: TabKey = activeTab === 'profile' ? 'runtime' : 'profile';
+      setActiveTab(next);
+      (next === 'profile' ? profileTabRef : runtimeTabRef).current?.focus();
+    }
+  };
 
   return (
     <section
@@ -44,13 +65,13 @@ export function Hero() {
           {/* Left: Primary Editorial Positioning */}
           <div className="lg:col-span-7 min-w-0">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="mb-6"
             >
               <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono text-text-muted">
-                <span className="relative flex h-2 w-2 shrink-0">
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-65" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
@@ -62,37 +83,37 @@ export function Hero() {
 
             <motion.h1
               id="hero-title"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold text-text tracking-[-0.035em] leading-[1.08] mb-5"
+              transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold text-text tracking-[-0.035em] leading-[1.08] mb-5"
             >
               {personalInfo.name}
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg sm:text-xl lg:text-[1.375rem] font-medium text-text/90 tracking-[-0.015em] mb-4"
             >
               {personalInfo.headline}
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed mb-8"
             >
               {personalInfo.subtitle} {t.hero.subtitleExtra}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3 mb-9"
+              transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 mb-8"
             >
               <Button
                 as="a"
@@ -103,7 +124,7 @@ export function Hero() {
                 }}
                 variant="primary"
                 size="md"
-                className="w-full sm:w-auto"
+                className="col-span-2 sm:w-auto"
               >
                 <span>{t.hero.viewProjects}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -118,43 +139,42 @@ export function Hero() {
               </Button>
               <Button
                 as="a"
-                href="/cv.pdf"
-                download="Taras_Lytvynskyi_CV.pdf"
+                href={t.hero.cvHref}
+                download={t.hero.cvFilename}
                 variant="ghost"
                 size="md"
                 leftIcon={<Download className="w-4 h-4" aria-hidden="true" />}
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto border border-white/[0.08] sm:border-transparent"
               >
                 {t.hero.downloadCV}
               </Button>
             </motion.div>
 
-            <motion.div
+            <motion.ul
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center gap-3"
-              role="list"
               aria-label={t.common.socialLinks}
             >
               {personalInfo.socialLinks.map((social) => (
-                <LinkIcon
-                  key={social.platform}
-                  platform={social.platform}
-                  href={social.url}
-                  size="md"
-                  aria-label={social.ariaLabel}
-                  role="listitem"
-                />
+                <li key={social.platform}>
+                  <LinkIcon
+                    platform={social.platform}
+                    href={social.url}
+                    size="md"
+                    aria-label={social.ariaLabel}
+                  />
+                </li>
               ))}
-            </motion.div>
+            </motion.ul>
           </div>
 
           {/* Right: Refined IDE Inspector Card */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 min-w-0"
           >
             <div className="surface-panel rounded-2xl overflow-hidden">
@@ -166,14 +186,23 @@ export function Hero() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
                 </div>
 
-                <div className="flex items-center gap-1 bg-black/30 p-0.5 rounded-lg border border-white/[0.06]" role="tablist" aria-label={t.hero.tabsLabel}>
+                <div
+                  className="flex items-center gap-1 bg-black/30 p-0.5 rounded-lg border border-white/[0.06]"
+                  role="tablist"
+                  aria-label={t.hero.tabsLabel}
+                >
                   <button
+                    ref={profileTabRef}
+                    id="hero-tab-profile"
                     type="button"
                     role="tab"
                     aria-selected={activeTab === 'profile'}
+                    aria-controls="hero-panel-profile"
+                    tabIndex={activeTab === 'profile' ? 0 : -1}
                     onClick={() => setActiveTab('profile')}
+                    onKeyDown={handleTabKeyDown}
                     className={cn(
-                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors',
+                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus',
                       activeTab === 'profile'
                         ? 'bg-white/[0.1] text-text'
                         : 'text-text-light hover:text-text-muted'
@@ -182,12 +211,17 @@ export function Hero() {
                     {t.hero.profileTab}
                   </button>
                   <button
+                    ref={runtimeTabRef}
+                    id="hero-tab-runtime"
                     type="button"
                     role="tab"
                     aria-selected={activeTab === 'runtime'}
+                    aria-controls="hero-panel-runtime"
+                    tabIndex={activeTab === 'runtime' ? 0 : -1}
                     onClick={() => setActiveTab('runtime')}
+                    onKeyDown={handleTabKeyDown}
                     className={cn(
-                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors',
+                      'px-2.5 py-1 rounded-md font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus',
                       activeTab === 'runtime'
                         ? 'bg-white/[0.1] text-text'
                         : 'text-text-light hover:text-text-muted'
@@ -197,13 +231,18 @@ export function Hero() {
                   </button>
                 </div>
 
-                <span className="font-mono text-[11px] text-text-light hidden sm:inline">
+                <span className="font-mono text-xs text-text-light hidden sm:inline">
                   {t.hero.utf8}
                 </span>
               </div>
 
               {/* Code Content */}
-              <div className="p-4 sm:p-5 font-mono text-[11.5px] sm:text-[13px] leading-[1.7] overflow-x-auto">
+              <div
+                id={activeTab === 'profile' ? 'hero-panel-profile' : 'hero-panel-runtime'}
+                role="tabpanel"
+                aria-labelledby={activeTab === 'profile' ? 'hero-tab-profile' : 'hero-tab-runtime'}
+                className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-[1.7] overflow-x-auto"
+              >
                 {activeTab === 'profile' ? (
                   <pre className="text-text-muted">
                     <code>
@@ -302,7 +341,7 @@ export function Hero() {
               </div>
 
               {/* Terminal Copy Bar */}
-              <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-border bg-black/25">
+              <div className="flex items-center justify-between gap-2.5 px-4 py-3 border-t border-border bg-black/25">
                 <div className="flex items-center gap-2 min-w-0 font-mono text-xs text-text-muted">
                   <Terminal className="w-3.5 h-3.5 text-accent-bright shrink-0" aria-hidden="true" />
                   <span className="truncate">{personalInfo.email}</span>
@@ -325,6 +364,9 @@ export function Hero() {
                     </>
                   )}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? t.hero.copiedAnnouncement : ''}
+                </span>
               </div>
             </div>
           </motion.div>
@@ -337,7 +379,12 @@ export function Hero() {
 function CodeLine({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span className="flex">
-      <span className="select-none w-7 shrink-0 text-right pr-3 text-text-light/50">{n}</span>
+      <span
+        className="select-none w-7 shrink-0 text-right pr-3 text-text-light/70"
+        aria-hidden="true"
+      >
+        {n}
+      </span>
       <span className="flex-1 whitespace-pre">{children}</span>
     </span>
   );

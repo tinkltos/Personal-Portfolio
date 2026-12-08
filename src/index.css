@@ -5,12 +5,29 @@
 :root {
   color-scheme: dark;
 
+  /* RGB channel tokens so Tailwind /opacity modifiers work natively */
+  --color-bg-rgb: 8 9 12;
+  --color-bg-deep-rgb: 6 7 10;
+  --color-bg-elevated-rgb: 16 18 24;
+  --color-bg-subtle-rgb: 22 25 34;
+  --color-text-rgb: 245 245 247;
+  --color-text-muted-rgb: 163 170 186;
+  --color-text-light-rgb: 143 152 171;
+
+  --color-accent-rgb: 37 99 235;
+  --color-accent-hover-rgb: 29 78 216;
+  --color-accent-bright-rgb: 96 165 250;
+  --color-focus-rgb: 96 165 250;
+  --color-error-rgb: 248 113 113;
+  --color-success-rgb: 52 211 153;
+
   --color-bg: #08090c;
+  --color-bg-deep: #06070a;
   --color-bg-elevated: #101218;
   --color-bg-subtle: #161922;
   --color-text: #f5f5f7;
-  --color-text-muted: #9ca3b4;
-  --color-text-light: #6b7280;
+  --color-text-muted: #a3aaba;
+  --color-text-light: #8f98ab;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-light: rgba(255, 255, 255, 0.05);
   --color-border-strong: rgba(255, 255, 255, 0.16);
@@ -40,8 +57,8 @@
   --shadow-xl: 0 24px 60px -12px rgb(0 0 0 / 0.65);
 
   --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -126,7 +143,7 @@
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -100%;
   left: 1rem;
   padding: 0.75rem 1rem;
@@ -150,7 +167,7 @@
   padding: 0 1.5rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .container {
     padding: 0 1rem;
   }
@@ -170,6 +187,12 @@
 .section-header {
   max-width: 42rem;
   margin-bottom: 3.5rem;
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
 }
 
 .section-kicker {
@@ -199,7 +222,7 @@
 }
 
 .surface-panel {
-  background: linear-gradient(180deg, rgba(22, 25, 34, 0.75) 0%, rgba(16, 18, 24, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(22, 25, 34, 0.84) 0%, rgba(16, 18, 24, 0.96) 100%);
   border: 1px solid var(--color-border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), var(--shadow-md);
 }

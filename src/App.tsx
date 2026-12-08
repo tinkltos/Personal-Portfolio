@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { AnimatePresence } from 'framer-motion';
+import { useState, useEffect, lazy, Suspense } from 'react';
+import { MotionConfig, AnimatePresence } from 'framer-motion';
 import { Header } from './components/sections/Header';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
@@ -10,134 +9,171 @@ import { Experience } from './components/sections/Experience';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { Background } from './components/ui/Background';
-import { PageLoader } from './components/ui/PageLoader';
-import { I18nProvider, LanguageSelector, useTranslation, DEFAULT_LOCALE } from './i18n';
+import { I18nProvider, useTranslation, DEFAULT_LOCALE, type Locale } from './i18n';
 import './App.css';
 
-// Extract locale from URL path (/uk/..., /en/..., or root)
-function getLocaleFromPath(): 'uk' | 'en' {
+const LanguageSelector = lazy(() =>
+  import('./components/ui/LanguageSelector').then((m) => ({ default: m.LanguageSelector }))
+);
+
+const VALID_ROUTE_PATTERN = /^\/((uk|en)\/?|index\.html|en\.html)?$/;
+
+function getLocaleFromPath(): Locale {
+  if (typeof window === 'undefined') return DEFAULT_LOCALE;
   const path = window.location.pathname;
-  if (path.startsWith('/en')) return 'en';
-  if (path.startsWith('/uk')) return 'uk';
+  if (/^\/en(\/|$)/.test(path) || path === '/en.html') return 'en';
+  if (/^\/uk(\/|$)/.test(path) || path === '/index.html') return 'uk';
   return DEFAULT_LOCALE;
 }
 
-// Inner app component that has access to translations
-function AppContent() {
-  const { t, isReady, locale } = useTranslation();
+function isKnownPortfolioRoute(): boolean {
+  if (typeof window === 'undefined') return true;
+  return VALID_ROUTE_PATTERN.test(window.location.pathname);
+}
 
-  // Sync document language with current locale (always run, even during loading)
+function shouldShowInitialSelector(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (!isKnownPortfolioRoute()) return false;
+  const path = window.location.pathname;
+  if (/^\/(uk|en)(\/|$)/.test(path) || path === '/en.html') return false;
+  try {
+    return !localStorage.getItem('portfolio-locale');
+  } catch {
+    return false;
+  }
+}
+
+function NotFoundView() {
+  const { t, setLocale } = useTranslation();
+
+  return (
+    <div className="relative min-h-screen flex flex-col">
+      <Background />
+      <main id="main-content" role="main" className="relative z-10 flex-1 flex items-center justify-center p-6">
+        <div className="surface-panel rounded-2xl p-8 max-w-md w-full text-center space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent-bright">
+            {t.notFound.code}
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-text">{t.notFound.title}</h1>
+          <p className="text-sm text-text-muted leading-relaxed">{t.notFound.description}</p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <a
+              href="/uk"
+              onClick={(e) => {
+                e.preventDefault();
+                setLocale('uk');
+                window.history.pushState({}, '', '/uk');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              className="px-5 py-2.5 rounded-xl bg-[#f5f5f7] text-[#08090c] font-medium text-sm hover:bg-white transition-colors"
+            >
+              {t.notFound.goUk}
+            </a>
+            <a
+              href="/en"
+              onClick={(e) => {
+                e.preventDefault();
+                setLocale('en');
+                window.history.pushState({}, '', '/en');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              className="px-5 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.12] text-text font-medium text-sm hover:bg-white/[0.1] transition-colors"
+            >
+              {t.notFound.goEn}
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function updateMetaAttr(selector: string, attr: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function AppContent({ isUnknownRoute }: { isUnknownRoute: boolean }) {
+  const { t, locale } = useTranslation();
+
   useEffect(() => {
     document.documentElement.lang = locale;
+    const canonicalUrl = `https://taras.dev/${locale}`;
 
-    if (!isReady) return;
+    if (isUnknownRoute) {
+      document.title = `${t.notFound.title} | Taras Lytvynskyi`;
+      updateMetaAttr('meta[name="robots"]', 'content', 'noindex');
+      return;
+    }
 
-    // Update document title and meta based on language
     document.title = t.seo.title;
+    updateMetaAttr('meta[name="robots"]', 'content', 'index, follow');
+    updateMetaAttr('meta[name="description"]', 'content', t.seo.description);
+    updateMetaAttr('meta[name="language"]', 'content', locale === 'uk' ? 'ukrainian' : 'english');
+    updateMetaAttr('link[rel="canonical"]', 'href', canonicalUrl);
 
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', t.seo.description);
-    }
+    updateMetaAttr('meta[property="og:title"]', 'content', t.seo.ogTitle);
+    updateMetaAttr('meta[property="og:description"]', 'content', t.seo.ogDescription);
+    updateMetaAttr('meta[property="og:url"]', 'content', canonicalUrl);
+    updateMetaAttr('meta[property="og:locale"]', 'content', locale === 'uk' ? 'uk_UA' : 'en_US');
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', t.seo.ogTitle);
-    }
+    updateMetaAttr('meta[name="twitter:title"]', 'content', t.seo.ogTitle);
+    updateMetaAttr('meta[name="twitter:description"]', 'content', t.seo.ogDescription);
+    updateMetaAttr('meta[name="twitter:url"]', 'content', canonicalUrl);
+  }, [t, locale, isUnknownRoute]);
 
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', t.seo.ogDescription);
-    }
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      const baseUrl = 'https://taras.dev';
-      const path = window.location.pathname;
-      ogUrl.setAttribute('content', `${baseUrl}/${locale}${path.replace(`/${locale}`, '') || ''}`);
-    }
-  }, [t, locale, isReady]);
-
-  if (!isReady) {
-    return null;
+  if (isUnknownRoute) {
+    return <NotFoundView />;
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen flex flex-col">
-        <Background />
-        <Header />
-        <main id="main-content" role="main" className="relative z-10 flex-1">
-          <Hero />
-          <About />
-          <Projects />
-          <Expertise />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <div className="relative min-h-screen flex flex-col">
+      <a href="#main-content" className="skip-link">
+        {t.common.skipToContent}
+      </a>
+      <Background />
+      <Header />
+      <main id="main-content" role="main" className="relative z-10 flex-1">
+        <Hero />
+        <About />
+        <Projects />
+        <Expertise />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
 
 function App() {
-  const [showLanguageSelector, setShowLanguageSelector] = useState(false);
-  const [isI18nReady, setIsI18nReady] = useState(false);
-  const [initialLocale, setInitialLocale] = useState<'uk' | 'en'>(DEFAULT_LOCALE);
+  const [initialLocale] = useState<Locale>(() => getLocaleFromPath());
+  const [showLanguageSelector, setShowLanguageSelector] = useState<boolean>(() =>
+    shouldShowInitialSelector()
+  );
+  const [isUnknownRoute, setIsUnknownRoute] = useState<boolean>(() => !isKnownPortfolioRoute());
 
-  // Initialize locale from URL path on mount
   useEffect(() => {
-    const localeFromPath = getLocaleFromPath();
-    setInitialLocale(localeFromPath);
-
-    // Check if user has a saved language preference (only if not in URL)
-    const checkLanguagePreference = () => {
-      try {
-        const stored = localStorage.getItem('portfolio-locale');
-        const localeFromPath = getLocaleFromPath();
-
-        // If URL has explicit language, use it and update localStorage
-        if (window.location.pathname.startsWith('/uk') || window.location.pathname.startsWith('/en')) {
-          localStorage.setItem('portfolio-locale', localeFromPath);
-        } else if (!stored) {
-          // No saved preference and no URL language - show selector
-          setShowLanguageSelector(true);
-        }
-      } catch {
-        // Ignore localStorage errors
-      } finally {
-        setIsI18nReady(true);
-      }
+    const syncRoute = () => {
+      setIsUnknownRoute(!isKnownPortfolioRoute());
     };
-
-    checkLanguagePreference();
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
-  const handleLanguageSelected = () => {
-    setShowLanguageSelector(false);
-  };
-
-  // Custom I18nProvider wrapper to pass initial locale
   return (
-    <I18nProvider initialLocale={initialLocale}>
-      <AnimatePresence mode="wait">
-        <PageLoader isReady={isI18nReady} onComplete={() => {}} />
-        {isI18nReady && (
-          <>
-            <AppContent />
-            <AnimatePresence>
-              {showLanguageSelector && (
-                <LanguageSelector
-                  onComplete={handleLanguageSelected}
-                  isOpen={showLanguageSelector}
-                />
-              )}
-            </AnimatePresence>
-          </>
-        )}
-      </AnimatePresence>
-    </I18nProvider>
+    <MotionConfig reducedMotion="user">
+      <I18nProvider initialLocale={initialLocale}>
+        <AppContent isUnknownRoute={isUnknownRoute} />
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {showLanguageSelector && (
+              <LanguageSelector onComplete={() => setShowLanguageSelector(false)} />
+            )}
+          </AnimatePresence>
+        </Suspense>
+      </I18nProvider>
+    </MotionConfig>
   );
 }
 

@@ -1,20 +1,18 @@
 import type { PersonalInfo, Project, SkillCategory, Experience, Education, Language } from '../types';
 import { useTranslation } from '../i18n';
 
-// Type for localized strings
 type LocalizedString = { uk: string; en: string };
 
-// Helper to get localized string
 export function getLocalized<T extends LocalizedString>(value: T, locale: 'uk' | 'en'): string {
   return value[locale];
 }
 
-// Localized personal info
 export const personalInfoLocalized: Record<'uk' | 'en', PersonalInfo> = {
   uk: {
     name: 'Тарас Литвинський',
     headline: 'Full Stack розробник та інженер AI-автоматизації',
-    subtitle: 'Створюю вебзастосунки, серверні системи та AI-продукти. Спеціалізуюся на лаконічних продуктових інтерфейсах, надійних API на TypeScript і Node.js та практичній автоматизації за допомогою штучного інтелекту.',
+    subtitle:
+      'Створюю вебзастосунки, серверні системи та AI-продукти. Спеціалізуюся на лаконічних продуктових інтерфейсах, надійних API на TypeScript і Node.js та практичній автоматизації за допомогою штучного інтелекту.',
     email: 'lytvynskyi.t@gmail.com',
     location: 'Віддалено',
     availability: 'Відкритий до пропозицій',
@@ -48,7 +46,8 @@ export const personalInfoLocalized: Record<'uk' | 'en', PersonalInfo> = {
   en: {
     name: 'Taras Lytvynskyi',
     headline: 'Full Stack Developer & AI Automation Engineer',
-    subtitle: 'Building web applications, backend systems, and AI products. Focused on clean product interfaces, resilient TypeScript & Node.js APIs, and practical AI automation.',
+    subtitle:
+      'Building web applications, backend systems, and AI products. Focused on clean product interfaces, resilient TypeScript & Node.js APIs, and practical AI automation.',
     email: 'lytvynskyi.t@gmail.com',
     location: 'Remote',
     availability: 'Open to opportunities',
@@ -81,16 +80,18 @@ export const personalInfoLocalized: Record<'uk' | 'en', PersonalInfo> = {
   },
 };
 
-// Localized projects
 export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
   uk: [
     {
       id: 'nutribot',
       name: 'NutriBot',
       tagline: 'Telegram-асистент для харчування з AI-розпізнаванням їжі',
-      description: 'Бот для трекінгу харчування, що ідентифікує їжу з фото, розраховує калорії та макронютриєнти, та керує підписками через Telegram Stars.',
-      problem: 'Трекінг харчування з їжі важкий та неточний, особливо коли їш поза домом або готуєш складні страви.',
-      contribution: 'Full-stack розробка: Telegram Bot API, Mini App фронтенд, AI pipeline розпізнавання зображень, n8n workflow автоматизація, PostgreSQL/Supabase схема, інтеграція Telegram Stars платежів.',
+      description:
+        'Бот для трекінгу харчування, що ідентифікує страви з фото, розраховує калорії й макронутрієнти та керує підписками через Telegram Stars.',
+      problem:
+        'Відстеження харчування є марудним і неточним, особливо коли їси поза домом або готуєш складні страви.',
+      contribution:
+        'Full-stack розробка: Telegram Bot API, фронтенд Mini App, AI-пайплайн розпізнавання зображень, автоматизація в n8n, схема PostgreSQL/Supabase та інтеграція оплат Telegram Stars.',
       techStack: [
         'TypeScript',
         'Node.js',
@@ -106,9 +107,21 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'completed',
       featured: true,
       images: [
-        { src: '/assets/nutribot-hero.jpg', alt: 'Головний інтерфейс NutriBot з розпізнаванням їжі', caption: 'Головний інтерфейс бота' },
-        { src: '/assets/nutribot-miniapp.svg', alt: 'NutriBot Mini App дашборд', caption: 'Mini App дашборд' },
-        { src: '/assets/nutribot-flow.svg', alt: 'NutriBot n8n workflow автоматизація', caption: 'Автоматизація workflow' },
+        {
+          src: '/assets/nutribot-hero.jpg',
+          alt: 'Головний інтерфейс NutriBot з розпізнаванням їжі',
+          caption: 'Головний інтерфейс бота',
+        },
+        {
+          src: '/assets/nutribot-miniapp.svg',
+          alt: 'NutriBot Mini App дашборд',
+          caption: 'Дашборд Mini App',
+        },
+        {
+          src: '/assets/nutribot-flow.svg',
+          alt: 'NutriBot n8n workflow автоматизація',
+          caption: 'Автоматизація процесів',
+        },
       ],
       links: [
         { type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Вихідний код' },
@@ -120,10 +133,13 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
     {
       id: 'business-crm',
       name: 'Sport Life CRM',
-      tagline: 'Кастомний CRM та вебзастосунок',
-      description: 'Платформа управління бізнесом з керуванням клієнтами, відстеженням воронки продажів та звітами.',
-      problem: 'Малій та середній бізнес потребують CRM-рішень, що відповідають їх процесам без ентерпрайз-складності та витрат.',
-      contribution: 'Архітектував та побудував full-stack CRM з React/Angular фронтендом та Node.js/NestJS бекендом. Розробив REST API, реалізував PostgreSQL/MongoDB моделі даних, побудував автентифікацію, RBAC та real-time нотифікації.',
+      tagline: 'Кастомна CRM та вебзастосунок',
+      description:
+        'Платформа управління бізнесом із веденням клієнтів, відстеженням воронки продажів та аналітичними звітами.',
+      problem:
+        'Малий та середній бізнес потребують CRM-рішень, що відповідають їхнім процесам без ентерпрайз-складності та зайвих витрат.',
+      contribution:
+        'Спроєктував і побудував full-stack CRM з фронтендом на React/Angular та бекендом на Node.js/NestJS. Розробив REST API, моделі даних PostgreSQL/MongoDB, автентифікацію, RBAC та real-time сповіщення.',
       techStack: [
         'React',
         'Angular',
@@ -140,9 +156,21 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'completed',
       featured: true,
       images: [
-        { src: '/assets/crm-dashboard.jpg', alt: 'Sport Life CRM дашборд', caption: 'Головний дашборд' },
-        { src: '/assets/crm-pipeline.svg', alt: 'Sport Life CRM перегляд воронки', caption: 'Воронка продажів' },
-        { src: '/assets/crm-reports.svg', alt: 'Sport Life CRM звіти', caption: 'Аналітика та звіти' },
+        {
+          src: '/assets/crm-dashboard.jpg',
+          alt: 'Sport Life CRM дашборд',
+          caption: 'Головний дашборд',
+        },
+        {
+          src: '/assets/crm-pipeline.svg',
+          alt: 'Sport Life CRM воронка продажів',
+          caption: 'Воронка продажів',
+        },
+        {
+          src: '/assets/crm-reports.svg',
+          alt: 'Sport Life CRM звіти',
+          caption: 'Аналітика та звіти',
+        },
       ],
       links: [
         { type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Вихідний код' },
@@ -153,10 +181,13 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
     {
       id: 'local-ai-video-studio',
       name: 'Local AI Video Studio',
-      tagline: 'Десктопний додаток для локальної AI-генерації відео',
-      description: 'Приватність-перший десктопний додаток для AI-генерації відео, що працює локально з інтеграцією ComfyUI, управлінням workflow та медіа-бібліотекою.',
-      problem: 'Хмарна AI-генерація відео має проблеми з приватністю, регулярні витрати та вимагає інтернет. Локальне виконання вирішує це, але складне в налаштуванні.',
-      contribution: 'Будую React фронтенд з Tauri, Python бекенд для ComfyUI оркестрації, SQLite для локальних даних, чергу workflow, організацію медіа-асетів та UI управління моделями.',
+      tagline: 'Десктопний застосунок для локальної AI-генерації відео',
+      description:
+        'Десктопний застосунок із пріоритетом приватності для AI-генерації відео, що працює локально з інтеграцією ComfyUI, керуванням процесами та медіабібліотекою.',
+      problem:
+        'Хмарна AI-генерація відео створює ризики приватності, вимагає регулярних витрат і постійного інтернету. Локальний запуск вирішує це, але складний у налаштуванні.',
+      contribution:
+        'Розробляю React-фронтенд на Tauri, Python-бекенд для оркестрації ComfyUI, SQLite для локального сховища, чергу задач, організацію медіаасетів та інтерфейс керування моделями.',
       techStack: [
         'React',
         'TypeScript',
@@ -171,10 +202,18 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'in-progress',
       featured: true,
       images: [
-        { src: '/assets/ai-video-studio.jpg', alt: 'Інтерфейс Local AI Video Studio', caption: 'В роботі' },
+        {
+          src: '/assets/ai-video-studio.jpg',
+          alt: 'Інтерфейс Local AI Video Studio',
+          caption: 'У розробці',
+        },
       ],
       links: [
-        { type: 'github', url: 'https://github.com/tinkltos/local-ai-video-studio', label: 'Вихідний код' },
+        {
+          type: 'github',
+          url: 'https://github.com/tinkltos/local-ai-video-studio',
+          label: 'Вихідний код',
+        },
       ],
       startDate: '2024-07',
     },
@@ -184,9 +223,12 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       id: 'nutribot',
       name: 'NutriBot',
       tagline: 'Telegram nutrition assistant with AI food recognition',
-      description: 'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
-      problem: 'Tracking nutrition from meals is tedious and inaccurate, especially when eating out or cooking complex dishes.',
-      contribution: 'Full-stack development: Telegram Bot API, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema, and Telegram Stars payment integration.',
+      description:
+        'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
+      problem:
+        'Tracking nutrition from meals is tedious and inaccurate, especially when eating out or cooking complex dishes.',
+      contribution:
+        'Full-stack development: Telegram Bot API, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema, and Telegram Stars payment integration.',
       techStack: [
         'TypeScript',
         'Node.js',
@@ -202,9 +244,21 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'completed',
       featured: true,
       images: [
-        { src: '/assets/nutribot-hero.jpg', alt: 'NutriBot main interface showing food recognition', caption: 'Main bot interface' },
-        { src: '/assets/nutribot-miniapp.svg', alt: 'NutriBot Mini App dashboard', caption: 'Mini App dashboard' },
-        { src: '/assets/nutribot-flow.svg', alt: 'NutriBot n8n workflow automation', caption: 'Automation workflow' },
+        {
+          src: '/assets/nutribot-hero.jpg',
+          alt: 'NutriBot main interface showing food recognition',
+          caption: 'Main bot interface',
+        },
+        {
+          src: '/assets/nutribot-miniapp.svg',
+          alt: 'NutriBot Mini App dashboard',
+          caption: 'Mini App dashboard',
+        },
+        {
+          src: '/assets/nutribot-flow.svg',
+          alt: 'NutriBot n8n workflow automation',
+          caption: 'Automation workflow',
+        },
       ],
       links: [
         { type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Source Code' },
@@ -217,9 +271,12 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       id: 'business-crm',
       name: 'Sport Life CRM',
       tagline: 'Custom CRM and web application',
-      description: 'A business management platform with client management, pipeline tracking, and reporting.',
-      problem: 'Small and medium businesses need CRM solutions that fit their workflows without enterprise complexity or cost.',
-      contribution: 'Architected and built full-stack CRM with React/Angular frontend and Node.js/NestJS backend. Designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
+      description:
+        'A business management platform with client management, pipeline tracking, and reporting.',
+      problem:
+        'Small and medium businesses need CRM solutions that fit their workflows without enterprise complexity or cost.',
+      contribution:
+        'Architected and built full-stack CRM with React/Angular frontend and Node.js/NestJS backend. Designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
       techStack: [
         'React',
         'Angular',
@@ -236,12 +293,28 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'completed',
       featured: true,
       images: [
-        { src: '/assets/crm-dashboard.jpg', alt: 'Sport Life CRM dashboard', caption: 'Main dashboard' },
-        { src: '/assets/crm-pipeline.svg', alt: 'Sport Life CRM pipeline view', caption: 'Sales pipeline' },
-        { src: '/assets/crm-reports.svg', alt: 'Sport Life CRM reporting', caption: 'Analytics & reports' },
+        {
+          src: '/assets/crm-dashboard.jpg',
+          alt: 'Sport Life CRM dashboard',
+          caption: 'Main dashboard',
+        },
+        {
+          src: '/assets/crm-pipeline.svg',
+          alt: 'Sport Life CRM pipeline view',
+          caption: 'Sales pipeline',
+        },
+        {
+          src: '/assets/crm-reports.svg',
+          alt: 'Sport Life CRM reporting',
+          caption: 'Analytics & reports',
+        },
       ],
       links: [
-        { type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Source Code' },
+        {
+          type: 'github',
+          url: 'https://github.com/tinkltos/sport-life-crm',
+          label: 'Source Code',
+        },
       ],
       startDate: '2023-03',
       endDate: '2023-12',
@@ -250,9 +323,12 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       id: 'local-ai-video-studio',
       name: 'Local AI Video Studio',
       tagline: 'Local AI video generation desktop app',
-      description: 'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
-      problem: 'Cloud AI video generation has privacy concerns, recurring costs, and requires internet. Local execution solves these but is complex to set up.',
-      contribution: 'Building React frontend with Tauri, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
+      description:
+        'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
+      problem:
+        'Cloud AI video generation has privacy concerns, recurring costs, and requires internet. Local execution solves these but is complex to set up.',
+      contribution:
+        'Building React frontend with Tauri, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
       techStack: [
         'React',
         'TypeScript',
@@ -267,20 +343,28 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
       status: 'in-progress',
       featured: true,
       images: [
-        { src: '/assets/ai-video-studio.jpg', alt: 'Local AI Video Studio interface', caption: 'Work in progress' },
+        {
+          src: '/assets/ai-video-studio.jpg',
+          alt: 'Local AI Video Studio interface',
+          caption: 'Work in progress',
+        },
       ],
       links: [
-        { type: 'github', url: 'https://github.com/tinkltos/local-ai-video-studio', label: 'Source Code' },
+        {
+          type: 'github',
+          url: 'https://github.com/tinkltos/local-ai-video-studio',
+          label: 'Source Code',
+        },
       ],
       startDate: '2024-07',
     },
   ],
 };
 
-// Skill categories - category names need localization, skill names stay in English (tech terms)
 export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
   uk: [
     {
+      id: 'frontend',
       category: 'Frontend',
       skills: [
         { name: 'React', level: 'expert', years: 5 },
@@ -294,6 +378,7 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
+      id: 'backend',
       category: 'Backend',
       skills: [
         { name: 'Node.js', level: 'expert', years: 5 },
@@ -307,7 +392,8 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
-      category: 'Database',
+      id: 'database',
+      category: 'Бази даних',
       skills: [
         { name: 'PostgreSQL', level: 'expert', years: 5 },
         { name: 'MongoDB', level: 'advanced', years: 3 },
@@ -319,12 +405,13 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
-      category: 'AI & Automation',
+      id: 'aiAutomation',
+      category: 'AI та автоматизація',
       skills: [
-        { name: 'AI API Integrations', level: 'advanced', years: 2 },
+        { name: 'AI API інтеграції', level: 'advanced', years: 2 },
         { name: 'n8n', level: 'expert', years: 2 },
-        { name: 'Telegram Bots', level: 'expert', years: 3 },
-        { name: 'Workflow Automation', level: 'expert', years: 3 },
+        { name: 'Telegram-боти', level: 'expert', years: 3 },
+        { name: 'Автоматизація процесів', level: 'expert', years: 3 },
         { name: 'ComfyUI', level: 'advanced', years: 1 },
         { name: 'OpenAI API', level: 'advanced', years: 2 },
         { name: 'LangChain', level: 'intermediate', years: 1 },
@@ -333,6 +420,7 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
   ],
   en: [
     {
+      id: 'frontend',
       category: 'Frontend',
       skills: [
         { name: 'React', level: 'expert', years: 5 },
@@ -346,6 +434,7 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
+      id: 'backend',
       category: 'Backend',
       skills: [
         { name: 'Node.js', level: 'expert', years: 5 },
@@ -359,6 +448,7 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
+      id: 'database',
       category: 'Database',
       skills: [
         { name: 'PostgreSQL', level: 'expert', years: 5 },
@@ -371,6 +461,7 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
       ],
     },
     {
+      id: 'aiAutomation',
       category: 'AI & Automation',
       skills: [
         { name: 'AI API Integrations', level: 'advanced', years: 2 },
@@ -385,78 +476,96 @@ export const skillCategoriesLocalized: Record<'uk' | 'en', SkillCategory[]> = {
   ],
 };
 
-// Localized experience
 export const experienceLocalized: Record<'uk' | 'en', Experience[]> = {
   uk: [
     {
       id: 'exp-1',
-      role: 'Frontend to Full Stack Developer',
+      role: 'Frontend → Full Stack розробник',
       company: 'Sport Life CRM',
       location: 'Віддалено',
       type: 'full-time',
       startDate: '2022-01',
       endDate: '2024-12',
       current: false,
-      description: 'CRM розробка, перехід від фронтенду до full-stack задач.',
+      description: 'Розробка CRM-платформи, перехід від фронтенду до комплексних full-stack задач.',
       achievements: [
-        'Архітектурував та розробив full-stack CRM з React/Angular фронтендом та Node.js/NestJS бекендом',
-        'Проектував REST API, реалізував PostgreSQL/MongoDB моделі даних',
-        'Побудував автентифікацію, ролеву модель доступу та real-time нотифікації',
-        'Перейшов від фронтенд-розробки до full-stack розробки',
+        'Спроєктував та розробив full-stack CRM із фронтендом на React/Angular та бекендом на Node.js/NestJS',
+        'Розробив REST API та реалізував моделі даних у PostgreSQL/MongoDB',
+        'Побудував автентифікацію, рольову модель доступу (RBAC) та real-time сповіщення',
+        'Перейшов від фронтенд-фокусу до повної full-stack розробки',
       ],
-      technologies: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
+      technologies: [
+        'React',
+        'Angular',
+        'TypeScript',
+        'Node.js',
+        'NestJS',
+        'Express.js',
+        'PostgreSQL',
+        'MongoDB',
+        'REST APIs',
+        'WebSockets',
+        'Docker',
+      ],
     },
     {
       id: 'exp-2',
-      role: 'Full Stack & Backend Engineering',
-      company: 'Software development',
+      role: 'Full Stack та Backend інженер',
+      company: 'Комерційна розробка ПЗ',
       location: 'Віддалено',
       type: 'full-time',
       startDate: '2020-03',
       endDate: '2021-12',
       current: false,
-      description: 'Node.js, NestJS, React, Angular, бази даних, REST API.',
+      description: 'Node.js, NestJS, React, Angular, бази даних та REST API.',
       achievements: [
-        'Розробив масштабовані бекенд-сервіси на Node.js та NestJS',
-        'Побудував React та Angular фронтенд-застосунки',
-        'Проектував та реалізував REST API',
-        'Працював з PostgreSQL, MongoDB та Redis базами даних',
+        'Розробляв масштабовані серверні сервіси на Node.js та NestJS',
+        'Створював клієнтські вебзастосунки на React та Angular',
+        'Проєктував та документував REST API',
+        'Працював із PostgreSQL, MongoDB та Redis',
       ],
-      technologies: ['Node.js', 'NestJS', 'Express.js', 'React', 'Angular', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'TypeScript'],
+      technologies: [
+        'Node.js',
+        'NestJS',
+        'Express.js',
+        'React',
+        'Angular',
+        'PostgreSQL',
+        'MongoDB',
+        'Redis',
+        'REST APIs',
+        'TypeScript',
+      ],
     },
     {
       id: 'exp-3',
-      role: 'AI & Product Engineering',
-      company: 'Independent projects',
+      role: 'AI та продуктовий інженер',
+      company: 'Незалежні проєкти',
       location: 'Віддалено',
       type: 'freelance',
       startDate: '2024-01',
       endDate: undefined,
       current: true,
-      description: 'NutriBot, AI інтеграції, автоматизація та Local AI Video Studio.',
+      description: 'NutriBot, AI-інтеграції, автоматизація бізнес-процесів та Local AI Video Studio.',
       achievements: [
-        'Побудував NutriBot - Telegram асистент з AI розпізнаванням їжі',
-        'Розробив n8n workflow автоматизаційні рішення',
-        'Будую Local AI Video Studio - desktop app з приватністю першою на пріоритеті з ComfyUI інтеграцією',
-        'AI API інтеграції (OpenAI, LangChain) та розробка Telegram ботів',
+        'Створив NutriBot — Telegram-асистента з AI-розпізнаванням страв',
+        'Розробив рішення для автоматизації робочих процесів на базі n8n',
+        'Розробляю Local AI Video Studio — десктопний застосунок із пріоритетом приватності та інтеграцією ComfyUI',
+        'Інтегрував AI API (OpenAI, LangChain) та створював продакшн Telegram-ботів',
       ],
-      technologies: ['TypeScript', 'Node.js', 'React', 'Python', 'FastAPI', 'OpenAI API', 'n8n', 'Telegram Bot API', 'ComfyUI', 'SQLite', 'Tauri'],
-    },
-    {
-      id: 'exp-4',
-      role: 'Software Engineering',
-      company: "Bachelor's Degree",
-      location: 'University',
-      type: 'internship',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Освіта у сфері програмної інженерії.',
-      achievements: [
-        'Фокус на програмній інженерії, алгоритмах та розподілених системах',
-        'Основи Computer Science та практична розробка',
+      technologies: [
+        'TypeScript',
+        'Node.js',
+        'React',
+        'Python',
+        'FastAPI',
+        'OpenAI API',
+        'n8n',
+        'Telegram Bot API',
+        'ComfyUI',
+        'SQLite',
+        'Tauri',
       ],
-      technologies: ['Java', 'C++', 'Python', 'Algorithms', 'Data Structures', 'Distributed Systems'],
     },
   ],
   en: [
@@ -476,7 +585,19 @@ export const experienceLocalized: Record<'uk' | 'en', Experience[]> = {
         'Built authentication, role-based access, and real-time notifications',
         'Transitioned from frontend-focused to full-stack development',
       ],
-      technologies: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
+      technologies: [
+        'React',
+        'Angular',
+        'TypeScript',
+        'Node.js',
+        'NestJS',
+        'Express.js',
+        'PostgreSQL',
+        'MongoDB',
+        'REST APIs',
+        'WebSockets',
+        'Docker',
+      ],
     },
     {
       id: 'exp-2',
@@ -494,7 +615,18 @@ export const experienceLocalized: Record<'uk' | 'en', Experience[]> = {
         'Designed and implemented REST APIs',
         'Worked with PostgreSQL, MongoDB, and Redis databases',
       ],
-      technologies: ['Node.js', 'NestJS', 'Express.js', 'React', 'Angular', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'TypeScript'],
+      technologies: [
+        'Node.js',
+        'NestJS',
+        'Express.js',
+        'React',
+        'Angular',
+        'PostgreSQL',
+        'MongoDB',
+        'Redis',
+        'REST APIs',
+        'TypeScript',
+      ],
     },
     {
       id: 'exp-3',
@@ -512,35 +644,30 @@ export const experienceLocalized: Record<'uk' | 'en', Experience[]> = {
         'Building Local AI Video Studio - privacy-first desktop app with ComfyUI integration',
         'AI API integrations (OpenAI, LangChain) and Telegram bot development',
       ],
-      technologies: ['TypeScript', 'Node.js', 'React', 'Python', 'FastAPI', 'OpenAI API', 'n8n', 'Telegram Bot API', 'ComfyUI', 'SQLite', 'Tauri'],
-    },
-    {
-      id: 'exp-4',
-      role: 'Software Engineering',
-      company: "Bachelor's Degree",
-      location: 'University',
-      type: 'internship',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Software engineering education.',
-      achievements: [
-        'Focus on software engineering, algorithms, and distributed systems',
-        'Computer Science fundamentals and practical development',
+      technologies: [
+        'TypeScript',
+        'Node.js',
+        'React',
+        'Python',
+        'FastAPI',
+        'OpenAI API',
+        'n8n',
+        'Telegram Bot API',
+        'ComfyUI',
+        'SQLite',
+        'Tauri',
       ],
-      technologies: ['Java', 'C++', 'Python', 'Algorithms', 'Data Structures', 'Distributed Systems'],
     },
   ],
 };
 
-// Localized education
 export const educationLocalized: Record<'uk' | 'en', Education[]> = {
   uk: [
     {
       id: 'edu-1',
-      degree: 'Bachelor of Science',
-      field: 'Computer Science / Software Engineering',
-      institution: 'University',
+      degree: 'Бакалавр наук',
+      field: 'Комп’ютерні науки / Програмна інженерія',
+      institution: 'Університет',
       location: 'Віддалено',
       startDate: '2014-09',
       endDate: '2018-06',
@@ -563,7 +690,6 @@ export const educationLocalized: Record<'uk' | 'en', Education[]> = {
   ],
 };
 
-// Localized languages
 export const languagesLocalized: Record<'uk' | 'en', Language[]> = {
   uk: [
     { name: 'Англійська', level: 'вільно' },
@@ -577,7 +703,6 @@ export const languagesLocalized: Record<'uk' | 'en', Language[]> = {
   ],
 };
 
-// Certifications - keep in English as they are proper names
 export const certifications = [
   {
     name: 'AWS Certified Solutions Architect',
@@ -593,84 +718,41 @@ export const certifications = [
   },
 ];
 
-// Localized site config
-type SiteConfig = {
-  siteName: string;
-  siteUrl: string;
-  title: string;
-  description: string;
-  ogImage: string;
-  favicon: string;
-};
-
-export const siteConfigLocalized: Record<'uk' | 'en', SiteConfig> = {
-  uk: {
-    siteName: 'Тарас Литвинський — Full Stack розробник та інженер AI-автоматизації',
-    siteUrl: 'https://taras.dev',
-    title: 'Тарас Литвинський | Full Stack розробник та інженер AI-автоматизації',
-    description: 'Full Stack розробник та інженер AI-автоматизації, що створює вебзастосунки, серверні системи та AI-продукти.',
-    ogImage: '/assets/og-image.jpg',
-    favicon: '/favicon.ico',
-  },
-  en: {
-    siteName: 'Taras Lytvynskyi — Full Stack Developer & AI Automation Engineer',
-    siteUrl: 'https://taras.dev',
-    title: 'Taras Lytvynskyi | Full Stack Developer & AI Automation Engineer',
-    description: 'Full Stack Developer & AI Automation Engineer building web applications, backend systems, and AI products.',
-    ogImage: '/assets/og-image.jpg',
-    favicon: '/favicon.ico',
-  },
-};
-
-// Localized CV summary
 export const cvSummaryLocalized: Record<'uk' | 'en', string> = {
-  uk: 'Full Stack розробник та інженер AI-автоматизації з 5+ роками досвіду створення продакшн вебзастосунків, серверних систем та AI-автоматизації. Експерт у React, Node.js, TypeScript та PostgreSQL з глибокою експертизою в n8n workflow automation, розробці Telegram Bot та AI API інтеграціях. Доказаний досвід доставки складних проєктів від архітектури до деплойменту.',
+  uk: 'Full Stack розробник та інженер AI-автоматизації з 5+ роками досвіду створення продакшн вебзастосунків, серверних систем та AI-автоматизації. Експерт у React, Node.js, TypeScript і PostgreSQL з глибокою практикою в n8n workflow automation, розробці Telegram-ботів та інтеграціях AI API. Підтверджений досвід реалізації складних проєктів від архітектури до продакшну.',
   en: 'Full Stack Developer & AI Automation Engineer with 5+ years of experience building production web applications, backend systems, and AI automation. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Track record of delivering complex projects from architecture to deployment.',
 };
 
-// Hook to get localized personal info
 export function usePersonalInfo() {
   const { locale } = useTranslation();
   return personalInfoLocalized[locale];
 }
 
-// Hook to get localized projects
 export function useProjects() {
   const { locale } = useTranslation();
   return projectsLocalized[locale];
 }
 
-// Hook to get localized skill categories
 export function useSkillCategories() {
   const { locale } = useTranslation();
   return skillCategoriesLocalized[locale];
 }
 
-// Hook to get localized experience
 export function useExperience() {
   const { locale } = useTranslation();
   return experienceLocalized[locale];
 }
 
-// Hook to get localized education
 export function useEducation() {
   const { locale } = useTranslation();
   return educationLocalized[locale];
 }
 
-// Hook to get localized languages
 export function useLanguages() {
   const { locale } = useTranslation();
   return languagesLocalized[locale];
 }
 
-// Hook to get localized site config
-export function useSiteConfig() {
-  const { locale } = useTranslation();
-  return siteConfigLocalized[locale];
-}
-
-// Hook to get localized CV summary
 export function useCVSummary() {
   const { locale } = useTranslation();
   return cvSummaryLocalized[locale];
