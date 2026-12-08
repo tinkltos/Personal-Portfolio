@@ -5,6 +5,7 @@ import { LinkIcon } from '../ui/LinkIcon';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { usePersonalInfo } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
+import { isTelegramWebView, telegramExpand } from '../../utils/telegram';
 
 type NavId = 'about' | 'projects' | 'expertise' | 'experience' | 'contact';
 
@@ -35,7 +36,15 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isTelegram] = useState(() => isTelegramWebView());
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isTelegram) {
+      // Expand Telegram WebView to use full height
+      telegramExpand();
+    }
+  }, [isTelegram]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -117,12 +126,14 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200',
+        'fixed left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200',
+        'top-0 safe-top', // Use safe-area-inset-top for notches and Telegram header
         scrolled || mobileMenuOpen
           ? 'bg-bg/90 backdrop-blur-xl border-b border-border shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
           : 'bg-transparent border-b border-transparent'
       )}
       role="banner"
+      style={{ paddingTop: isTelegram ? 'env(safe-area-inset-top, 0)' : undefined }}
     >
       <nav className="container" aria-label={t.nav.mainNavigation}>
         <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
@@ -206,7 +217,8 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-b border-border bg-bg-elevated/95 backdrop-blur-2xl shadow-xl animate-slide-down"
+          className="lg:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-b border-border bg-bg-elevated/95 backdrop-blur-2xl shadow-xl animate-slide-down safe-bottom"
+          style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom, 0))' }}
         >
           <div className="container flex flex-col gap-1">
             {navigation.map((item) => {

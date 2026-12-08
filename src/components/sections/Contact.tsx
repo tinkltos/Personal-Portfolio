@@ -16,6 +16,7 @@ import { Button } from '../ui/Button';
 import { usePersonalInfo } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
 import { useTranslation, type TranslationKeys } from '../../i18n';
+import { isTelegramWebView, telegramOpenLink } from '../../utils/telegram';
 
 type SubjectKey = 'project' | 'freelance' | 'collaboration' | 'job' | 'other';
 type ContactMethodId = 'email' | 'github' | 'linkedin' | 'fiverr';
@@ -290,6 +291,7 @@ export function Contact() {
   const personalInfo = usePersonalInfo();
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isTelegram] = useState(() => isTelegramWebView());
 
   useEffect(() => {
     return () => {
@@ -415,38 +417,51 @@ export function Contact() {
               </div>
 
               <div className="space-y-2.5">
-                {contactMethods.map((method) => (
-                  <a
-                    key={method.id}
-                    href={method.href}
-                    target={method.external ? '_blank' : undefined}
-                    rel={method.external ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
-                    aria-label={
-                      method.id === 'email'
-                        ? `${t.contact.sendEmail} ${method.subtitle}`
-                        : `${t.contact.visitProfile} ${method.title}`
+                {contactMethods.map((method) => {
+                  const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+                    if (method.external && method.href && isTelegram) {
+                      e.preventDefault();
+                      telegramOpenLink(method.href);
                     }
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-accent-light border border-accent-bright/20 text-accent-bright flex items-center justify-center shrink-0">
-                        <method.icon className="w-4 h-4" aria-hidden="true" />
+                  };
+
+                  const isEmail = method.id === 'email';
+                  const Tag = isEmail ? 'a' : 'button';
+
+                  return (
+                    <Tag
+                      key={method.id}
+                      href={isEmail ? method.href : undefined}
+                      target={isEmail && !isTelegram ? '_blank' : undefined}
+                      rel={isEmail && !isTelegram ? 'noopener noreferrer' : undefined}
+                      onClick={handleClick}
+                      className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
+                      aria-label={
+                        isEmail
+                          ? `${t.contact.sendEmail} ${method.subtitle}`
+                          : `${t.contact.visitProfile} ${method.title}`
+                      }
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-accent-light border border-accent-bright/20 text-accent-bright flex items-center justify-center shrink-0">
+                          <method.icon className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-text group-hover:text-white">
+                            {method.title}
+                          </p>
+                          <p className="font-mono text-xs text-text-light truncate">
+                            {method.subtitle}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-text group-hover:text-white">
-                          {method.title}
-                        </p>
-                        <p className="font-mono text-xs text-text-light truncate">
-                          {method.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-text-light group-hover:text-accent-bright transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
+                      <ArrowUpRight
+                        className="w-4 h-4 text-text-light group-hover:text-accent-bright transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </Tag>
+                  );
+                })}
               </div>
 
               <div className="pt-4 border-t border-border grid grid-cols-2 gap-3">

@@ -57,7 +57,10 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[min(100vh,860px)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24"
+      className={cn(
+        'relative flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24',
+        'min-dvh-100 max-h-[860px] lg:max-h-none'
+      )}
       aria-labelledby="hero-title"
     >
       <div className="container">

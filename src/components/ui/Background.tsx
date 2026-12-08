@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
+import { isTelegramWebView } from '../../utils/telegram';
 
 interface DeviceCapabilities {
   reducedMotion: boolean;
   finePointer: boolean;
   richEffects: boolean;
+  isTelegram: boolean;
 }
 
 function getCapabilities(): DeviceCapabilities {
   if (typeof window === 'undefined') {
-    return { reducedMotion: false, finePointer: false, richEffects: false };
+    return { reducedMotion: false, finePointer: false, richEffects: false, isTelegram: false };
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wideViewport = window.innerWidth >= 768;
   const cores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency ? navigator.hardwareConcurrency : 8;
-  const richEffects = !reducedMotion && wideViewport && cores > 4;
+  const isTelegram = isTelegramWebView();
+  // Disable rich effects in Telegram WebView for performance
+  const richEffects = !reducedMotion && wideViewport && cores > 4 && !isTelegram;
 
-  return { reducedMotion, finePointer, richEffects };
+  return { reducedMotion, finePointer, richEffects, isTelegram };
 }
 
 export function Background() {
@@ -44,6 +48,20 @@ export function Background() {
     };
   }, []);
 
+  // In Telegram WebView, disable pointer tracking and reduce animation complexity
+  useEffect(() => {
+    if (!caps.isTelegram) return;
+
+    // Telegram WebView: disable expensive effects
+    if (farLayerRef.current) farLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
+    if (midLayerRef.current) midLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
+    if (gridLayerRef.current) gridLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
+    if (glowLayerRef.current) {
+      glowLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
+      glowLayerRef.current.style.opacity = '0';
+    }
+  }, [caps.isTelegram]);
+
   useEffect(() => {
     const resetTransforms = () => {
       if (farLayerRef.current) farLayerRef.current.style.transform = 'translate3d(0px, 0px, 0)';
@@ -52,7 +70,8 @@ export function Background() {
       if (glowLayerRef.current) glowLayerRef.current.style.opacity = '0';
     };
 
-    if (caps.reducedMotion) {
+    // Skip all animation in Telegram WebView or reduced motion or when richEffects disabled
+    if (caps.reducedMotion || caps.isTelegram || !caps.richEffects) {
       resetTransforms();
       return;
     }
@@ -120,10 +139,10 @@ export function Background() {
 
       const settled =
         Math.abs(state.targetScroll - state.currentScroll) < 0.05 &&
-        Math.abs(state.targetNormX - state.currentNormX) < 0.001 &&
-        Math.abs(state.targetNormY - state.currentNormY) < 0.001 &&
-        Math.abs(state.targetPxX - state.currentPxX) < 0.25 &&
-        Math.abs(state.targetPxY - state.currentPxY) < 0.25;
+        Math.abs(state.currentNormX - state.targetNormX) < 0.001 &&
+        Math.abs(state.currentNormY - state.targetNormY) < 0.001 &&
+        Math.abs(state.currentPxX - state.targetPxX) < 0.25 &&
+        Math.abs(state.currentPxY - state.targetPxY) < 0.25;
 
       if (settled || document.hidden) {
         rafId = null;

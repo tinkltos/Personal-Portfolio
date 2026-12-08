@@ -86,11 +86,17 @@ export function LanguageSelector({ onComplete }: LanguageSelectorProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md safe-area-insets"
       role="dialog"
       aria-modal="true"
       aria-labelledby="language-selector-title"
       onClick={handleSkip}
+      style={{
+        paddingTop: `calc(1rem + env(safe-area-inset-top, 0))`,
+        paddingBottom: `calc(1rem + env(safe-area-inset-bottom, 0))`,
+        paddingLeft: `calc(1rem + env(safe-area-inset-left, 0))`,
+        paddingRight: `calc(1rem + env(safe-area-inset-right, 0))`,
+      }}
     >
       <motion.div
         ref={dialogRef}

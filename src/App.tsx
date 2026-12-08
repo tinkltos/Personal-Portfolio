@@ -10,6 +10,7 @@ import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { Background } from './components/ui/Background';
 import { I18nProvider, useTranslation, DEFAULT_LOCALE, type Locale } from './i18n';
+import { initTelegram } from './utils/telegram';
 import './App.css';
 
 const LanguageSelector = lazy(() =>
@@ -152,6 +153,11 @@ function App() {
     shouldShowInitialSelector()
   );
   const [isUnknownRoute, setIsUnknownRoute] = useState<boolean>(() => !isKnownPortfolioRoute());
+
+  // Initialize Telegram WebApp integration
+  useEffect(() => {
+    initTelegram();
+  }, []);
 
   useEffect(() => {
     const syncRoute = () => {
