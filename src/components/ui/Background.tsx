@@ -75,31 +75,31 @@ export function Background() {
     };
 
     const applyTransforms = () => {
-      const clampedScroll = Math.min(state.currentScroll, 2600);
+      const clampedScroll = Math.min(state.currentScroll, 3000);
       const px = state.currentNormX;
       const py = state.currentNormY;
 
       if (farLayerRef.current) {
-        const fx = px * 8;
-        const fy = -clampedScroll * 0.05 + py * 8;
+        const fx = px * 6;
+        const fy = -clampedScroll * 0.04 + py * 6;
         farLayerRef.current.style.transform = `translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0)`;
       }
 
       if (midLayerRef.current) {
-        const mx = px * 14;
-        const my = -clampedScroll * 0.1 + py * 14;
+        const mx = px * 10;
+        const my = -clampedScroll * 0.08 + py * 10;
         midLayerRef.current.style.transform = `translate3d(${mx.toFixed(2)}px, ${my.toFixed(2)}px, 0)`;
       }
 
       if (caps.richEffects && gridLayerRef.current) {
-        const gx = px * 20;
-        const gy = -((state.currentScroll * 0.16) % 72) + py * 20;
+        const gx = px * 14;
+        const gy = -((state.currentScroll * 0.12) % 60) + py * 14;
         gridLayerRef.current.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
       }
 
       if (caps.finePointer && caps.richEffects && glowLayerRef.current) {
-        const lx = state.currentPxX - 240;
-        const ly = state.currentPxY - 240;
+        const lx = state.currentPxX - 200;
+        const ly = state.currentPxY - 200;
         glowLayerRef.current.style.transform = `translate3d(${lx.toFixed(2)}px, ${ly.toFixed(2)}px, 0)`;
         glowLayerRef.current.style.opacity = state.pointerActive ? '1' : '0';
       }
@@ -108,7 +108,7 @@ export function Background() {
     const step = (now: number) => {
       const dt = Math.min(now - lastTime, 64);
       lastTime = now;
-      const alpha = 1 - Math.pow(1 - 0.08, dt / 16.667);
+      const alpha = 1 - Math.pow(1 - 0.06, dt / 16.667);
 
       state.currentScroll += (state.targetScroll - state.currentScroll) * alpha;
       state.currentNormX += (state.targetNormX - state.currentNormX) * alpha;
@@ -194,32 +194,32 @@ export function Background() {
       className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-bg"
       aria-hidden="true"
     >
-      {/* Layer 0: Obsidian perimeter vignette */}
+      {/* Layer 0: Deep perimeter vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 90% 85% at 50% 35%, transparent 45%, rgba(4, 5, 8, 0.55) 100%)',
+            'radial-gradient(ellipse 85% 80% at 50% 30%, transparent 40%, rgba(4, 5, 8, 0.65) 100%)',
         }}
       />
 
-      {/* Layer 1: Far atmospheric studio washes */}
+      {/* Layer 1: Far atmospheric color washes */}
       <div
         ref={farLayerRef}
         className="absolute inset-0 will-change-transform"
       >
         <div
-          className="absolute -top-[22vh] left-1/2 -translate-x-1/2 w-[min(1200px,110vw)] h-[65vh] rounded-full"
+          className="absolute -top-[18vh] left-1/2 -translate-x-1/2 w-[min(1100px,100vw)] h-[60vh] rounded-full"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(148, 179, 253, 0.055) 0%, rgba(59, 130, 246, 0.018) 45%, transparent 72%)',
+              'radial-gradient(ellipse at center, rgba(96, 165, 250, 0.045) 0%, rgba(37, 99, 235, 0.015) 40%, transparent 70%)',
           }}
         />
         <div
-          className="absolute top-[52vh] -left-[12vw] w-[min(900px,85vw)] h-[55vh] rounded-full"
+          className="absolute top-[48vh] -left-[10vw] w-[min(850px,80vw)] h-[50vh] rounded-full"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(165, 180, 252, 0.032) 0%, rgba(59, 130, 246, 0.01) 48%, transparent 74%)',
+              'radial-gradient(ellipse at center, rgba(129, 170, 255, 0.028) 0%, rgba(59, 130, 246, 0.008) 45%, transparent 72%)',
           }}
         />
       </div>
@@ -227,11 +227,11 @@ export function Background() {
       {/* Layer 2: Mid architectural drafting plane */}
       <div
         ref={midLayerRef}
-        className="absolute -inset-6 will-change-transform"
+        className="absolute -inset-4 will-change-transform"
         style={{
-          maskImage: 'radial-gradient(ellipse 80% 75% at 55% 40%, black 20%, transparent 92%)',
+          maskImage: 'radial-gradient(ellipse 75% 70% at 55% 35%, black 15%, transparent 90%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 80% 75% at 55% 40%, black 20%, transparent 92%)',
+            'radial-gradient(ellipse 75% 70% at 55% 35%, black 15%, transparent 90%)',
         }}
       >
         <svg
@@ -240,78 +240,79 @@ export function Background() {
           preserveAspectRatio="xMidYMid slice"
           fill="none"
         >
-          {/* Off-axis concentric arcs framing the Hero inspector card */}
+          {/* Concentric arcs framing the Hero inspector card area */}
           <circle
-            cx="1160"
-            cy="190"
-            r="420"
-            stroke="rgba(255, 255, 255, 0.035)"
-            strokeWidth="1"
+            cx="1140"
+            cy="180"
+            r="380"
+            stroke="rgba(255, 255, 255, 0.028)"
+            strokeWidth="0.75"
             vectorEffect="non-scaling-stroke"
           />
           <circle
-            cx="1160"
-            cy="190"
-            r="680"
-            stroke="rgba(255, 255, 255, 0.025)"
-            strokeWidth="1"
+            cx="1140"
+            cy="180"
+            r="620"
+            stroke="rgba(255, 255, 255, 0.018)"
+            strokeWidth="0.75"
             vectorEffect="non-scaling-stroke"
           />
 
-          {/* Horizontal & vertical datum hairlines */}
+          {/* Subtle datum hairlines */}
           <line
             x1="0"
-            y1="220"
+            y1="200"
             x2="1440"
-            y2="220"
-            stroke="rgba(255, 255, 255, 0.024)"
-            strokeWidth="1"
+            y2="200"
+            stroke="rgba(255, 255, 255, 0.018)"
+            strokeWidth="0.75"
             vectorEffect="non-scaling-stroke"
           />
           <line
-            x1="864"
+            x1="840"
             y1="0"
-            x2="864"
+            x2="840"
             y2="900"
-            stroke="rgba(255, 255, 255, 0.022)"
-            strokeWidth="1"
+            stroke="rgba(255, 255, 255, 0.015)"
+            strokeWidth="0.75"
             vectorEffect="non-scaling-stroke"
           />
 
           {/* Precision crosshair registration marks */}
-          <g stroke="rgba(255, 255, 255, 0.075)" strokeWidth="1" vectorEffect="non-scaling-stroke">
-            <path d="M858 220 H870 M864 214 V226" />
-            <path d="M734 220 H746 M740 214 V226" />
-            <path d="M858 610 H870 M864 604 V616" />
-            <path d="M1154 190 H1166 M1160 184 V196" />
+          <g stroke="rgba(255, 255, 255, 0.055)" strokeWidth="0.75" vectorEffect="non-scaling-stroke">
+            <path d="M834 200 H846 M840 194 V206" />
+            <path d="M714 200 H726 M720 194 V206" />
+            <path d="M834 580 H846 M840 574 V586" />
+            <path d="M1134 180 H1146 M1140 174 V186" />
           </g>
         </svg>
       </div>
 
-      {/* Layer 3: Near precision micro-grid + subtle desktop grazing light */}
+      {/* Layer 3: Near precision micro-grid */}
       {caps.richEffects && (
         <div
           ref={gridLayerRef}
-          className="absolute -inset-[72px] will-change-transform"
+          className="absolute -inset-[60px] will-change-transform"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px)',
-            backgroundSize: '72px 72px',
-            maskImage: 'radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 90%)',
+              'linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 30%, black 12%, transparent 88%)',
             WebkitMaskImage:
-              'radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 90%)',
+              'radial-gradient(ellipse 70% 60% at 50% 30%, black 12%, transparent 88%)',
           }}
         />
       )}
 
+      {/* Layer 4: Mouse-following soft glow */}
       {caps.finePointer && caps.richEffects && (
         <div
           ref={glowLayerRef}
-          className="absolute top-0 left-0 w-[480px] h-[480px] rounded-full will-change-transform transition-opacity duration-500"
+          className="absolute top-0 left-0 w-[400px] h-[400px] rounded-full will-change-transform transition-opacity duration-500"
           style={{
             opacity: 0,
             background:
-              'radial-gradient(circle at center, rgba(148, 185, 255, 0.042) 0%, rgba(96, 165, 250, 0.012) 40%, transparent 70%)',
+              'radial-gradient(circle at center, rgba(96, 165, 250, 0.035) 0%, rgba(59, 130, 246, 0.008) 35%, transparent 65%)',
           }}
         />
       )}

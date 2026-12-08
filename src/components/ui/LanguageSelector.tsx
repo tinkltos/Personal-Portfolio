@@ -42,10 +42,9 @@ export function LanguageSelector({ onComplete }: LanguageSelectorProps) {
     document.body.style.overflow = 'hidden';
 
     const dialog = dialogRef.current;
-    const focusables = dialog?.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
-    );
-    focusables?.[0]?.focus();
+    // Focus the first radio button (selected language) instead of the close button
+    const firstRadio = dialog?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]');
+    firstRadio?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
