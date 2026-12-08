@@ -10,19 +10,25 @@ interface I18nContextType {
   isReady: boolean;
 }
 
+interface I18nProviderProps {
+  children: ReactNode;
+  initialLocale?: Locale;
+}
+
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'portfolio-locale';
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }: I18nProviderProps) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [isReady, setIsReady] = useState(false);
 
-  // Initialize locale from localStorage on mount
+  // Initialize locale from localStorage on mount (if no initial locale from URL)
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && LOCALES.includes(stored as Locale)) {
+      // Only use localStorage if it exists and we didn't get locale from URL
+      if (stored && LOCALES.includes(stored as Locale) && initialLocale === DEFAULT_LOCALE) {
         setLocaleState(stored as Locale);
       }
     } catch {
@@ -30,7 +36,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } finally {
       setIsReady(true);
     }
-  }, []);
+  }, [initialLocale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);

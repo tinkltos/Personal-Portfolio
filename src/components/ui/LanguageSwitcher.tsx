@@ -5,8 +5,8 @@ import { useTranslation } from '../../i18n/I18nContext';
 import { cn } from '../../utils/cn';
 
 const languages = [
-  { code: 'uk' as const, label: 'UA', name: 'Українська' },
-  { code: 'en' as const, label: 'EN', name: 'English' },
+  { code: 'uk' as const, label: 'UA', name: 'Українська', path: '/uk' },
+  { code: 'en' as const, label: 'EN', name: 'English', path: '/en' },
 ];
 
 interface LanguageSwitcherProps {
@@ -51,7 +51,12 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
   }, [isOpen]);
 
   const handleSelect = (code: 'uk' | 'en') => {
-    setLocale(code);
+    const lang = languages.find(l => l.code === code);
+    if (lang) {
+      setLocale(code);
+      // Navigate to the language-specific URL for SEO-friendly routing
+      window.location.href = lang.path;
+    }
     setIsOpen(false);
   };
 

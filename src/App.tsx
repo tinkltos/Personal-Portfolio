@@ -11,23 +11,30 @@ import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { Background } from './components/ui/Background';
 import { PageLoader } from './components/ui/PageLoader';
-import { I18nProvider, LanguageSelector, useTranslation } from './i18n';
+import { I18nProvider, LanguageSelector, useTranslation, DEFAULT_LOCALE } from './i18n';
 import './App.css';
+
+// Extract locale from URL path (/uk/..., /en/..., or root)
+function getLocaleFromPath(): 'uk' | 'en' {
+  const path = window.location.pathname;
+  if (path.startsWith('/en')) return 'en';
+  if (path.startsWith('/uk')) return 'uk';
+  return DEFAULT_LOCALE;
+}
 
 // Inner app component that has access to translations
 function AppContent() {
-  const { t, isReady } = useTranslation();
+  const { t, isReady, locale } = useTranslation();
 
-  if (!isReady) {
-    return null;
-  }
-
-  // Update document title and meta based on language
+  // Sync document language with current locale (always run, even during loading)
   useEffect(() => {
-    document.title = t.seo.title;
-    document.documentElement.lang = t.common.ukrainian === 'Українська' ? 'uk' : 'en';
+    document.documentElement.lang = locale;
 
-    // Update meta tags
+    if (!isReady) return;
+
+    // Update document title and meta based on language
+    document.title = t.seo.title;
+
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', t.seo.description);
@@ -42,7 +49,18 @@ function AppContent() {
     if (ogDescription) {
       ogDescription.setAttribute('content', t.seo.ogDescription);
     }
-  }, [t]);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      const baseUrl = 'https://taras.dev';
+      const path = window.location.pathname;
+      ogUrl.setAttribute('content', `${baseUrl}/${locale}${path.replace(`/${locale}`, '') || ''}`);
+    }
+  }, [t, locale, isReady]);
+
+  if (!isReady) {
+    return null;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -66,13 +84,24 @@ function AppContent() {
 function App() {
   const [showLanguageSelector, setShowLanguageSelector] = useState(false);
   const [isI18nReady, setIsI18nReady] = useState(false);
+  const [initialLocale, setInitialLocale] = useState<'uk' | 'en'>(DEFAULT_LOCALE);
 
-  // Check if user has a saved language preference
+  // Initialize locale from URL path on mount
   useEffect(() => {
+    const localeFromPath = getLocaleFromPath();
+    setInitialLocale(localeFromPath);
+
+    // Check if user has a saved language preference (only if not in URL)
     const checkLanguagePreference = () => {
       try {
         const stored = localStorage.getItem('portfolio-locale');
-        if (!stored) {
+        const localeFromPath = getLocaleFromPath();
+
+        // If URL has explicit language, use it and update localStorage
+        if (window.location.pathname.startsWith('/uk') || window.location.pathname.startsWith('/en')) {
+          localStorage.setItem('portfolio-locale', localeFromPath);
+        } else if (!stored) {
+          // No saved preference and no URL language - show selector
           setShowLanguageSelector(true);
         }
       } catch {
@@ -89,8 +118,9 @@ function App() {
     setShowLanguageSelector(false);
   };
 
+  // Custom I18nProvider wrapper to pass initial locale
   return (
-    <I18nProvider>
+    <I18nProvider initialLocale={initialLocale}>
       <AnimatePresence mode="wait">
         <PageLoader isReady={isI18nReady} onComplete={() => {}} />
         {isI18nReady && (

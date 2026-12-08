@@ -10,8 +10,8 @@ interface LanguageSelectorProps {
 }
 
 const languages = [
-  { code: 'uk' as const, name: 'Українська', nativeName: 'Українська', flag: '🇺🇦' },
-  { code: 'en' as const, name: 'English', nativeName: 'English', flag: '🇺🇸' },
+  { code: 'uk' as const, name: 'Українська', nativeName: 'Українська', flag: '🇺🇦', path: '/uk' },
+  { code: 'en' as const, name: 'English', nativeName: 'English', flag: '🇺🇸', path: '/en' },
 ];
 
 export function LanguageSelector({ onComplete, isOpen }: LanguageSelectorProps) {
@@ -19,7 +19,11 @@ export function LanguageSelector({ onComplete, isOpen }: LanguageSelectorProps) 
   const [selected, setSelected] = useState(locale);
 
   const handleConfirm = () => {
-    setLocale(selected);
+    const lang = languages.find(l => l.code === selected);
+    if (lang) {
+      setLocale(selected);
+      window.location.href = lang.path;
+    }
     onComplete();
   };
 
