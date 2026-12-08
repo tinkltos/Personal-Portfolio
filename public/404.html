@@ -5,13 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>Page Not Found | Taras Portfolio</title>
+    <title>Site Temporarily Unavailable</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        background: #fafafa;
-        color: #1a1a2e;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0a0a0f;
+        color: #e8e8ed;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -19,35 +19,31 @@
         padding: 2rem;
         line-height: 1.6;
       }
-      .container {
-        text-align: center;
-        max-width: 400px;
-      }
-      h1 { font-size: 8rem; font-weight: 700; color: #1e40af; line-height: 1; margin-bottom: 1rem; }
-      h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #1a1a2e; }
-      p { color: #6b7280; margin-bottom: 2rem; }
-      a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        background: #1e40af;
-        color: white;
-        border-radius: 0.5rem;
-        font-weight: 500;
+      .container { text-align: center; max-width: 400px; }
+      h1 { font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+      p { color: #888; margin-bottom: 1.5rem; }
+      .retry { 
+        display: inline-flex; 
+        align-items: center; 
+        gap: 0.5rem; 
+        padding: 0.75rem 1.5rem; 
+        background: #1e1e2e; 
+        color: #e8e8ed; 
+        border: 1px solid #333;
+        border-radius: 0.5rem; 
+        font-weight: 500; 
         text-decoration: none;
-        transition: background 0.2s;
+        transition: background 0.2s, border-color 0.2s;
       }
-      a:hover { background: #1e3a8a; }
-      @media (max-width: 480px) { h1 { font-size: 5rem; } }
+      .retry:hover { background: #2a2a3e; border-color: #444; }
+      @media (max-width: 480px) { h1 { font-size: 2rem; } }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1>404</h1>
-      <h2>Page Not Found</h2>
-      <p>The page you're looking for doesn't exist or has been moved.</p>
-      <a href="/">← Back to Home</a>
+      <h1>Сайт недоступний</h1>
+      <p>Спробуйте оновити сторінку або зайдіть пізніше.</p>
+      <a href="/" class="retry" onclick="window.location.reload(); return false;">Оновити сторінку</a>
     </div>
   </body>
 </html>

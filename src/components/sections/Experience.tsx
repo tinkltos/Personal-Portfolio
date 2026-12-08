@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { Badge } from '../ui/Badge';
-import { experience, education } from '../../data/portfolio';
+import { useExperience, useEducation } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
 
 export function Experience() {
   const { t } = useTranslation();
+  const experience = useExperience();
+  const education = useEducation();
   const workExperience = [...experience]
     .filter((job) => job.company !== "Bachelor's Degree")
     .sort((a, b) => {

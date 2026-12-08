@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, GitBranch, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Card, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
-import { projects } from '../../data/portfolio';
+import { useProjects } from '../../data/portfolio';
 import type { Project } from '../../types';
 import { cn } from '../../utils/cn';
 import { useTranslation } from '../../i18n';
@@ -22,6 +22,7 @@ const previewSurfaceByProject: Record<string, string> = {
 
 export function Projects() {
   const { t } = useTranslation();
+  const projects = useProjects();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 

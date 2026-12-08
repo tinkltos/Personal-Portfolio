@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download, Terminal } from 'lucide-react';
 import { LinkIcon } from '../ui/LinkIcon';
 import { Button } from '../ui/Button';
-import { personalInfo, languages, certifications } from '../../data/portfolio';
+import { usePersonalInfo, useLanguages, certifications } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
 import { useTranslation } from '../../i18n';
 
@@ -16,9 +16,9 @@ const scrollTo = (elementId: string) => {
   }
 };
 
-const handleCopyEmail = async () => {
+const handleCopyEmail = async (email: string) => {
   try {
-    await navigator.clipboard.writeText(personalInfo.email);
+    await navigator.clipboard.writeText(email);
   } catch {
     // Fallback ignored if clipboard blocked
   }
@@ -28,6 +28,8 @@ type TabKey = 'profile' | 'runtime';
 
 export function Hero() {
   const { t } = useTranslation();
+  const personalInfo = usePersonalInfo();
+  const languages = useLanguages();
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
   const [copied] = useState(false);
 
@@ -307,7 +309,7 @@ export function Hero() {
                 </div>
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
+                  onClick={() => handleCopyEmail(personalInfo.email)}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-text transition-colors shrink-0"
                   aria-label={t.hero.copyEmail}
                 >

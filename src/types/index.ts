@@ -93,7 +93,7 @@ export interface CVData {
 
 export interface Language {
   name: string;
-  level: 'native' | 'fluent' | 'professional' | 'conversational' | 'basic';
+  level: 'native' | 'fluent' | 'professional' | 'conversational' | 'basic' | 'вільно' | 'рідна';
 }
 
 export interface Certification {

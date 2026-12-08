@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { LinkIcon } from '../ui/LinkIcon';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
-import { personalInfo } from '../../data/portfolio';
+import { usePersonalInfo } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
 
 const navigation = [
@@ -29,6 +29,7 @@ function scrollToSection(sectionId: string) {
 
 export function Header() {
   const { t } = useTranslation();
+  const personalInfo = usePersonalInfo();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

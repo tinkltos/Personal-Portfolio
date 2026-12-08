@@ -324,6 +324,7 @@ export const en = {
     skip: 'Skip',
     home: 'Home',
     socialLinks: 'Social Links',
+    freelanceServices: 'Freelance Services',
   },
 
   // SEO

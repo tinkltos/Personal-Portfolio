@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Award, Cpu, Database, Layout, Server, ArrowUpRight } from 'lucide-react';
-import { skillCategories, certifications } from '../../data/portfolio';
+import { useSkillCategories, certifications } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
 
 const categoryMeta: Record<string, { icon: React.ReactNode; subtitleKey: string }> = {
@@ -26,6 +26,7 @@ const exploring = ['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'];
 
 export function Expertise() {
   const { t } = useTranslation();
+  const skillCategories = useSkillCategories();
 
   return (
     <section id="expertise" className="section border-t border-border" aria-labelledby="expertise-title">

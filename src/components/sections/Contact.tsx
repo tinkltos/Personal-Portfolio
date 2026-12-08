@@ -12,40 +12,9 @@ import {
   Send,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { personalInfo } from '../../data/portfolio';
+import { usePersonalInfo } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
 import { useTranslation } from '../../i18n';
-
-const contactMethods = [
-  {
-    titleKey: 'contact.methods.email.title',
-    subtitle: personalInfo.email,
-    href: `mailto:${personalInfo.email}`,
-    icon: Mail,
-    external: false,
-  },
-  {
-    titleKey: 'contact.methods.github.title',
-    subtitle: 'github.com/tinkltos',
-    href: personalInfo.socialLinks.find((s) => s.platform === 'github')?.url || '#',
-    icon: GitBranch,
-    external: true,
-  },
-  {
-    titleKey: 'contact.methods.linkedin.title',
-    subtitle: 'linkedin.com/in/tinkltos',
-    href: personalInfo.socialLinks.find((s) => s.platform === 'linkedin')?.url || '#',
-    icon: ArrowUpRight,
-    external: true,
-  },
-  {
-    titleKey: 'contact.methods.fiverr.title',
-    subtitle: 'Freelance services',
-    href: personalInfo.socialLinks.find((s) => s.platform === 'fiverr')?.url || '#',
-    icon: Briefcase,
-    external: true,
-  },
-];
 
 const subjectLabels: Record<string, string> = {
   project: 'Project Inquiry',
@@ -62,7 +31,7 @@ interface FormErrors {
   message?: string;
 }
 
-function ContactForm({ t }: { t: ReturnType<typeof useTranslation>['t'] }) {
+function ContactForm({ t, email }: { t: ReturnType<typeof useTranslation>['t']; email: string }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -103,7 +72,7 @@ function ContactForm({ t }: { t: ReturnType<typeof useTranslation>['t'] }) {
       `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nTopic: ${topicLabel}\n\n${formData.message.trim()}`
     );
 
-    window.location.href = `mailto:${personalInfo.email}?subject=${subjectLine}&body=${bodyText}`;
+    window.location.href = `mailto:${email}?subject=${subjectLine}&body=${bodyText}`;
     setStatus('ready');
   };
 
@@ -256,8 +225,8 @@ function ContactForm({ t }: { t: ReturnType<typeof useTranslation>['t'] }) {
           <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             {t.contact.successTitle} {' '}
-            <a href={`mailto:${personalInfo.email}`} className="underline font-medium">
-              {personalInfo.email}
+            <a href={`mailto:${email}`} className="underline font-medium">
+              {email}
             </a>
             . {t.contact.successDescription}
           </span>
@@ -269,6 +238,7 @@ function ContactForm({ t }: { t: ReturnType<typeof useTranslation>['t'] }) {
 
 export function Contact() {
   const { t } = useTranslation();
+  const personalInfo = usePersonalInfo();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -280,6 +250,37 @@ export function Contact() {
       // Ignore if clipboard unavailable
     }
   };
+
+  const contactMethods = [
+    {
+      titleKey: 'contact.methods.email.title',
+      subtitle: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+      icon: Mail,
+      external: false,
+    },
+    {
+      titleKey: 'contact.methods.github.title',
+      subtitle: 'github.com/tinkltos',
+      href: personalInfo.socialLinks.find((s) => s.platform === 'github')?.url || '#',
+      icon: GitBranch,
+      external: true,
+    },
+    {
+      titleKey: 'contact.methods.linkedin.title',
+      subtitle: 'linkedin.com/in/tinkltos',
+      href: personalInfo.socialLinks.find((s) => s.platform === 'linkedin')?.url || '#',
+      icon: ArrowUpRight,
+      external: true,
+    },
+    {
+      titleKey: 'contact.methods.fiverr.title',
+      subtitle: t.common.freelanceServices || 'Freelance services',
+      href: personalInfo.socialLinks.find((s) => s.platform === 'fiverr')?.url || '#',
+      icon: Briefcase,
+      external: true,
+    },
+  ];
 
   return (
     <section id="contact" className="section border-t border-border" aria-labelledby="contact-title">
@@ -411,7 +412,7 @@ export function Contact() {
                   {t.contact.sendMessageDescription}
                 </p>
               </div>
-              <ContactForm t={t} />
+              <ContactForm t={t} email={personalInfo.email} />
             </div>
           </motion.div>
         </div>

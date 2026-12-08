@@ -7,9 +7,9 @@ const cvTranslations = JSON.parse(readFileSync(join(process.cwd(), 'scripts', 'c
 
 const cvData = {
   personalInfo: {
-    name: 'Taras Lytvynskyi',
-    headline: 'Full Stack Developer & AI Automation Engineer',
-    subtitle: 'Building web applications, backend systems, and AI products.',
+    name: { uk: 'Тарас Литвинський', en: 'Taras Lytvynskyi' },
+    headline: { uk: 'Full Stack розробник та інженер AI-автоматизації', en: 'Full Stack Developer & AI Automation Engineer' },
+    subtitle: { uk: 'Створюю вебзастосунки, серверні системи та AI-продукти. Спеціалізуюся на лаконічних продуктових інтерфейсах, надійних API на TypeScript і Node.js та практичній автоматизації за допомогою штучного інтелекту.', en: 'Building web applications, backend systems, and AI products.' },
     email: 'lytvynskyi.t@gmail.com',
     location: 'Remote',
     availability: 'Open to opportunities',
@@ -253,7 +253,11 @@ function generateInlineList(label, items, labelColor = 'var(--color-medium)', it
   `;
 }
 
-function generateCVHtml(data, t) {
+function generateCVHtml(data, t, lang) {
+  const name = typeof data.personalInfo.name === 'object' ? data.personalInfo.name[lang] : data.personalInfo.name;
+  const headline = typeof data.personalInfo.headline === 'object' ? data.personalInfo.headline[lang] : data.personalInfo.headline;
+  const subtitle = typeof data.personalInfo.subtitle === 'object' ? data.personalInfo.subtitle[lang] : data.personalInfo.subtitle;
+  
   // Header
   const contacts = [
     `${t.cv.email}: ${data.personalInfo.email}`,
@@ -341,13 +345,13 @@ function generateCVHtml(data, t) {
 
   // Footer
   const footerDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  const footerText = `${t.cv.generatedOn} ${footerDate} \u2022 ${data.personalInfo.name} \u2022 ${data.personalInfo.email}`;
+  const footerText = `${t.cv.generatedOn} ${footerDate} \u2022 ${name} \u2022 ${data.personalInfo.email}`;
 
   return `
     <header class="cv-header">
-      <h1 class="cv-header__name">${escapeHtml(data.personalInfo.name)}</h1>
-      <div class="cv-header__headline">${escapeHtml(data.personalInfo.headline)}</div>
-      <p class="cv-header__subtitle">${escapeHtml(data.personalInfo.subtitle)}</p>
+      <h1 class="cv-header__name">${escapeHtml(name)}</h1>
+      <div class="cv-header__headline">${escapeHtml(headline)}</div>
+      <p class="cv-header__subtitle">${escapeHtml(subtitle)}</p>
       <div class="cv-header__contacts">${contacts}</div>
     </header>
 
@@ -404,7 +408,7 @@ async function generateCV(lang = 'uk') {
   let htmlTemplate = readFileSync(templatePath, 'utf-8');
 
   // Generate CV HTML content
-  const cvHtml = generateCVHtml(cvData, t);
+  const cvHtml = generateCVHtml(cvData, t, lang);
 
   // Inject CV HTML into template
   htmlTemplate = htmlTemplate.replace(

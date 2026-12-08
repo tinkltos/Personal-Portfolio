@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Globe, MapPin, Sparkles } from 'lucide-react';
-import { personalInfo, cvData, languages } from '../../data/portfolio';
+import { useCVSummary, usePersonalInfo, useLanguages } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
 
 const focusAreas = [
@@ -13,6 +13,9 @@ const focusAreas = [
 
 export function About() {
   const { t } = useTranslation();
+  const cvSummary = useCVSummary();
+  const personalInfo = usePersonalInfo();
+  const languages = useLanguages();
 
   return (
     <section id="about" className="section border-t border-border" aria-labelledby="about-title">
@@ -43,7 +46,7 @@ export function About() {
             className="lg:col-span-7 space-y-6 min-w-0"
           >
             <p className="text-lg text-text leading-relaxed font-normal">
-              {cvData.summary}
+              {cvSummary}
             </p>
             <p className="text-base text-text-muted leading-relaxed">
               {t.about.description1}

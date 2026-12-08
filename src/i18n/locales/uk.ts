@@ -324,6 +324,7 @@ export const uk = {
     skip: 'Пропустити',
     home: 'Головна',
     socialLinks: 'Соціальні мережі',
+    freelanceServices: 'Фріланс-послуги',
   },
 
   // SEO

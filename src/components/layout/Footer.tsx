@@ -1,6 +1,6 @@
 import { ArrowUp, Mail, MapPin } from 'lucide-react';
 import { LinkIcon } from '../ui/LinkIcon';
-import { personalInfo } from '../../data/portfolio';
+import { usePersonalInfo } from '../../data/portfolio';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { useTranslation } from '../../i18n';
 
@@ -28,6 +28,7 @@ function scrollToSection(id: string) {
 
 export function Footer() {
   const { t } = useTranslation();
+  const personalInfo = usePersonalInfo();
 
   return (
     <footer
