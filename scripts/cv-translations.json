@@ -1,0 +1,36 @@
+{
+  "uk": {
+    "cv": {
+      "professionalSummary": "Професійний резюме",
+      "professionalExperience": "Професійний досвід",
+      "education": "Освіта",
+      "technicalSkills": "Технічні навички",
+      "featuredProjects": "Виділені проєкти",
+      "languages": "Мови",
+      "certifications": "Сертифікації",
+      "technologies": "Технології",
+      "present": "Зараз",
+      "generatedOn": "Згенеровано",
+      "email": "Email",
+      "location": "Локація",
+      "availability": "Доступність"
+    }
+  },
+  "en": {
+    "cv": {
+      "professionalSummary": "Professional Summary",
+      "professionalExperience": "Professional Experience",
+      "education": "Education",
+      "technicalSkills": "Technical Skills",
+      "featuredProjects": "Featured Projects",
+      "languages": "Languages",
+      "certifications": "Certifications",
+      "technologies": "Technologies",
+      "present": "Present",
+      "generatedOn": "Generated on",
+      "email": "Email",
+      "location": "Location",
+      "availability": "Availability"
+    }
+  }
+}

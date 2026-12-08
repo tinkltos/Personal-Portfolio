@@ -1,16 +1,19 @@
 import { motion } from 'framer-motion';
 import { Globe, MapPin, Sparkles } from 'lucide-react';
 import { personalInfo, cvData, languages } from '../../data/portfolio';
+import { useTranslation } from '../../i18n';
 
 const focusAreas = [
-  { index: '01', name: 'Full Stack Development', detail: 'React, Angular, TypeScript interfaces' },
-  { index: '02', name: 'Backend Engineering', detail: 'Node.js, NestJS, Express, FastAPI' },
-  { index: '03', name: 'API & Data Architecture', detail: 'REST, GraphQL, WebSockets, PostgreSQL' },
-  { index: '04', name: 'Business Automation', detail: 'n8n pipelines & Telegram Mini Apps' },
-  { index: '05', name: 'AI Integrations', detail: 'OpenAI APIs, LangChain, local ComfyUI' },
+  { index: '01', nameKey: 'about.focusAreas.01.name', detailKey: 'about.focusAreas.01.detail' },
+  { index: '02', nameKey: 'about.focusAreas.02.name', detailKey: 'about.focusAreas.02.detail' },
+  { index: '03', nameKey: 'about.focusAreas.03.name', detailKey: 'about.focusAreas.03.detail' },
+  { index: '04', nameKey: 'about.focusAreas.04.name', detailKey: 'about.focusAreas.04.detail' },
+  { index: '05', nameKey: 'about.focusAreas.05.name', detailKey: 'about.focusAreas.05.detail' },
 ];
 
 export function About() {
+  const { t } = useTranslation();
+
   return (
     <section id="about" className="section border-t border-border" aria-labelledby="about-title">
       <div className="container">
@@ -21,12 +24,12 @@ export function About() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
-          <span className="section-kicker">01 / About</span>
+          <span className="section-kicker">{t.about.kicker}</span>
           <h2 id="about-title" className="section-title">
-            Engineering products end to end.
+            {t.about.title}
           </h2>
           <p className="section-subtitle">
-            From system design and database modeling to refined user interfaces and production deployment.
+            {t.about.subtitle}
           </p>
         </motion.div>
 
@@ -43,35 +46,31 @@ export function About() {
               {cvData.summary}
             </p>
             <p className="text-base text-text-muted leading-relaxed">
-              I build end-to-end software products from architecture and API design
-              to polished interfaces and production deployment. My work spans web applications,
-              backend systems, and AI automation tools that solve real business problems.
+              {t.about.description1}
             </p>
             <p className="text-base text-text-muted leading-relaxed">
-              Currently focused on AI automation workflows, local-first AI applications, and helping
-              businesses integrate AI into existing systems through n8n, custom
-              integrations, and Telegram-based products.
+              {t.about.description2}
             </p>
 
             <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-border">
               <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
                 <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
                   <MapPin className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
-                  Location
+                  {t.about.location}
                 </div>
                 <p className="text-sm font-medium text-text">{personalInfo.location}</p>
               </div>
               <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
                 <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                  Availability
+                  {t.about.availability}
                 </div>
                 <p className="text-sm font-medium text-text">{personalInfo.availability}</p>
               </div>
               <div className="p-4 rounded-xl bg-white/[0.025] border border-border">
                 <div className="flex items-center gap-2 text-xs font-mono text-text-light uppercase tracking-wider mb-1.5">
                   <Globe className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
-                  Languages
+                  {t.about.languages}
                 </div>
                 <p className="text-sm font-medium text-text">
                   {languages.map((l) => l.name).join(' · ')}
@@ -90,24 +89,24 @@ export function About() {
           >
             <div className="surface-panel rounded-2xl overflow-hidden">
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-white/[0.02]">
-                <span className="font-mono text-xs text-text-muted">capabilities.manifest</span>
-                <span className="font-mono text-[11px] text-accent-bright">5 domains</span>
+                <span className="font-mono text-xs text-text-muted">{t.about.capabilitiesManifest}</span>
+                <span className="font-mono text-[11px] text-accent-bright">{focusAreas.length} {t.about.domains}</span>
               </div>
-              <ul className="divide-y divide-border" role="list" aria-label="Core focus areas">
+              <ul className="divide-y divide-border" role="list" aria-label={t.about.coreFocusAreas}>
                 {focusAreas.map((area) => (
                   <li key={area.index} className="px-5 py-3.5 flex items-start gap-4 hover:bg-white/[0.02] transition-colors">
                     <span className="font-mono text-xs text-accent-bright pt-0.5 shrink-0">
                       {area.index}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-text">{area.name}</p>
-                      <p className="text-xs text-text-muted mt-0.5">{area.detail}</p>
+                      <p className="text-sm font-medium text-text">{t[area.nameKey]}</p>
+                      <p className="text-xs text-text-muted mt-0.5">{t[area.detailKey]}</p>
                     </div>
                   </li>
                 ))}
               </ul>
               <div className="px-5 py-3.5 border-t border-border bg-black/20 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-text-light">Communication</span>
+                <span className="font-mono text-xs text-text-light">{t.about.communication}</span>
                 <div className="flex flex-wrap gap-3 font-mono text-xs text-text-muted">
                   {languages.map((lang) => (
                     <span key={lang.name}>

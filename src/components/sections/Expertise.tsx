@@ -1,29 +1,32 @@
 import { motion } from 'framer-motion';
 import { Award, Cpu, Database, Layout, Server, ArrowUpRight } from 'lucide-react';
 import { skillCategories, certifications } from '../../data/portfolio';
+import { useTranslation } from '../../i18n';
 
-const categoryMeta: Record<string, { icon: React.ReactNode; subtitle: string }> = {
+const categoryMeta: Record<string, { icon: React.ReactNode; subtitleKey: string }> = {
   Frontend: {
     icon: <Layout className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
-    subtitle: 'Component architecture & motion',
+    subtitleKey: 'expertise.frontend.subtitle',
   },
   Backend: {
     icon: <Server className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
-    subtitle: 'APIs, services & containerization',
+    subtitleKey: 'expertise.backend.subtitle',
   },
   Database: {
     icon: <Database className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
-    subtitle: 'Relational, document & caching',
+    subtitleKey: 'expertise.database.subtitle',
   },
   'AI & Automation': {
     icon: <Cpu className="w-4 h-4 text-accent-bright" aria-hidden="true" />,
-    subtitle: 'LLMs, bots & workflow orchestration',
+    subtitleKey: 'expertise.aiAutomation.subtitle',
   },
 };
 
 const exploring = ['Rust', 'WebAssembly', 'Tauri', 'Kubernetes', 'MLOps'];
 
 export function Expertise() {
+  const { t } = useTranslation();
+
   return (
     <section id="expertise" className="section border-t border-border" aria-labelledby="expertise-title">
       <div className="container">
@@ -34,12 +37,12 @@ export function Expertise() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
-          <span className="section-kicker">03 / Technical Stack</span>
+          <span className="section-kicker">{t.expertise.kicker}</span>
           <h2 id="expertise-title" className="section-title">
-            Technical Expertise
+            {t.expertise.title}
           </h2>
           <p className="section-subtitle">
-            Core languages, frameworks, and infrastructure tools I work with to ship production software.
+            {t.expertise.subtitle}
           </p>
         </motion.div>
 
@@ -64,13 +67,13 @@ export function Expertise() {
                       <h3 className="text-base font-semibold text-text truncate">
                         {category.category}
                       </h3>
-                      {meta?.subtitle && (
-                        <p className="text-xs text-text-light truncate">{meta.subtitle}</p>
+                      {meta?.subtitleKey && (
+                        <p className="text-xs text-text-light truncate">{t[meta.subtitleKey]}</p>
                       )}
                     </div>
                   </div>
                   <span className="font-mono text-xs text-text-light shrink-0">
-                    {category.skills.length} items
+                    {category.skills.length} {t.expertise.items}
                   </span>
                 </div>
 
@@ -108,10 +111,10 @@ export function Expertise() {
           <div className="lg:col-span-6 surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div>
               <span className="font-mono text-xs text-accent-bright uppercase tracking-wider">
-                Currently Exploring
+                {t.expertise.currentlyExploring}
               </span>
               <p className="text-sm text-text-muted mt-1">
-                Systems programming, local desktop runtimes, and scalable inference infrastructure.
+                {t.expertise.exploringDescription}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -130,9 +133,9 @@ export function Expertise() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-accent-bright uppercase tracking-wider flex items-center gap-2">
                 <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                Certifications
+                {t.expertise.certifications}
               </span>
-              <span className="font-mono text-xs text-text-light">{certifications.length} verified</span>
+              <span className="font-mono text-xs text-text-light">{certifications.length} {t.expertise.verified}</span>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               {certifications.map((cert) => (

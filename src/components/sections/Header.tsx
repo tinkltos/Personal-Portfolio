@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { LinkIcon } from '../ui/LinkIcon';
-import { Button } from '../ui/Button';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { personalInfo } from '../../data/portfolio';
+import { useTranslation } from '../../i18n';
 
 const navigation = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', labelKey: 'nav.about' },
+  { id: 'projects', labelKey: 'nav.projects' },
+  { id: 'expertise', labelKey: 'nav.expertise' },
+  { id: 'experience', labelKey: 'nav.experience' },
+  { id: 'contact', labelKey: 'nav.contact' },
 ];
 
 function scrollToSection(sectionId: string) {
@@ -27,6 +28,7 @@ function scrollToSection(sectionId: string) {
 }
 
 export function Header() {
+  const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -95,9 +97,9 @@ export function Header() {
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
             className="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-lg"
-            aria-label="Go to top"
+            aria-label={t.common.home}
           >
-            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.07] border border-white/[0.12] font-mono text-xs font-medium text-text group-hover:border-accent-bright/50 transition-colors shrink-0">
+            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.06] border border-white/[0.1] font-mono text-xs font-medium text-text group-hover:border-accent-bright/50 transition-colors shrink-0">
               TL
             </span>
             <span className="font-semibold text-[0.9375rem] sm:text-base tracking-tight text-text truncate group-hover:text-white transition-colors">
@@ -121,7 +123,7 @@ export function Header() {
                   )}
                   aria-current={isActive ? 'location' : undefined}
                 >
-                  {item.label}
+                  {t[item.labelKey]}
                 </a>
               );
             })}
@@ -144,28 +146,11 @@ export function Header() {
                 aria-label={linkedinLink.ariaLabel}
               />
             )}
-            <Button
-              as="a"
-              href="/cv.pdf"
-              download="Taras_Lytvynskyi_CV.pdf"
-              variant="secondary"
-              size="sm"
-              leftIcon={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
-              className="ml-1"
-            >
-              Resume
-            </Button>
+            <LanguageSwitcher variant="header" />
           </div>
 
           <div className="lg:hidden flex items-center gap-2 shrink-0">
-            {githubLink && (
-              <LinkIcon
-                platform="github"
-                href={githubLink.url}
-                size="sm"
-                aria-label={githubLink.ariaLabel}
-              />
-            )}
+            <LanguageSwitcher variant="header" />
             <button
               type="button"
               className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-white/[0.04] text-text-muted hover:text-text hover:bg-white/[0.08] transition-colors"
@@ -203,35 +188,14 @@ export function Header() {
                         : 'text-text-muted hover:text-text hover:bg-white/[0.04]'
                     )}
                   >
-                    <span>{item.label}</span>
+                    <span>{t[item.labelKey]}</span>
                     <span className="font-mono text-xs text-text-light">#{item.id}</span>
                   </a>
                 );
               })}
 
               <div className="flex items-center justify-between gap-3 pt-4 mt-2 border-t border-border">
-                <div className="flex items-center gap-2">
-                  {personalInfo.socialLinks.map((social) => (
-                    <LinkIcon
-                      key={social.platform}
-                      platform={social.platform}
-                      href={social.url}
-                      size="sm"
-                      aria-label={social.ariaLabel}
-                    />
-                  ))}
-                </div>
-                <Button
-                  as="a"
-                  href="/cv.pdf"
-                  download="Taras_Lytvynskyi_CV.pdf"
-                  onClick={() => setMobileMenuOpen(false)}
-                  variant="primary"
-                  size="sm"
-                  leftIcon={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
-                >
-                  CV
-                </Button>
+                <LanguageSwitcher variant="mobile" />
               </div>
             </div>
           </div>

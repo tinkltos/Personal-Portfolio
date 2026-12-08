@@ -1,21 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const LOADER_MESSAGES = [
-  '> Initializing environment',
-  '> Loading components',
-  '> Establishing connection',
-  '> Compiling interface',
-  '> Checking dependencies',
-  '> System ready',
-];
-
-const FINAL_MESSAGES = [
-  'ACCESS GRANTED',
-  'SYSTEM READY',
-  'INITIALIZATION COMPLETE',
-  'BOOT SEQUENCE FINISHED',
-];
+import { useTranslation } from '../../i18n';
 
 interface PageLoaderProps {
   isReady: boolean;
@@ -23,6 +8,7 @@ interface PageLoaderProps {
 }
 
 export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<string[]>([]);
   const [progress, setProgress] = useState(0);
   const [finalMessage, setFinalMessage] = useState('');
@@ -60,8 +46,8 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
   }, []);
 
   const shuffleMessages = useCallback(() => {
-    return [...LOADER_MESSAGES].sort(() => Math.random() - 0.5);
-  }, []);
+    return [...t.loader.messages].sort(() => Math.random() - 0.5);
+  }, [t.loader.messages]);
 
   const startMessageSequence = useCallback(() => {
     if (reducedMotion) return;
@@ -116,7 +102,7 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
 
     if (reducedMotion) {
       setProgress(100);
-      setFinalMessage(FINAL_MESSAGES[Math.floor(Math.random() * FINAL_MESSAGES.length)]);
+      setFinalMessage(t.loader.finalMessages[Math.floor(Math.random() * t.loader.finalMessages.length)]);
       finalMessageTimeoutRef.current = setTimeout(() => {
         onComplete();
         setShowLoader(false);
@@ -125,13 +111,13 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
     }
 
     setProgress(100);
-    setFinalMessage(FINAL_MESSAGES[Math.floor(Math.random() * FINAL_MESSAGES.length)]);
+    setFinalMessage(t.loader.finalMessages[Math.floor(Math.random() * t.loader.finalMessages.length)]);
 
     finalMessageTimeoutRef.current = setTimeout(() => {
       onComplete();
       setShowLoader(false);
     }, 500);
-  }, [clearAllTimers, onComplete, reducedMotion]);
+  }, [clearAllTimers, onComplete, reducedMotion, t.loader.finalMessages]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -179,9 +165,9 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
         exit={{ opacity: 0, transition: { duration: 0.3, ease: 'easeInOut' } }}
         className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg p-6"
         role="status"
-        aria-label="Loading"
+        aria-label={t.common.loading}
         aria-live="polite"
-        style={{ 
+        style={{
           overflow: 'hidden',
           fontFamily: 'var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
         }}
@@ -209,7 +195,7 @@ export function PageLoader({ isReady, onComplete }: PageLoaderProps) {
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: reducedMotion ? 0 : 0.3, ease: 'easeOut' }}
-                style={{ 
+                style={{
                   minWidth: progress > 0 && progress < 100 ? '4px' : undefined,
                 }}
               />

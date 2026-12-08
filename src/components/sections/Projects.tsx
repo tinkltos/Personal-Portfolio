@@ -6,11 +6,12 @@ import { Badge } from '../ui/Badge';
 import { projects } from '../../data/portfolio';
 import type { Project } from '../../types';
 import { cn } from '../../utils/cn';
+import { useTranslation } from '../../i18n';
 
 const statusConfig = {
-  completed: { label: 'Completed', variant: 'success' as const },
-  'in-progress': { label: 'In Progress', variant: 'default' as const },
-  planned: { label: 'Planned', variant: 'neutral' as const },
+  completed: { labelKey: 'projects.status.completed', variant: 'success' as const },
+  'in-progress': { labelKey: 'projects.status.inProgress', variant: 'default' as const },
+  planned: { labelKey: 'projects.status.planned', variant: 'neutral' as const },
 };
 
 const previewSurfaceByProject: Record<string, string> = {
@@ -20,6 +21,7 @@ const previewSurfaceByProject: Record<string, string> = {
 };
 
 export function Projects() {
+  const { t } = useTranslation();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -79,12 +81,12 @@ export function Projects() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
-          <span className="section-kicker">02 / Selected Work</span>
+          <span className="section-kicker">{t.projects.kicker}</span>
           <h2 id="projects-title" className="section-title">
-            Featured Projects
+            {t.projects.title}
           </h2>
           <p className="section-subtitle">
-            Production web applications, custom CRM platforms, and AI-powered tools built from architecture to release.
+            {t.projects.subtitle}
           </p>
         </motion.div>
 
@@ -98,7 +100,7 @@ export function Projects() {
               transition={{ duration: 0.45, delay: index * 0.08 }}
               className="flex"
             >
-              <ProjectCard project={project} onClick={() => openProject(project)} />
+              <ProjectCard project={project} onClick={() => openProject(project)} t={t} />
             </motion.article>
           ))}
         </div>
@@ -132,7 +134,7 @@ export function Projects() {
                       {selectedProject.name}
                     </h3>
                     <Badge variant={statusConfig[selectedProject.status].variant} size="sm">
-                      {statusConfig[selectedProject.status].label}
+                      {t[statusConfig[selectedProject.status].labelKey]}
                     </Badge>
                   </div>
                   <p className="text-sm text-accent-bright font-medium">{selectedProject.tagline}</p>
@@ -218,7 +220,7 @@ export function Projects() {
                                   ? 'bg-accent-bright w-6'
                                   : 'bg-white/20 w-2 hover:bg-white/40'
                               )}
-                              aria-label={`Go to image ${i + 1}`}
+                              aria-label={`${t.projects.views} ${i + 1}`}
                               aria-current={i === currentImageIndex ? 'true' : 'false'}
                             />
                           ))}
@@ -231,7 +233,7 @@ export function Projects() {
                 <div className="space-y-6">
                   <div>
                     <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
-                      Overview
+                      {t.projects.overview}
                     </h4>
                     <p className="text-text-muted leading-relaxed">{selectedProject.description}</p>
                   </div>
@@ -239,13 +241,13 @@ export function Projects() {
                   <div className="grid sm:grid-cols-2 gap-6 p-5 rounded-xl bg-white/[0.025] border border-border">
                     <div>
                       <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
-                        Problem
+                        {t.projects.problem}
                       </h4>
                       <p className="text-sm text-text-muted leading-relaxed">{selectedProject.problem}</p>
                     </div>
                     <div>
                       <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-2">
-                        Contribution
+                        {t.projects.contribution}
                       </h4>
                       <p className="text-sm text-text-muted leading-relaxed">
                         {selectedProject.contribution}
@@ -255,7 +257,7 @@ export function Projects() {
 
                   <div>
                     <h4 className="font-mono text-xs text-text-light uppercase tracking-wider mb-3">
-                      Technology Stack
+                      {t.projects.techStack}
                     </h4>
                     <div className="flex flex-wrap gap-2" role="list">
                       {selectedProject.techStack.map((tech) => (
@@ -274,7 +276,7 @@ export function Projects() {
                     <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
                       <span className="font-mono text-xs text-text-light">
                         {formatDate(selectedProject.startDate)} –{' '}
-                        {selectedProject.endDate ? formatDate(selectedProject.endDate) : 'Present'}
+                        {selectedProject.endDate ? formatDate(selectedProject.endDate) : t.projects.present}
                       </span>
                       <div className="flex flex-wrap gap-3">
                         {selectedProject.links.map((link) => (
@@ -306,7 +308,7 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ project, onClick }: { project: Project; onClick: () => void }) {
+function ProjectCard({ project, onClick, t }: { project: Project; onClick: () => void; t: ReturnType<typeof useTranslation>['t'] }) {
   const surfaceClass = previewSurfaceByProject[project.id] || 'bg-[#0b0d12]';
   const isContainPreview = project.id !== 'local-ai-video-studio';
 
@@ -323,7 +325,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       }}
       tabIndex={0}
       role="button"
-      aria-label={`Inspect project ${project.name}`}
+      aria-label={`${t.projects.viewDetails} ${project.name}`}
       className="w-full flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
     >
       <div className={cn('relative aspect-[16/10] overflow-hidden border-b border-border', surfaceClass)}>
@@ -347,10 +349,10 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       <CardContent className="flex-1 flex flex-col p-6">
         <div className="flex items-center justify-between gap-3 mb-3">
           <span className="font-mono text-xs text-text-light">
-            {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : 'Present'}
+            {formatDate(project.startDate)} – {project.endDate ? formatDate(project.endDate) : t.projects.present}
           </span>
           <Badge variant={statusConfig[project.status].variant} size="sm">
-            {statusConfig[project.status].label}
+            {t[statusConfig[project.status].labelKey]}
           </Badge>
         </div>
 
@@ -365,7 +367,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 mb-5" role="list" aria-label="Technologies used">
+        <div className="flex flex-wrap gap-1.5 mb-5" role="list" aria-label={t.projects.techStack}>
           {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
@@ -387,10 +389,10 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
 
         <div className="flex items-center justify-between pt-4 border-t border-border text-sm">
           <span className="font-mono text-xs text-text-light">
-            {project.images.length} {project.images.length === 1 ? 'preview' : 'views'}
+            {project.images.length} {project.images.length === 1 ? t.projects.preview : t.projects.views}
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium text-text group-hover:text-accent-bright transition-colors">
-            <span>Inspect case study</span>
+            <span>{t.projects.viewDetails}</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </span>
         </div>

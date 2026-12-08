@@ -2,8 +2,10 @@ import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { experience, education } from '../../data/portfolio';
+import { useTranslation } from '../../i18n';
 
 export function Experience() {
+  const { t } = useTranslation();
   const workExperience = [...experience]
     .filter((job) => job.company !== "Bachelor's Degree")
     .sort((a, b) => {
@@ -22,12 +24,12 @@ export function Experience() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
-          <span className="section-kicker">04 / Career</span>
+          <span className="section-kicker">{t.experience.kicker}</span>
           <h2 id="experience-title" className="section-title">
-            Experience &amp; Education
+            {t.experience.title}
           </h2>
           <p className="section-subtitle">
-            Progression across frontend interfaces, backend systems, and AI automation products.
+            {t.experience.subtitle}
           </p>
         </motion.div>
 
@@ -36,7 +38,7 @@ export function Experience() {
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted mb-8 flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-accent-bright" aria-hidden="true" />
-              <span>Professional Experience</span>
+              <span>{t.experience.professionalExperience}</span>
             </h3>
 
             <div className="relative pl-9 sm:pl-10">
@@ -73,7 +75,7 @@ export function Experience() {
                             <h4 className="text-lg font-semibold text-text">{job.role}</h4>
                             {job.current && (
                               <Badge variant="success" size="sm">
-                                Current
+                                {t.experience.current}
                               </Badge>
                             )}
                           </div>
@@ -87,7 +89,7 @@ export function Experience() {
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                            {formatDate(job.startDate)} – {job.endDate ? formatDate(job.endDate) : 'Present'}
+                            {formatDate(job.startDate)} – {job.endDate ? formatDate(job.endDate) : t.experience.present}
                           </span>
                         </div>
                       </div>
@@ -135,7 +137,7 @@ export function Experience() {
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted mb-6 flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-accent-bright" aria-hidden="true" />
-              <span>Education</span>
+              <span>{t.experience.education}</span>
             </h3>
 
             <div className="space-y-4">
@@ -168,7 +170,7 @@ export function Experience() {
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                        {formatDate(edu.startDate)} – {edu.endDate ? formatDate(edu.endDate) : 'Present'}
+                        {formatDate(edu.startDate)} – {edu.endDate ? formatDate(edu.endDate) : t.experience.present}
                       </span>
                     </div>
                   </div>

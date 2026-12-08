@@ -1,15 +1,17 @@
 import { ArrowUp, Mail, MapPin } from 'lucide-react';
 import { LinkIcon } from '../ui/LinkIcon';
 import { personalInfo } from '../../data/portfolio';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { useTranslation } from '../../i18n';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 const footerLinks = [
-  { label: 'About', id: 'about' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Expertise', id: 'expertise' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Contact', id: 'contact' },
+  { labelKey: 'nav.about', id: 'about' },
+  { labelKey: 'nav.projects', id: 'projects' },
+  { labelKey: 'nav.expertise', id: 'expertise' },
+  { labelKey: 'nav.experience', id: 'experience' },
+  { labelKey: 'nav.contact', id: 'contact' },
 ];
 
 function scrollToSection(id: string) {
@@ -25,6 +27,8 @@ function scrollToSection(id: string) {
 }
 
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer
       className="relative z-10 border-t border-border bg-[#06070a]"
@@ -40,7 +44,7 @@ export function Footer() {
                 scrollToSection('home');
               }}
               className="inline-flex items-center gap-2.5 group"
-              aria-label="Go to top"
+              aria-label={t.common.home}
             >
               <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.06] border border-white/[0.1] font-mono text-xs font-medium text-text">
                 TL
@@ -54,7 +58,7 @@ export function Footer() {
               {personalInfo.headline}. {personalInfo.subtitle}
             </p>
 
-            <div className="flex items-center gap-2.5 pt-1" role="list" aria-label="Social links">
+            <div className="flex items-center gap-2.5 pt-1" role="list" aria-label={t.common.socialLinks}>
               {personalInfo.socialLinks.map((social) => (
                 <LinkIcon
                   key={social.platform}
@@ -68,9 +72,9 @@ export function Footer() {
             </div>
           </div>
 
-          <nav className="md:col-span-3 space-y-3" aria-label="Footer navigation">
+          <nav className="md:col-span-3 space-y-3" aria-label={t.footer.navigation}>
             <h3 className="font-mono text-xs uppercase tracking-wider text-text-light">
-              Navigation
+              {t.footer.navigation}
             </h3>
             <ul className="space-y-2.5" role="list">
               {footerLinks.map((link) => (
@@ -83,7 +87,7 @@ export function Footer() {
                     }}
                     className="text-sm text-text-muted hover:text-text transition-colors"
                   >
-                    {link.label}
+                    {t[link.labelKey]}
                   </a>
                 </li>
               ))}
@@ -92,7 +96,7 @@ export function Footer() {
 
           <div className="md:col-span-4 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-text-light">
-              Contact
+              {t.footer.contact}
             </h3>
             <address className="not-italic space-y-2.5 text-sm text-text-muted">
               <a
@@ -112,17 +116,20 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="font-mono text-xs text-text-light">
-            © {CURRENT_YEAR} {personalInfo.name} · Built with React, TypeScript &amp; Tailwind CSS
+            © {CURRENT_YEAR} {personalInfo.name} · {t.footer.builtWith}
           </p>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection('home')}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-text transition-colors"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher variant="footer" />
+            <button
+              type="button"
+              onClick={() => scrollToSection('home')}
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-text transition-colors"
+            >
+              <span>{t.footer.backToTop}</span>
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

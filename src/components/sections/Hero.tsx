@@ -5,6 +5,7 @@ import { LinkIcon } from '../ui/LinkIcon';
 import { Button } from '../ui/Button';
 import { personalInfo, languages, certifications } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
+import { useTranslation } from '../../i18n';
 
 const scrollTo = (elementId: string) => {
   const element = document.getElementById(elementId);
@@ -15,21 +16,20 @@ const scrollTo = (elementId: string) => {
   }
 };
 
+const handleCopyEmail = async () => {
+  try {
+    await navigator.clipboard.writeText(personalInfo.email);
+  } catch {
+    // Fallback ignored if clipboard blocked
+  }
+};
+
 type TabKey = 'profile' | 'runtime';
 
 export function Hero() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback ignored if clipboard blocked
-    }
-  };
+  const [copied] = useState(false);
 
   return (
     <section
@@ -52,7 +52,7 @@ export function Hero() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-65" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
-                <span>{personalInfo.availability}</span>
+                <span>{t.hero.availability}</span>
                 <span className="text-text-light" aria-hidden="true">·</span>
                 <span className="text-text-light">{personalInfo.location}</span>
               </span>
@@ -83,7 +83,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed mb-8"
             >
-              {personalInfo.subtitle} Focused on clean product interfaces, resilient TypeScript &amp; Node.js APIs, and practical AI automation.
+              {personalInfo.subtitle} {t.hero.subtitleExtra}
             </motion.p>
 
             <motion.div
@@ -103,7 +103,7 @@ export function Hero() {
                 size="md"
                 className="w-full sm:w-auto"
               >
-                <span>View Projects</span>
+                <span>{t.hero.viewProjects}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
               <Button
@@ -112,7 +112,7 @@ export function Hero() {
                 className="w-full sm:w-auto"
                 onClick={() => scrollTo('contact')}
               >
-                Contact Me
+                {t.hero.contactMe}
               </Button>
               <Button
                 as="a"
@@ -123,7 +123,7 @@ export function Hero() {
                 leftIcon={<Download className="w-4 h-4" aria-hidden="true" />}
                 className="w-full sm:w-auto"
               >
-                Download CV
+                {t.hero.downloadCV}
               </Button>
             </motion.div>
 
@@ -133,7 +133,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center gap-3"
               role="list"
-              aria-label="Social links"
+              aria-label={t.common.socialLinks}
             >
               {personalInfo.socialLinks.map((social) => (
                 <LinkIcon
@@ -164,7 +164,7 @@ export function Hero() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
                 </div>
 
-                <div className="flex items-center gap-1 bg-black/30 p-0.5 rounded-lg border border-white/[0.06]" role="tablist" aria-label="Developer profile specification">
+                <div className="flex items-center gap-1 bg-black/30 p-0.5 rounded-lg border border-white/[0.06]" role="tablist" aria-label={t.hero.tabsLabel}>
                   <button
                     type="button"
                     role="tab"
@@ -177,7 +177,7 @@ export function Hero() {
                         : 'text-text-light hover:text-text-muted'
                     )}
                   >
-                    profile.ts
+                    {t.hero.profileTab}
                   </button>
                   <button
                     type="button"
@@ -191,12 +191,12 @@ export function Hero() {
                         : 'text-text-light hover:text-text-muted'
                     )}
                   >
-                    stack.json
+                    {t.hero.stackTab}
                   </button>
                 </div>
 
                 <span className="font-mono text-[11px] text-text-light hidden sm:inline">
-                  UTF-8
+                  {t.hero.utf8}
                 </span>
               </div>
 
@@ -216,7 +216,7 @@ export function Hero() {
                       </CodeLine>
                       <CodeLine n={3}>
                         {'  '}role<span className="text-text-light">:</span>{' '}
-                        <span className="text-emerald-300">"Full Stack &amp; AI Automation"</span>,
+                        <span className="text-emerald-300">"{t.hero.role}"</span>,
                       </CodeLine>
                       <CodeLine n={4}>
                         {'  '}location<span className="text-text-light">:</span>{' '}
@@ -224,19 +224,19 @@ export function Hero() {
                       </CodeLine>
                       <CodeLine n={5}>
                         {'  '}status<span className="text-text-light">:</span>{' '}
-                        <span className="text-emerald-300">"{personalInfo.availability}"</span>,
+                        <span className="text-emerald-300">"{t.hero.availability}"</span>,
                       </CodeLine>
                       <CodeLine n={6}>
                         {'  '}focus<span className="text-text-light">:</span> [
                       </CodeLine>
                       <CodeLine n={7}>
-                        {'    '}<span className="text-emerald-300">"Web Applications"</span>,
+                        {'    '}<span className="text-emerald-300">"{t.hero.focus.web}"</span>,
                       </CodeLine>
                       <CodeLine n={8}>
-                        {'    '}<span className="text-emerald-300">"Backend &amp; API Systems"</span>,
+                        {'    '}<span className="text-emerald-300">"{t.hero.focus.backend}"</span>,
                       </CodeLine>
                       <CodeLine n={9}>
-                        {'    '}<span className="text-emerald-300">"n8n &amp; Telegram AI Bots"</span>,
+                        {'    '}<span className="text-emerald-300">"{t.hero.focus.ai}"</span>,
                       </CodeLine>
                       <CodeLine n={10}>
                         {'  '}],
@@ -309,17 +309,17 @@ export function Hero() {
                   type="button"
                   onClick={handleCopyEmail}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-text transition-colors shrink-0"
-                  aria-label="Copy email address"
+                  aria-label={t.hero.copyEmail}
                 >
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-300">Copied</span>
+                      <span className="text-emerald-300">{t.hero.copied}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>{t.hero.copyEmail}</span>
                     </>
                   )}
                 </button>

@@ -1,6 +1,9 @@
 import { chromium } from 'playwright';
-import { writeFileSync, mkdirSync, readFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
+
+// Read translations from JSON file
+const cvTranslations = JSON.parse(readFileSync(join(process.cwd(), 'scripts', 'cv-translations.json'), 'utf-8'));
 
 const cvData = {
   personalInfo: {
@@ -250,11 +253,11 @@ function generateInlineList(label, items, labelColor = 'var(--color-medium)', it
   `;
 }
 
-function generateCVHtml(data) {
+function generateCVHtml(data, t) {
   // Header
   const contacts = [
-    `Email: ${data.personalInfo.email}`,
-    `Location: ${data.personalInfo.location}`,
+    `${t.cv.email}: ${data.personalInfo.email}`,
+    `${t.cv.location}: ${data.personalInfo.location}`,
     `GitHub: github.com/tinkltos`,
     `LinkedIn: linkedin.com/in/tinkltos`,
   ].map(c => `<span class="cv-header__contact">${escapeHtml(c)}</span>`).join('');
@@ -265,9 +268,9 @@ function generateCVHtml(data) {
       ? `<ul class="cv-experience__achievements">${job.achievements.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
       : '';
     const technologiesHtml = job.technologies && job.technologies.length
-      ? generateInlineList('Technologies: ', job.technologies, 'var(--color-medium)', 'var(--color-accent)')
+      ? generateInlineList(`${t.cv.technologies}: `, job.technologies, 'var(--color-medium)', 'var(--color-accent)')
       : '';
-    const dateRange = `${formatDate(job.startDate)} \u2013 ${job.endDate ? formatDate(job.endDate) : 'Present'}`;
+    const dateRange = `${formatDate(job.startDate)} \u2013 ${job.endDate ? formatDate(job.endDate) : t.cv.present}`;
 
     return `
       <div class="cv-experience-item">
@@ -287,7 +290,7 @@ function generateCVHtml(data) {
 
   // Education
   const educationHtml = data.education.map(edu => {
-    const dateRange = `${formatDate(edu.startDate)} \u2013 ${edu.endDate ? formatDate(edu.endDate) : 'Present'}`;
+    const dateRange = `${formatDate(edu.startDate)} \u2013 ${edu.endDate ? formatDate(edu.endDate) : t.cv.present}`;
     const descHtml = edu.description ? `<p class="cv-education__description">${escapeHtml(edu.description)}</p>` : '';
     return `
       <div class="cv-education-item">
@@ -321,7 +324,7 @@ function generateCVHtml(data) {
       <div class="cv-project__name">${escapeHtml(project.name)}</div>
       <div class="cv-project__tagline">${escapeHtml(project.tagline)}</div>
       <p class="cv-project__description">${escapeHtml(project.description)}</p>
-      ${generateInlineList('Technologies: ', project.techStack, 'var(--color-medium)', 'var(--color-accent)')}
+      ${generateInlineList(`${t.cv.technologies}: `, project.techStack, 'var(--color-medium)', 'var(--color-accent)')}
     </div>
   `).join('');
 
@@ -338,7 +341,7 @@ function generateCVHtml(data) {
 
   // Footer
   const footerDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  const footerText = `Generated ${footerDate} \u2022 ${data.personalInfo.name} \u2022 ${data.personalInfo.email}`;
+  const footerText = `${t.cv.generatedOn} ${footerDate} \u2022 ${data.personalInfo.name} \u2022 ${data.personalInfo.email}`;
 
   return `
     <header class="cv-header">
@@ -349,37 +352,37 @@ function generateCVHtml(data) {
     </header>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Professional Summary</h2>
+      <h2 class="cv-section-title">${t.cv.professionalSummary}</h2>
       <p>${escapeHtml(data.summary)}</p>
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Professional Experience</h2>
+      <h2 class="cv-section-title">${t.cv.professionalExperience}</h2>
       ${experienceHtml}
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Education</h2>
+      <h2 class="cv-section-title">${t.cv.education}</h2>
       ${educationHtml}
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Technical Skills</h2>
+      <h2 class="cv-section-title">${t.cv.technicalSkills}</h2>
       ${skillsHtml}
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Featured Projects</h2>
+      <h2 class="cv-section-title">${t.cv.featuredProjects}</h2>
       ${projectsHtml}
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Languages</h2>
+      <h2 class="cv-section-title">${t.cv.languages}</h2>
       <p>${languagesHtml}</p>
     </section>
 
     <section class="cv-section">
-      <h2 class="cv-section-title">Certifications</h2>
+      <h2 class="cv-section-title">${t.cv.certifications}</h2>
       ${certificationsHtml}
     </section>
 
@@ -389,8 +392,10 @@ function generateCVHtml(data) {
   `;
 }
 
-async function generateCV() {
-  console.log('Starting Playwright...');
+async function generateCV(lang = 'uk') {
+  const t = cvTranslations[lang];
+  console.log(`Generating CV PDF (${lang})...`);
+  
   const browser = await chromium.launch();
   const page = await browser.newPage();
 
@@ -399,18 +404,12 @@ async function generateCV() {
   let htmlTemplate = readFileSync(templatePath, 'utf-8');
 
   // Generate CV HTML content
-  const cvHtml = generateCVHtml(cvData);
+  const cvHtml = generateCVHtml(cvData, t);
 
   // Inject CV HTML into template
   htmlTemplate = htmlTemplate.replace(
     '<div class="cv-document" id="cv-document">',
     `<div class="cv-document" id="cv-document">${cvHtml}`
-  );
-
-  // Inject CV_DATA for potential client-side use
-  htmlTemplate = htmlTemplate.replace(
-    'const CV_DATA = window.CV_DATA || {};',
-    `const CV_DATA = ${JSON.stringify(cvData)};`
   );
 
   // Set content and wait for fonts
@@ -426,7 +425,7 @@ async function generateCV() {
   await page.waitForTimeout(500);
 
   // Generate PDF
-  console.log('Generating PDF...');
+  console.log(`Generating PDF (${lang})...`);
   const pdfBuffer = await page.pdf({
     format: 'A4',
     margin: {
@@ -446,17 +445,25 @@ async function generateCV() {
 
 async function main() {
   try {
-    console.log('Generating CV PDF via Playwright...');
-    const pdfBuffer = await generateCV();
-
+    // Generate Ukrainian CV (default)
+    const ukPdfBuffer = await generateCV('uk');
+    
     const publicDir = join(process.cwd(), 'public');
     mkdirSync(publicDir, { recursive: true });
 
-    const outputPath = join(publicDir, 'cv.pdf');
-    writeFileSync(outputPath, pdfBuffer);
+    const ukOutputPath = join(publicDir, 'cv.pdf');
+    writeFileSync(ukOutputPath, ukPdfBuffer);
 
-    console.log(`CV generated successfully at ${outputPath}`);
-    console.log(`Size: ${(pdfBuffer.length / 1024).toFixed(1)} KB`);
+    console.log(`Ukrainian CV generated successfully at ${ukOutputPath}`);
+    console.log(`Size: ${(ukPdfBuffer.length / 1024).toFixed(1)} KB`);
+
+    // Generate English CV
+    const enPdfBuffer = await generateCV('en');
+    const enOutputPath = join(publicDir, 'cv-en.pdf');
+    writeFileSync(enOutputPath, enPdfBuffer);
+
+    console.log(`English CV generated successfully at ${enOutputPath}`);
+    console.log(`Size: ${(enPdfBuffer.length / 1024).toFixed(1)} KB`);
   } catch (error) {
     console.error('Failed to generate CV:', error);
     process.exit(1);
