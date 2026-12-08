@@ -63,8 +63,10 @@ function NotFoundView() {
               onClick={(e) => {
                 e.preventDefault();
                 setLocale('uk');
-                window.history.pushState({}, '', '/uk');
-                window.dispatchEvent(new PopStateEvent('popstate'));
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/uk');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
               }}
               className="px-5 py-2.5 rounded-xl bg-[#f5f5f7] text-[#08090c] font-medium text-sm hover:bg-white transition-colors"
             >
@@ -75,8 +77,10 @@ function NotFoundView() {
               onClick={(e) => {
                 e.preventDefault();
                 setLocale('en');
-                window.history.pushState({}, '', '/en');
-                window.dispatchEvent(new PopStateEvent('popstate'));
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/en');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
               }}
               className="px-5 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.12] text-text font-medium text-sm hover:bg-white/[0.1] transition-colors"
             >
@@ -90,14 +94,20 @@ function NotFoundView() {
 }
 
 function updateMetaAttr(selector: string, attr: string, value: string) {
+  if (typeof document === 'undefined') return;
   const el = document.querySelector(selector);
   if (el) el.setAttribute(attr, value);
 }
 
-function AppContent({ isUnknownRoute }: { isUnknownRoute: boolean }) {
+interface AppContentProps {
+  isUnknownRoute: boolean;
+}
+
+function AppContent({ isUnknownRoute }: AppContentProps) {
   const { t, locale } = useTranslation();
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
     document.documentElement.lang = locale;
     // Canonical must follow the actual page URL. Only the locale-less entry paths
     // ("/", "/index.html", "/en.html") fall back to locale-based routing; an
@@ -154,19 +164,28 @@ function AppContent({ isUnknownRoute }: { isUnknownRoute: boolean }) {
   );
 }
 
-function App() {
-  const [initialLocale] = useState<Locale>(() => getLocaleFromPath());
-  const [showLanguageSelector, setShowLanguageSelector] = useState<boolean>(() =>
-    shouldShowInitialSelector()
-  );
-  const [isUnknownRoute, setIsUnknownRoute] = useState<boolean>(() => !isKnownPortfolioRoute());
+interface AppProps {
+  initialLocale?: Locale;
+  isUnknownRoute?: boolean;
+}
 
-  // Initialize Telegram WebApp integration
+function App({ initialLocale: propsInitialLocale, isUnknownRoute: propsIsUnknownRoute }: AppProps) {
+  const [initialLocale] = useState<Locale>(() => propsInitialLocale ?? getLocaleFromPath());
+  const [showLanguageSelector, setShowLanguageSelector] = useState<boolean>(() =>
+    propsInitialLocale == null ? shouldShowInitialSelector() : false
+  );
+  const [isUnknownRoute, setIsUnknownRoute] = useState<boolean>(() =>
+    propsIsUnknownRoute ?? !isKnownPortfolioRoute()
+  );
+
+  // Initialize Telegram WebApp integration (client-side only)
   useEffect(() => {
     initTelegram();
   }, []);
 
+  // Sync route changes (client-side only)
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const syncRoute = () => {
       setIsUnknownRoute(!isKnownPortfolioRoute());
     };

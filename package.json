@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node scripts/generate-sitemap.mjs && vite build",
+    "build": "tsc -b && node scripts/generate-sitemap.mjs && vite build && node scripts/ssg.mjs",
+    "build:client": "tsc -b && node scripts/generate-sitemap.mjs && vite build",
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "node --test tests/unit.test.mjs",
@@ -13,7 +14,8 @@
     "generate:cv": "node scripts/generate-cv.mjs",
     "generate:cv:uk": "node scripts/generate-cv.mjs uk",
     "generate:cv:en": "node scripts/generate-cv.mjs en",
-    "generate:sitemap": "node scripts/generate-sitemap.mjs"
+    "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "ssg": "node scripts/ssg.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -23,6 +25,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

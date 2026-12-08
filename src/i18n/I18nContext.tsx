@@ -19,6 +19,9 @@ function getPathLocale(): Locale | null {
 }
 
 function resolveInitialLocale(fallback: Locale): Locale {
+  // During SSR, we never reach here because initial state is set from props
+  if (typeof window === 'undefined') return fallback;
+
   const pathLocale = getPathLocale();
   if (pathLocale) {
     try {
@@ -42,16 +45,27 @@ function resolveInitialLocale(fallback: Locale): Locale {
 }
 
 export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }: I18nProviderProps) {
-  const [locale, setLocaleState] = useState<Locale>(() => resolveInitialLocale(initialLocale));
+  // Use the passed initialLocale directly for SSR; client will resolve from path/storage in useEffect
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    // On client, resolve the actual locale from path or storage
+    const resolved = resolveInitialLocale(initialLocale);
+    setLocaleState(resolved);
+  }, [initialLocale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);
-    try {
-      localStorage.setItem(STORAGE_KEY, newLocale);
-    } catch {
-      // Ignore storage errors
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(STORAGE_KEY, newLocale);
+      } catch {
+        // Ignore storage errors
+      }
+      document.documentElement.lang = newLocale;
     }
-    document.documentElement.lang = newLocale;
   }, []);
 
   const toggleLocale = useCallback(() => {
@@ -59,10 +73,13 @@ export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }: I18nP
   }, [locale, setLocale]);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
   }, [locale]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const handlePopState = () => {
       const pathLocale = getPathLocale();
       if (pathLocale) {
@@ -76,7 +93,7 @@ export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }: I18nP
   const translations = allTranslations[locale];
 
   return (
-    <I18nContext.Provider value={{ locale, t: translations, setLocale, toggleLocale, isReady: true }}>
+    <I18nContext.Provider value={{ locale, t: translations, setLocale, toggleLocale, isReady: isClient }}>
       {children}
     </I18nContext.Provider>
   );
