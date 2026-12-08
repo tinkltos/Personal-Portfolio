@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-cv.mjs && tsc -b && vite build",
+    "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "generate:cv": "node scripts/generate-cv.mjs"
+    "generate:cv": "node scripts/generate-cv.mjs",
+    "generate:cv:uk": "node scripts/generate-cv.mjs uk",
+    "generate:cv:en": "node scripts/generate-cv.mjs en"
   },
   "dependencies": {
     "@types/react-router-dom": "^5.3.3",

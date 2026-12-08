@@ -445,25 +445,25 @@ async function generateCV(lang = 'uk') {
 
 async function main() {
   try {
-    // Generate Ukrainian CV (default)
-    const ukPdfBuffer = await generateCV('uk');
-    
+    const lang = process.argv[2] || 'both';
     const publicDir = join(process.cwd(), 'public');
     mkdirSync(publicDir, { recursive: true });
 
-    const ukOutputPath = join(publicDir, 'cv.pdf');
-    writeFileSync(ukOutputPath, ukPdfBuffer);
+    if (lang === 'uk' || lang === 'both') {
+      const ukPdfBuffer = await generateCV('uk');
+      const ukOutputPath = join(publicDir, 'cv.pdf');
+      writeFileSync(ukOutputPath, ukPdfBuffer);
+      console.log(`Ukrainian CV generated successfully at ${ukOutputPath}`);
+      console.log(`Size: ${(ukPdfBuffer.length / 1024).toFixed(1)} KB`);
+    }
 
-    console.log(`Ukrainian CV generated successfully at ${ukOutputPath}`);
-    console.log(`Size: ${(ukPdfBuffer.length / 1024).toFixed(1)} KB`);
-
-    // Generate English CV
-    const enPdfBuffer = await generateCV('en');
-    const enOutputPath = join(publicDir, 'cv-en.pdf');
-    writeFileSync(enOutputPath, enPdfBuffer);
-
-    console.log(`English CV generated successfully at ${enOutputPath}`);
-    console.log(`Size: ${(enPdfBuffer.length / 1024).toFixed(1)} KB`);
+    if (lang === 'en' || lang === 'both') {
+      const enPdfBuffer = await generateCV('en');
+      const enOutputPath = join(publicDir, 'cv-en.pdf');
+      writeFileSync(enOutputPath, enPdfBuffer);
+      console.log(`English CV generated successfully at ${enOutputPath}`);
+      console.log(`Size: ${(enPdfBuffer.length / 1024).toFixed(1)} KB`);
+    }
   } catch (error) {
     console.error('Failed to generate CV:', error);
     process.exit(1);
