@@ -16,7 +16,7 @@ import { Button } from '../ui/Button';
 import { usePersonalInfo } from '../../data/portfolio';
 import { cn } from '../../utils/cn';
 import { useTranslation, type TranslationKeys } from '../../i18n';
-import { isTelegramWebView, telegramOpenLink } from '../../utils/telegram';
+import { isTelegramMiniApp, telegramOpenLink } from '../../utils/telegram';
 
 type SubjectKey = 'project' | 'freelance' | 'collaboration' | 'job' | 'other';
 type ContactMethodId = 'email' | 'github' | 'linkedin' | 'fiverr';
@@ -291,7 +291,7 @@ export function Contact() {
   const personalInfo = usePersonalInfo();
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isTelegram] = useState(() => isTelegramWebView());
+  const [isMiniApp] = useState(() => isTelegramMiniApp());
 
   useEffect(() => {
     return () => {
@@ -419,7 +419,7 @@ export function Contact() {
               <div className="space-y-2.5">
                 {contactMethods.map((method) => {
                   const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-                    if (method.external && method.href && isTelegram) {
+                    if (method.external && method.href && isMiniApp) {
                       e.preventDefault();
                       telegramOpenLink(method.href);
                     }
@@ -432,8 +432,8 @@ export function Contact() {
                     <Tag
                       key={method.id}
                       href={isEmail ? method.href : undefined}
-                      target={isEmail && !isTelegram ? '_blank' : undefined}
-                      rel={isEmail && !isTelegram ? 'noopener noreferrer' : undefined}
+                      target={isEmail && !isMiniApp ? '_blank' : undefined}
+                      rel={isEmail && !isMiniApp ? 'noopener noreferrer' : undefined}
                       onClick={handleClick}
                       className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
                       aria-label={

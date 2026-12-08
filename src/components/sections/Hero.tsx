@@ -59,11 +59,11 @@ export function Hero() {
       id="home"
       className={cn(
         'relative flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24',
-        'min-dvh-100 max-h-[860px] lg:max-h-none'
+        'full-screen-section'
       )}
       aria-labelledby="hero-title"
     >
-      <div className="container">
+      <div className="container flex-1 flex items-center">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: Primary Editorial Positioning */}
           <div className="lg:col-span-7 min-w-0">

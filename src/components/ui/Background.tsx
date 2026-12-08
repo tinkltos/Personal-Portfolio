@@ -1,26 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { isTelegramWebView } from '../../utils/telegram';
+import { isTelegramMiniApp } from '../../utils/telegram';
 
 interface DeviceCapabilities {
   reducedMotion: boolean;
   finePointer: boolean;
   richEffects: boolean;
-  isTelegram: boolean;
+  isMiniApp: boolean;
 }
 
 function getCapabilities(): DeviceCapabilities {
   if (typeof window === 'undefined') {
-    return { reducedMotion: false, finePointer: false, richEffects: false, isTelegram: false };
+    return { reducedMotion: false, finePointer: false, richEffects: false, isMiniApp: false };
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wideViewport = window.innerWidth >= 768;
   const cores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency ? navigator.hardwareConcurrency : 8;
-  const isTelegram = isTelegramWebView();
-  // Disable rich effects in Telegram WebView for performance
-  const richEffects = !reducedMotion && wideViewport && cores > 4 && !isTelegram;
+  const isMiniApp = isTelegramMiniApp();
+  // Disable rich effects in Telegram Mini App for performance
+  const richEffects = !reducedMotion && wideViewport && cores > 4 && !isMiniApp;
 
-  return { reducedMotion, finePointer, richEffects, isTelegram };
+  return { reducedMotion, finePointer, richEffects, isMiniApp };
 }
 
 export function Background() {
@@ -48,11 +48,11 @@ export function Background() {
     };
   }, []);
 
-  // In Telegram WebView, disable pointer tracking and reduce animation complexity
+  // In Telegram Mini App, disable pointer tracking and reduce animation complexity
   useEffect(() => {
-    if (!caps.isTelegram) return;
+    if (!caps.isMiniApp) return;
 
-    // Telegram WebView: disable expensive effects
+    // Telegram Mini App: disable expensive effects
     if (farLayerRef.current) farLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
     if (midLayerRef.current) midLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
     if (gridLayerRef.current) gridLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
@@ -60,7 +60,7 @@ export function Background() {
       glowLayerRef.current.style.transform = 'translate3d(0, 0, 0)';
       glowLayerRef.current.style.opacity = '0';
     }
-  }, [caps.isTelegram]);
+  }, [caps.isMiniApp]);
 
   useEffect(() => {
     const resetTransforms = () => {
@@ -70,8 +70,8 @@ export function Background() {
       if (glowLayerRef.current) glowLayerRef.current.style.opacity = '0';
     };
 
-    // Skip all animation in Telegram WebView or reduced motion or when richEffects disabled
-    if (caps.reducedMotion || caps.isTelegram || !caps.richEffects) {
+    // Skip all animation in Telegram Mini App or reduced motion or when richEffects disabled
+    if (caps.reducedMotion || caps.isMiniApp || !caps.richEffects) {
       resetTransforms();
       return;
     }

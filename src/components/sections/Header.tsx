@@ -5,7 +5,7 @@ import { LinkIcon } from '../ui/LinkIcon';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { usePersonalInfo } from '../../data/portfolio';
 import { useTranslation } from '../../i18n';
-import { isTelegramWebView, telegramExpand } from '../../utils/telegram';
+import { isTelegramMiniApp, telegramExpand } from '../../utils/telegram';
 
 type NavId = 'about' | 'projects' | 'expertise' | 'experience' | 'contact';
 
@@ -36,15 +36,15 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isTelegram] = useState(() => isTelegramWebView());
+  const [isMiniApp] = useState(() => isTelegramMiniApp());
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (isTelegram) {
+    if (isMiniApp) {
       // Expand Telegram WebView to use full height
       telegramExpand();
     }
-  }, [isTelegram]);
+  }, [isMiniApp]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -127,13 +127,12 @@ export function Header() {
     <header
       className={cn(
         'fixed left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200',
-        'top-0 safe-top', // Use safe-area-inset-top for notches and Telegram header
+        'top-0 safe-top',
         scrolled || mobileMenuOpen
           ? 'bg-bg/90 backdrop-blur-xl border-b border-border shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
           : 'bg-transparent border-b border-transparent'
       )}
       role="banner"
-      style={{ paddingTop: isTelegram ? 'env(safe-area-inset-top, 0)' : undefined }}
     >
       <nav className="container" aria-label={t.nav.mainNavigation}>
         <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">

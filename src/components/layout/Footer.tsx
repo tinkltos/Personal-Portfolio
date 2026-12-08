@@ -33,7 +33,7 @@ export function Footer() {
   const personalInfo = usePersonalInfo();
 
   return (
-    <footer className="relative z-10 border-t border-border bg-bg-deep safe-bottom" role="contentinfo" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0)' }}>
+    <footer className="relative z-10 border-t border-border bg-bg-deep safe-bottom" role="contentinfo">
       <div className="container py-12 lg:py-16">
         <div className="grid md:grid-cols-12 gap-8 lg:gap-12">
           <div className="md:col-span-5 space-y-4">

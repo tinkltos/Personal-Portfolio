@@ -49,29 +49,28 @@ let cachedWebApp: TelegramWebApp | null = null;
 let detectionDone = false;
 
 /**
- * Safely detect if we're running inside Telegram WebView
- * Checks multiple indicators without assuming API availability
+ * Detect Telegram in-app browser via User Agent only.
+ * Use for: conditional SDK loading, analytics, UI hints.
+ * Must NOT be used to authorize API calls.
  */
-export function isTelegramWebView(): boolean {
+export function isTelegramUserAgent(): boolean {
   if (typeof window === 'undefined') return false;
-
-  // Check for Telegram WebApp API
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  if ((window as any).Telegram?.WebApp) return true;
-
-  // Check User Agent for Telegram iOS/Android
   const ua = navigator.userAgent;
-  if (/Telegram/i.test(ua)) return true;
-
-  // Check for Telegram-specific URL parameters
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.has('tgWebAppData') || urlParams.has('tgWebAppVersion')) return true;
-
-  return false;
+  return /Telegram/i.test(ua);
 }
 
 /**
- * Get Telegram WebApp instance if available, safely
+ * Detect a genuine initialized Telegram Mini App (WebApp API present and ready).
+ * Use for: all API calls, theme integration, viewport access.
+ * Returns true only when window.Telegram.WebApp exists AND ready() is a function.
+ */
+export function isTelegramMiniApp(): boolean {
+  return getTelegramWebApp() !== null;
+}
+
+/**
+ * Get Telegram WebApp instance if available, safely.
+ * Caches result after first check.
  */
 export function getTelegramWebApp(): TelegramWebApp | null {
   if (cachedWebApp !== null || detectionDone) {
@@ -94,8 +93,8 @@ export function getTelegramWebApp(): TelegramWebApp | null {
 }
 
 /**
- * Call Telegram WebApp.ready() safely
- * Only calls if the API actually exists
+ * Call Telegram WebApp.ready() safely.
+ * Only calls if the API actually exists.
  */
 export function telegramReady(): boolean {
   const webApp = getTelegramWebApp();
@@ -110,8 +109,8 @@ export function telegramReady(): boolean {
 }
 
 /**
- * Call Telegram WebApp.expand() safely
- * Useful for expanding the WebView to full height
+ * Call Telegram WebApp.expand() safely.
+ * Useful for expanding the WebView to full height.
  */
 export function telegramExpand(): boolean {
   const webApp = getTelegramWebApp();
@@ -127,7 +126,7 @@ export function telegramExpand(): boolean {
 
 /**
  * Open external link using Telegram's openLink if available,
- * otherwise fall back to window.open
+ * otherwise fall back to window.open (native behavior).
  */
 export function telegramOpenLink(url: string, options?: { tryInstantView?: boolean }): boolean {
   const webApp = getTelegramWebApp();
@@ -173,34 +172,7 @@ export function telegramOpenTelegramLink(url: string): boolean {
 }
 
 /**
- * Get safe area insets from Telegram WebApp if available,
- * otherwise use CSS environment variables
- */
-export function getTelegramSafeAreaInsets(): {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-} {
-  const webApp = getTelegramWebApp();
-
-  if (webApp && webApp.themeParams) {
-    // Telegram doesn't directly expose safe area insets via themeParams
-    // but we can use viewportHeight vs viewportStableHeight as indicators
-    return {
-      top: 0,
-      bottom: 0,
-      left: 0,
-      right: 0,
-    };
-  }
-
-  // Fallback to CSS environment variables (handled in CSS)
-  return { top: 0, bottom: 0, left: 0, right: 0 };
-}
-
-/**
- * Get Telegram theme parameters for CSS custom properties
+ * Get Telegram theme parameters for CSS custom properties.
  */
 export function getTelegramThemeParams(): Record<string, string> | null {
   const webApp = getTelegramWebApp();
@@ -211,8 +183,8 @@ export function getTelegramThemeParams(): Record<string, string> | null {
 }
 
 /**
- * Apply Telegram theme parameters to CSS custom properties
- * Safe to call even outside Telegram
+ * Apply Telegram theme parameters to CSS custom properties.
+ * Safe to call even outside Telegram.
  */
 export function applyTelegramTheme(): void {
   if (typeof document === 'undefined') return;
@@ -234,7 +206,7 @@ export function applyTelegramTheme(): void {
 }
 
 /**
- * Listen for Telegram viewport changes (keyboard, expand/collapse)
+ * Listen for Telegram viewport changes (keyboard, expand/collapse).
  */
 export function onTelegramViewportChange(callback: (height: number, isExpanded: boolean) => void): (() => void) | null {
   const webApp = getTelegramWebApp();
@@ -255,7 +227,7 @@ export function onTelegramViewportChange(callback: (height: number, isExpanded: 
 }
 
 /**
- * Listen for theme changes
+ * Listen for theme changes.
  */
 export function onTelegramThemeChange(callback: (themeParams: Record<string, string>) => void): (() => void) | null {
   const webApp = getTelegramWebApp();
@@ -278,14 +250,15 @@ export function onTelegramThemeChange(callback: (themeParams: Record<string, str
 }
 
 /**
- * Initialize Telegram integration safely
- * Call once on app startup
+ * Initialize Telegram integration safely.
+ * Call once on app startup.
+ * Only applies theme/listeners when Mini App API is genuinely available.
  */
-export function initTelegram(): { isTelegram: boolean; webApp: TelegramWebApp | null } {
-  const isTg = isTelegramWebView();
-  const webApp = isTg ? getTelegramWebApp() : null;
+export function initTelegram(): { isMiniApp: boolean; webApp: TelegramWebApp | null } {
+  const webApp = getTelegramWebApp();
+  const isMiniApp = webApp !== null;
 
-  if (isTg && webApp) {
+  if (isMiniApp && webApp) {
     // Signal readiness to Telegram
     telegramReady();
 
@@ -296,11 +269,11 @@ export function initTelegram(): { isTelegram: boolean; webApp: TelegramWebApp | 
     onTelegramThemeChange(applyTelegramTheme);
   }
 
-  return { isTelegram: isTg, webApp };
+  return { isMiniApp, webApp };
 }
 
 /**
- * Get viewport height - uses Telegram's stable viewport if available
+ * Get viewport height - uses Telegram's stable viewport if available.
  */
 export function getViewportHeight(): number {
   const webApp = getTelegramWebApp();
@@ -311,11 +284,4 @@ export function getViewportHeight(): number {
     return window.innerHeight;
   }
   return 0;
-}
-
-/**
- * Check if Telegram WebApp API is fully available (not just detected)
- */
-export function isTelegramWebAppAvailable(): boolean {
-  return getTelegramWebApp() !== null;
 }

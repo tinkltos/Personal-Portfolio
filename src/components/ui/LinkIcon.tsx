@@ -1,7 +1,7 @@
 import { forwardRef, type AnchorHTMLAttributes, useState } from 'react';
 import { cn } from '../../utils/cn';
 import { ExternalLink, Mail, Briefcase } from 'lucide-react';
-import { isTelegramWebView, telegramOpenLink } from '../../utils/telegram';
+import { isTelegramMiniApp, telegramOpenLink } from '../../utils/telegram';
 
 interface LinkIconProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   platform: 'github' | 'linkedin' | 'fiverr' | 'email' | 'website';
@@ -65,17 +65,17 @@ export const LinkIcon = forwardRef<HTMLAnchorElement, LinkIconProps>(
     const label = platformLabels[platform];
     const s = sizes[size];
     const isExternal = platform !== 'email';
-    const [isTelegram] = useState(() => isTelegramWebView());
+    const [isMiniApp] = useState(() => isTelegramMiniApp());
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (onClick) onClick(e);
       if (e.defaultPrevented) return;
 
-      if (isExternal && href && isTelegram) {
+      if (isExternal && href && isMiniApp) {
         e.preventDefault();
         telegramOpenLink(href);
       }
-      // For email links or non-Telegram, let default behavior handle it
+      // For email links or non-Mini-App, let default behavior handle it
     };
 
     const renderIcon = () => {
@@ -97,8 +97,8 @@ export const LinkIcon = forwardRef<HTMLAnchorElement, LinkIconProps>(
       <a
         ref={ref}
         href={href}
-        target={isExternal && !isTelegram ? '_blank' : undefined}
-        rel={isExternal && !isTelegram ? 'noopener noreferrer' : undefined}
+        target={isExternal && !isMiniApp ? '_blank' : undefined}
+        rel={isExternal && !isMiniApp ? 'noopener noreferrer' : undefined}
         onClick={handleClick}
         className={cn(
           'inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white/[0.04] text-text-muted',
