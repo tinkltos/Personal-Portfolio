@@ -2,15 +2,15 @@
  * Static Site Generation script for Vite + React portfolio.
  * Renders the React app to HTML for each locale at build time.
  */
-import { readFileSync, writeFileSync, existsSync, cpSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, cpSync, rmSync } from 'fs';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { build as viteBuild } from 'vite';
-import { spawnSync } from 'child_process';
 
 const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const ROOT = resolve(__dirname, '..');
 const DIST = resolve(ROOT, 'dist');
+const DIST_SSR = resolve(ROOT, 'dist-ssr');
 
 const LOCALES = [
   { code: 'uk', url: '/uk', htmlFile: 'index.html', canonical: 'https://taras.dev/uk' },
@@ -22,15 +22,21 @@ async function runSSG() {
 
   // 1. Build the SSR entry bundle FIRST (to a separate location to not overwrite HTML templates)
   console.log('📦 Building SSR bundle...');
-  const ssrBuildResult = spawnSync('npx', ['vite', 'build', '--ssr', 'src/entry-server.tsx', '--outDir', 'dist-ssr', '--ssrManifest'], {
-    cwd: ROOT,
-    stdio: 'inherit',
-    shell: true,
+  await viteBuild({
+    configFile: resolve(ROOT, 'vite.config.ts'),
+    root: ROOT,
+    mode: 'production',
+    build: {
+      ssr: 'src/entry-server.tsx',
+      outDir: 'dist-ssr',
+      ssrManifest: true,
+      rollupOptions: {
+        output: {
+          format: 'es',
+        },
+      },
+    },
   });
-
-  if (ssrBuildResult.status !== 0) {
-    throw new Error('SSR build failed');
-  }
   console.log('✅ SSR bundle built');
 
   // 2. Build the client bundle
@@ -47,7 +53,7 @@ async function runSSG() {
   console.log('✅ Client bundle built');
 
   // 3. Copy SSR entry to dist for import
-  const ssrEntrySrc = resolve(ROOT, 'dist-ssr', 'entry-server.js');
+  const ssrEntrySrc = resolve(DIST_SSR, 'entry-server.js');
   const ssrEntryDest = resolve(DIST, 'entry-server.js');
   if (!existsSync(ssrEntrySrc)) {
     throw new Error(`SSR entry not found at ${ssrEntrySrc}`);
@@ -98,8 +104,7 @@ async function runSSG() {
 
   // Cleanup temporary SSR build directory
   try {
-    const { rmSync } = await import('fs');
-    rmSync(resolve(ROOT, 'dist-ssr'), { recursive: true, force: true });
+    rmSync(DIST_SSR, { recursive: true, force: true });
   } catch {
     // Ignore cleanup errors
   }
