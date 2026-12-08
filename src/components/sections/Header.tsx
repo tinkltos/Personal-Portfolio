@@ -216,7 +216,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-b border-border bg-bg-elevated/95 backdrop-blur-2xl shadow-xl animate-slide-down safe-bottom"
+          className="lg:hidden absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-b border-border bg-bg-elevated/95 backdrop-blur-2xl shadow-xl animate-slide-down"
           style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom, 0))' }}
         >
           <div className="container flex flex-col gap-1">
