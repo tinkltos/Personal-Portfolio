@@ -308,16 +308,57 @@ async function generateCV() {
 
   const addBulletPoint = (text, indent = MARGIN + 12, bulletIndent = MARGIN + 4) => {
     ensureSpaceForSection(20);
-    // Draw bullet
-    drawText('\u2022', bulletIndent, 10, COLORS.accent, fontBold);
-    // Draw text wrapped
-    const savedY = y;
-    drawText(text, indent, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH - 12, lineHeight: 1.55 });
+    const bullet = '\u2022';
+    const bulletSize = 10;
+    const textSize = 9.5;
+    const lineHeight = 1.55;
+    const maxWidth = CONTENT_WIDTH - (indent - MARGIN);
+
+    // Wrap text first to get all lines
+    const lines = wrapText(text, font, textSize, maxWidth);
+
+    // Draw bullet on first line only, aligned to first line baseline
+    const firstLineY = y;
+    page.drawText(bullet, { x: bulletIndent, y: firstLineY, size: bulletSize, font: fontBold, color: COLORS.accent });
+
+    // Draw all text lines starting from same baseline
+    lines.forEach((line, i) => {
+      page.drawText(line, { x: indent, y: firstLineY - i * textSize * lineHeight, size: textSize, font, color: COLORS.dark });
+    });
+
+    // Advance y by total height of wrapped text
+    y -= lines.length * textSize * lineHeight;
   };
 
-  const addInlineMeta = (label, value, x, fontSize = 9) => {
-    drawText(label, x, fontSize, COLORS.medium, fontBold);
-    drawText(value, x + fontBold.widthOfTextAtSize(label, fontSize) + 2, fontSize, COLORS.dark, font);
+  // Render technologies/skills as inline flow with wrapping (comma-separated)
+  const addInlineList = (label, items, labelColor = COLORS.medium, itemColor = COLORS.accent, labelSize = 8.5, itemSize = 8.5) => {
+    if (!items.length) return;
+    ensureSpaceForSection(20);
+    const lineHeight = 1.5;
+    const maxWidth = CONTENT_WIDTH;
+
+    const labelWidth = fontBold.widthOfTextAtSize(label, labelSize);
+    const remainingWidth = maxWidth - labelWidth;
+
+    // Build items text and wrap it within remaining width
+    const itemsText = items.join(', ');
+    const itemLines = wrapText(itemsText, font, itemSize, remainingWidth);
+
+    // First line: label + first item line
+    const firstLineY = y;
+    page.drawText(label, { x: MARGIN, y: firstLineY, size: labelSize, font: fontBold, color: labelColor });
+    if (itemLines.length > 0) {
+      page.drawText(itemLines[0], { x: MARGIN + labelWidth, y: firstLineY, size: itemSize, font, color: itemColor });
+    }
+
+    // Subsequent lines: indent to align with items start
+    for (let i = 1; i < itemLines.length; i++) {
+      const lineY = firstLineY - i * itemSize * lineHeight;
+      page.drawText(itemLines[i], { x: MARGIN + labelWidth, y: lineY, size: itemSize, font, color: itemColor });
+    }
+
+    y -= itemLines.length * itemSize * lineHeight;
+    y -= 2;
   };
 
   // ========== HEADER ==========
@@ -385,31 +426,12 @@ async function generateCV() {
     if (job.achievements.length > 0) {
       for (const achievement of job.achievements) {
         addBulletPoint(achievement);
-        y -= 1;
       }
     }
 
-    // Technologies
+    // Technologies (inline flow with proper wrapping)
     if (job.technologies.length > 0) {
-      ensureSpaceForSection(25);
-      drawText('Technologies:', MARGIN, 8.5, COLORS.medium, fontBold);
-      y -= 1;
-
-      let techX = MARGIN;
-      const techLabelWidth = fontBold.widthOfTextAtSize('Technologies: ', 8.5);
-      techX += techLabelWidth;
-
-      job.technologies.forEach((tech, i) => {
-        const techText = tech + (i < job.technologies.length - 1 ? ', ' : '');
-        const techWidth = font.widthOfTextAtSize(techText, 8.5);
-        if (techX + techWidth > PAGE_WIDTH - MARGIN) {
-          y -= 13;
-          techX = MARGIN;
-        }
-        drawText(techText, techX, 8.5, COLORS.accent, font);
-        techX += techWidth;
-      });
-      y -= 2;
+      addInlineList('Technologies: ', job.technologies, COLORS.medium, COLORS.accent, 8.5, 8.5);
     }
     y -= 8;
   }
@@ -440,17 +462,16 @@ async function generateCV() {
     drawText(category.category, MARGIN, 10.5, COLORS.dark, fontBold);
     y -= 3;
 
-    const skillsText = category.skills.map(s => s.name).join(', ');
-    drawText(skillsText, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
-    y -= 7;
+    const skillNames = category.skills.map(s => s.name);
+    addInlineList('', skillNames, COLORS.dark, COLORS.dark, 9.5, 9.5);
+    y -= 4;
   }
 
   // ========== FEATURED PROJECTS ==========
   addSectionTitle('Featured Projects');
 
   const featuredProjects = cvData.projects.filter(p => p.featured);
-  for (let i = 0; i < featuredProjects.length; i++) {
-    const project = featuredProjects[i];
+  for (const project of featuredProjects) {
     ensureSpaceForSection(65);
 
     drawText(project.name, MARGIN, 11.5, COLORS.dark, fontBold);
@@ -460,9 +481,7 @@ async function generateCV() {
     drawText(project.description, MARGIN, 9.5, COLORS.dark, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.6 });
     y -= 4;
 
-    const techText = `Technologies: ${project.techStack.join(', ')}`;
-    drawText(techText, MARGIN, 8.5, COLORS.medium, font, { maxWidth: CONTENT_WIDTH, lineHeight: 1.5 });
-    y -= 8;
+    addInlineList('Technologies: ', project.techStack, COLORS.medium, COLORS.accent, 8.5, 8.5);
   }
 
   // ========== LANGUAGES ==========
@@ -476,9 +495,9 @@ async function generateCV() {
   for (const cert of cvData.certifications) {
     ensureSpaceForSection(30);
     drawText(cert.name, MARGIN, 10, COLORS.dark, fontBold);
-    y -= 1;
-    drawText(`${cert.issuer}  \u2022  ${formatDate(cert.date)}`, MARGIN, 9, COLORS.medium, font);
-    y -= 6;
+    y -= 2;
+    addInlineList('', [`${cert.issuer}  \u2022  ${formatDate(cert.date)}`], COLORS.medium, COLORS.medium, 9, 9);
+    y -= 4;
   }
 
   // ========== FOOTER ==========
