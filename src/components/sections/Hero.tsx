@@ -326,18 +326,24 @@ export function Hero() {
                         ))}
                         ],
                       </CodeLine>
-                      <CodeLine n={6}>
-                        {'  '}<span className="text-accent-bright">"certified"</span>
-                        <span className="text-text-light">:</span> [
-                      </CodeLine>
-                      {certifications.map((c, i) => (
-                        <CodeLine key={c.name} n={7 + i}>
-                          {'    '}<span className="text-emerald-300">"{c.name}"</span>
-                          {i < certifications.length - 1 ? ',' : ''}
-                        </CodeLine>
-                      ))}
-                      <CodeLine n={7 + certifications.length}>{'  ]'}</CodeLine>
-                      <CodeLine n={8 + certifications.length}>{'}'}</CodeLine>
+                      {certifications.length > 0 ? (
+                        <>
+                          <CodeLine n={6}>
+                            {'  '}<span className="text-accent-bright">"certified"</span>
+                            <span className="text-text-light">:</span> [
+                          </CodeLine>
+                          {certifications.map((c, i) => (
+                            <CodeLine key={c.name} n={7 + i}>
+                              {'    '}<span className="text-emerald-300">"{c.name}"</span>
+                              {i < certifications.length - 1 ? ',' : ''}
+                            </CodeLine>
+                          ))}
+                          <CodeLine n={7 + certifications.length}>{'  ]'}</CodeLine>
+                          <CodeLine n={8 + certifications.length}>{'}'}</CodeLine>
+                        </>
+                      ) : (
+                        <CodeLine n={6}>{'}'}</CodeLine>
+                      )}
                     </code>
                   </pre>
                 )}

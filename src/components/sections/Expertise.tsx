@@ -94,7 +94,7 @@ export function Expertise() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mt-6 grid lg:grid-cols-12 gap-6"
         >
-          <div className="lg:col-span-6 surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div className={`surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4 ${certifications.length > 0 ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
             <div>
               <span className="font-mono text-xs text-accent-bright uppercase tracking-wider">
                 {t.expertise.currentlyExploring}
@@ -113,6 +113,7 @@ export function Expertise() {
             </ul>
           </div>
 
+          {certifications.length > 0 && (
           <div className="lg:col-span-6 surface-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-accent-bright uppercase tracking-wider flex items-center gap-2">
@@ -148,6 +149,7 @@ export function Expertise() {
               ))}
             </div>
           </div>
+          )}
         </motion.div>
       </div>
     </section>

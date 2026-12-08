@@ -1,4 +1,4 @@
-import type { PersonalInfo, Project, SkillCategory, Experience, Education, Language } from '../types';
+import type { PersonalInfo, Project, SkillCategory, Experience, Education, Language, Certification } from '../types';
 import { useTranslation } from '../i18n';
 
 type LocalizedString = { uk: string; en: string };
@@ -124,7 +124,6 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
         },
       ],
       links: [
-        { type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Вихідний код' },
         { type: 'demo', url: 'https://t.me/nutribot', label: 'Спробувати бота' },
       ],
       startDate: '2024-01',
@@ -172,9 +171,7 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
           caption: 'Аналітика та звіти',
         },
       ],
-      links: [
-        { type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Вихідний код' },
-      ],
+      links: [],
       startDate: '2023-03',
       endDate: '2023-12',
     },
@@ -208,13 +205,7 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
           caption: 'У розробці',
         },
       ],
-      links: [
-        {
-          type: 'github',
-          url: 'https://github.com/tinkltos/local-ai-video-studio',
-          label: 'Вихідний код',
-        },
-      ],
+      links: [],
       startDate: '2024-07',
     },
   ],
@@ -261,7 +252,6 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
         },
       ],
       links: [
-        { type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Source Code' },
         { type: 'demo', url: 'https://t.me/nutribot', label: 'Try Bot' },
       ],
       startDate: '2024-01',
@@ -309,13 +299,7 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
           caption: 'Analytics & reports',
         },
       ],
-      links: [
-        {
-          type: 'github',
-          url: 'https://github.com/tinkltos/sport-life-crm',
-          label: 'Source Code',
-        },
-      ],
+      links: [],
       startDate: '2023-03',
       endDate: '2023-12',
     },
@@ -349,13 +333,7 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
           caption: 'Work in progress',
         },
       ],
-      links: [
-        {
-          type: 'github',
-          url: 'https://github.com/tinkltos/local-ai-video-studio',
-          label: 'Source Code',
-        },
-      ],
+      links: [],
       startDate: '2024-07',
     },
   ],
@@ -661,33 +639,11 @@ export const experienceLocalized: Record<'uk' | 'en', Experience[]> = {
   ],
 };
 
+// Placeholder education removed during production-readiness audit: no verifiable
+// institution/degree data available. Keep the structure for future real entries.
 export const educationLocalized: Record<'uk' | 'en', Education[]> = {
-  uk: [
-    {
-      id: 'edu-1',
-      degree: 'Бакалавр наук',
-      field: 'Комп’ютерні науки / Програмна інженерія',
-      institution: 'Університет',
-      location: 'Віддалено',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Фокус на програмній інженерії, алгоритмах та розподілених системах.',
-    },
-  ],
-  en: [
-    {
-      id: 'edu-1',
-      degree: 'Bachelor of Science',
-      field: 'Computer Science / Software Engineering',
-      institution: 'University',
-      location: 'Remote',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Focus on software engineering, algorithms, and distributed systems.',
-    },
-  ],
+  uk: [],
+  en: [],
 };
 
 export const languagesLocalized: Record<'uk' | 'en', Language[]> = {
@@ -703,20 +659,9 @@ export const languagesLocalized: Record<'uk' | 'en', Language[]> = {
   ],
 };
 
-export const certifications = [
-  {
-    name: 'AWS Certified Solutions Architect',
-    issuer: 'Amazon Web Services',
-    date: '2023-06',
-    url: 'https://aws.amazon.com/certification/',
-  },
-  {
-    name: 'MongoDB Certified Developer',
-    issuer: 'MongoDB',
-    date: '2022-03',
-    url: 'https://university.mongodb.com/certification',
-  },
-];
+// Unverifiable certification claims removed during production-readiness audit
+// (no credential IDs / verifiable URLs). Add real credentials here when available.
+export const certifications: Certification[] = [];
 
 export const cvSummaryLocalized: Record<'uk' | 'en', string> = {
   uk: 'Full Stack розробник та інженер AI-автоматизації з 5+ роками досвіду створення продакшн вебзастосунків, серверних систем та AI-автоматизації. Експерт у React, Node.js, TypeScript і PostgreSQL з глибокою практикою в n8n workflow automation, розробці Telegram-ботів та інтеграціях AI API. Підтверджений досвід реалізації складних проєктів від архітектури до продакшну.',

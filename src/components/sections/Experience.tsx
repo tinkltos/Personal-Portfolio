@@ -138,6 +138,7 @@ export function Experience() {
           </div>
 
           {/* Education */}
+          {education.length > 0 && (
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted mb-6 flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-accent-bright" aria-hidden="true" />
@@ -183,6 +184,7 @@ export function Experience() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

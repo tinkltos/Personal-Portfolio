@@ -9,7 +9,6 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "node --test tests/unit.test.mjs",
-    "test:e2e": "node tests/e2e.mjs",
     "preview": "vite preview",
     "generate:cv": "node scripts/generate-cv.mjs",
     "generate:cv:uk": "node scripts/generate-cv.mjs uk",

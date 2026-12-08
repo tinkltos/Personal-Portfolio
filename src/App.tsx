@@ -99,7 +99,14 @@ function AppContent({ isUnknownRoute }: { isUnknownRoute: boolean }) {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    const canonicalUrl = `https://taras.dev/${locale}`;
+    // Canonical must follow the actual page URL. Only the locale-less entry paths
+    // ("/", "/index.html", "/en.html") fall back to locale-based routing; an
+    // explicit /uk or /en URL always wins, even if localStorage prefers another locale.
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const canonicalUrl =
+      path === '/uk' || path === '/en'
+        ? `https://taras.dev${path}`
+        : `https://taras.dev/${locale}`;
 
     if (isUnknownRoute) {
       document.title = `${t.notFound.title} | Taras Lytvynskyi`;

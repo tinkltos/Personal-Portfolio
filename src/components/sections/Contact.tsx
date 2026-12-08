@@ -418,7 +418,7 @@ export function Contact() {
 
               <div className="space-y-2.5">
                 {contactMethods.map((method) => {
-                  const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+                  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
                     if (method.external && method.href && isMiniApp) {
                       e.preventDefault();
                       telegramOpenLink(method.href);
@@ -426,14 +426,16 @@ export function Contact() {
                   };
 
                   const isEmail = method.id === 'email';
-                  const Tag = isEmail ? 'a' : 'button';
+                  // In ordinary browsers every channel is a real anchor (keyboard + middle-click friendly).
+                  // Inside the Telegram Mini App external links are intercepted and opened via the Telegram bridge.
+                  const opensInNewTab = (method.external || isEmail) && !isMiniApp;
 
                   return (
-                    <Tag
+                    <a
                       key={method.id}
-                      href={isEmail ? method.href : undefined}
-                      target={isEmail && !isMiniApp ? '_blank' : undefined}
-                      rel={isEmail && !isMiniApp ? 'noopener noreferrer' : undefined}
+                      href={method.href}
+                      target={opensInNewTab ? '_blank' : undefined}
+                      rel={opensInNewTab ? 'noopener noreferrer' : undefined}
                       onClick={handleClick}
                       className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] hover:border-border-strong transition-colors"
                       aria-label={
@@ -459,7 +461,7 @@ export function Contact() {
                         className="w-4 h-4 text-text-light group-hover:text-accent-bright transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
                         aria-hidden="true"
                       />
-                    </Tag>
+                    </a>
                   );
                 })}
               </div>

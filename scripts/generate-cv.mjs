@@ -5,155 +5,162 @@ import { join } from 'path';
 // Read translations from JSON file
 const cvTranslations = JSON.parse(readFileSync(join(process.cwd(), 'scripts', 'cv-translations.json'), 'utf-8'));
 
+// Resolve a localized field: plain strings pass through, { uk, en } objects are picked by lang.
+const L = (value, lang) => (value && typeof value === 'object' ? value[lang] : value);
+
+// Content mirrors src/data/portfolio.ts so the site and the CV never drift apart.
+// Only truthful, verifiable information is included (placeholder education and
+// unverifiable certifications were removed during the production-readiness audit).
 const cvData = {
   personalInfo: {
     name: { uk: 'Тарас Литвинський', en: 'Taras Lytvynskyi' },
     headline: { uk: 'Full Stack розробник та інженер AI-автоматизації', en: 'Full Stack Developer & AI Automation Engineer' },
     subtitle: { uk: 'Створюю вебзастосунки, серверні системи та AI-продукти. Спеціалізуюся на лаконічних продуктових інтерфейсах, надійних API на TypeScript і Node.js та практичній автоматизації за допомогою штучного інтелекту.', en: 'Building web applications, backend systems, and AI products.' },
     email: 'lytvynskyi.t@gmail.com',
-    location: 'Remote',
-    availability: 'Open to opportunities',
-    socialLinks: [
-      { platform: 'github', url: 'https://github.com/tinkltos', label: 'GitHub', ariaLabel: 'View GitHub profile' },
-      { platform: 'linkedin', url: 'https://www.linkedin.com/in/tinkltos/', label: 'LinkedIn', ariaLabel: 'View LinkedIn profile' },
-      { platform: 'fiverr', url: 'https://www.fiverr.com/s/mmzAqNN', label: 'Fiverr', ariaLabel: 'View Fiverr profile' },
-    ],
+    location: { uk: 'Віддалено', en: 'Remote' },
+    availability: { uk: 'Відкритий до пропозицій', en: 'Open to opportunities' },
   },
-  summary: 'Full Stack Developer & AI Automation Engineer with 5+ years of experience building production web applications, backend systems, and AI automation. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Track record of delivering complex projects from architecture to deployment.',
+  summary: {
+    uk: 'Full Stack розробник та інженер AI-автоматизації з 5+ роками досвіду створення продакшн вебзастосунків, серверних систем та AI-автоматизації. Експерт у React, Node.js, TypeScript і PostgreSQL з глибокою практикою в n8n workflow automation, розробці Telegram-ботів та інтеграціях AI API. Підтверджений досвід реалізації складних проєктів від архітектури до продакшну.',
+    en: 'Full Stack Developer & AI Automation Engineer with 5+ years of experience building production web applications, backend systems, and AI automation. Expert in React, Node.js, TypeScript, and PostgreSQL with deep expertise in n8n workflow automation, Telegram Bot development, and AI API integrations. Track record of delivering complex projects from architecture to deployment.',
+  },
   experience: [
     {
       id: 'exp-1',
-      role: 'Frontend to Full Stack Developer',
-      company: 'Sport Life CRM',
-      location: 'Remote',
-      type: 'full-time',
+      role: { uk: 'Frontend → Full Stack розробник', en: 'Frontend to Full Stack Developer' },
+      company: { uk: 'Sport Life CRM', en: 'Sport Life CRM' },
+      location: { uk: 'Віддалено', en: 'Remote' },
       startDate: '2022-01',
       endDate: '2024-12',
       current: false,
-      description: 'CRM development, transition from frontend to full-stack tasks.',
-      achievements: [
-        'Architected and developed full-stack CRM using React/Angular frontend with Node.js/NestJS backend',
-        'Designed REST APIs, implemented PostgreSQL/MongoDB data models',
-        'Built authentication, role-based access, and real-time notifications',
-        'Transitioned from frontend to full-stack development',
-      ],
+      description: {
+        uk: 'Розробка CRM-платформи, перехід від фронтенду до комплексних full-stack задач.',
+        en: 'CRM development, transition from frontend to full-stack tasks.',
+      },
+      achievements: {
+        uk: [
+          'Спроєктував та розробив full-stack CRM із фронтендом на React/Angular та бекендом на Node.js/NestJS',
+          'Розробив REST API та реалізував моделі даних у PostgreSQL/MongoDB',
+          'Побудував автентифікацію, рольову модель доступу (RBAC) та real-time сповіщення',
+          'Перейшов від фронтенд-фокусу до повної full-stack розробки',
+        ],
+        en: [
+          'Architected and developed full-stack CRM using React/Angular frontend with Node.js/NestJS backend',
+          'Designed REST APIs, implemented PostgreSQL/MongoDB data models',
+          'Built authentication, role-based access, and real-time notifications',
+          'Transitioned from frontend to full-stack development',
+        ],
+      },
       technologies: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
     },
     {
       id: 'exp-2',
-      role: 'Full Stack & Backend Engineering',
-      company: 'Software development',
-      location: 'Remote',
-      type: 'full-time',
+      role: { uk: 'Full Stack та Backend інженер', en: 'Full Stack & Backend Engineering' },
+      company: { uk: 'Комерційна розробка ПЗ', en: 'Software development' },
+      location: { uk: 'Віддалено', en: 'Remote' },
       startDate: '2020-03',
       endDate: '2021-12',
       current: false,
-      description: 'Node.js, NestJS, React, Angular, databases, REST APIs.',
-      achievements: [
-        'Developed scalable backend services with Node.js and NestJS',
-        'Built React and Angular frontend applications',
-        'Designed and implemented REST APIs',
-        'Worked with PostgreSQL, MongoDB, and Redis databases',
-      ],
+      description: {
+        uk: 'Node.js, NestJS, React, Angular, бази даних та REST API.',
+        en: 'Node.js, NestJS, React, Angular, databases, REST APIs.',
+      },
+      achievements: {
+        uk: [
+          'Розробляв масштабовані серверні сервіси на Node.js та NestJS',
+          'Створював клієнтські вебзастосунки на React та Angular',
+          'Проєктував та документував REST API',
+          'Працював із PostgreSQL, MongoDB та Redis',
+        ],
+        en: [
+          'Developed scalable backend services with Node.js and NestJS',
+          'Built React and Angular frontend applications',
+          'Designed and implemented REST APIs',
+          'Worked with PostgreSQL, MongoDB, and Redis databases',
+        ],
+      },
       technologies: ['Node.js', 'NestJS', 'Express.js', 'React', 'Angular', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'TypeScript'],
     },
     {
       id: 'exp-3',
-      role: 'AI & Product Engineering',
-      company: 'Independent projects',
-      location: 'Remote',
-      type: 'freelance',
+      role: { uk: 'AI та продуктовий інженер', en: 'AI & Product Engineering' },
+      company: { uk: 'Незалежні проєкти', en: 'Independent projects' },
+      location: { uk: 'Віддалено', en: 'Remote' },
       startDate: '2024-01',
       endDate: undefined,
       current: true,
-      description: 'NutriBot, AI integrations, automation and Local AI Video Studio.',
-      achievements: [
-        'Built NutriBot - AI-powered Telegram nutrition assistant with food recognition',
-        'Developed n8n workflow automation solutions',
-        'Building Local AI Video Studio - privacy-first desktop app with ComfyUI integration',
-        'AI API integrations (OpenAI, LangChain) and Telegram bot development',
-      ],
+      description: {
+        uk: 'NutriBot, AI-інтеграції, автоматизація бізнес-процесів та Local AI Video Studio.',
+        en: 'NutriBot, AI integrations, automation and Local AI Video Studio.',
+      },
+      achievements: {
+        uk: [
+          'Створив NutriBot — Telegram-асистента з AI-розпізнаванням страв',
+          'Розробив рішення для автоматизації робочих процесів на базі n8n',
+          'Розробляю Local AI Video Studio — десктопний застосунок із пріоритетом приватності та інтеграцією ComfyUI',
+          'Інтегрував AI API (OpenAI, LangChain) та створював продакшн Telegram-ботів',
+        ],
+        en: [
+          'Built NutriBot - AI-powered Telegram nutrition assistant with food recognition',
+          'Developed n8n workflow automation solutions',
+          'Building Local AI Video Studio - privacy-first desktop app with ComfyUI integration',
+          'AI API integrations (OpenAI, LangChain) and Telegram bot development',
+        ],
+      },
       technologies: ['TypeScript', 'Node.js', 'React', 'Python', 'FastAPI', 'OpenAI API', 'n8n', 'Telegram Bot API', 'ComfyUI', 'SQLite', 'Tauri'],
     },
-    {
-      id: 'exp-4',
-      role: 'Software Engineering',
-      company: "Bachelor's Degree",
-      location: 'University',
-      type: 'internship',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Education in software engineering.',
-      achievements: [
-        'Focus on software engineering, algorithms, and distributed systems',
-        'Computer Science fundamentals and practical development',
-      ],
-      technologies: ['Java', 'C++', 'Python', 'Algorithms', 'Data Structures', 'Distributed Systems'],
-    },
   ],
-  education: [
-    {
-      id: 'edu-1',
-      degree: 'Bachelor of Science',
-      field: 'Computer Science / Software Engineering',
-      institution: 'University',
-      location: 'Remote',
-      startDate: '2014-09',
-      endDate: '2018-06',
-      current: false,
-      description: 'Focus on software engineering, algorithms, and distributed systems.',
-    },
-  ],
+  // Placeholder education removed: no verifiable institution/degree available.
+  education: [],
   skills: [
     {
-      category: 'Frontend',
+      category: { uk: 'Frontend', en: 'Frontend' },
       skills: [
-        { name: 'React', level: 'expert', years: 5 },
-        { name: 'Angular', level: 'advanced', years: 3 },
-        { name: 'TypeScript', level: 'expert', years: 5 },
-        { name: 'JavaScript', level: 'expert', years: 7 },
-        { name: 'HTML/CSS', level: 'expert', years: 7 },
-        { name: 'Tailwind CSS', level: 'advanced', years: 3 },
-        { name: 'Framer Motion', level: 'advanced', years: 2 },
-        { name: 'Vite', level: 'advanced', years: 3 },
+        { name: 'React' },
+        { name: 'Angular' },
+        { name: 'TypeScript' },
+        { name: 'JavaScript' },
+        { name: 'HTML/CSS' },
+        { name: 'Tailwind CSS' },
+        { name: 'Framer Motion' },
+        { name: 'Vite' },
       ],
     },
     {
-      category: 'Backend',
+      category: { uk: 'Backend', en: 'Backend' },
       skills: [
-        { name: 'Node.js', level: 'expert', years: 5 },
-        { name: 'NestJS', level: 'advanced', years: 3 },
-        { name: 'Express.js', level: 'expert', years: 5 },
-        { name: 'FastAPI', level: 'intermediate', years: 2 },
-        { name: 'REST APIs', level: 'expert', years: 5 },
-        { name: 'GraphQL', level: 'intermediate', years: 2 },
-        { name: 'WebSockets', level: 'advanced', years: 3 },
-        { name: 'Docker', level: 'advanced', years: 4 },
+        { name: 'Node.js' },
+        { name: 'NestJS' },
+        { name: 'Express.js' },
+        { name: 'FastAPI' },
+        { name: 'REST APIs' },
+        { name: 'GraphQL' },
+        { name: 'WebSockets' },
+        { name: 'Docker' },
       ],
     },
     {
-      category: 'Database',
+      category: { uk: 'Бази даних', en: 'Database' },
       skills: [
-        { name: 'PostgreSQL', level: 'expert', years: 5 },
-        { name: 'MongoDB', level: 'advanced', years: 3 },
-        { name: 'SQLite', level: 'advanced', years: 3 },
-        { name: 'Redis', level: 'intermediate', years: 3 },
-        { name: 'Supabase', level: 'advanced', years: 2 },
-        { name: 'Prisma', level: 'advanced', years: 3 },
-        { name: 'TypeORM', level: 'intermediate', years: 2 },
+        { name: 'PostgreSQL' },
+        { name: 'MongoDB' },
+        { name: 'SQLite' },
+        { name: 'Redis' },
+        { name: 'Supabase' },
+        { name: 'Prisma' },
+        { name: 'TypeORM' },
       ],
     },
     {
-      category: 'AI & Automation',
+      category: { uk: 'AI та автоматизація', en: 'AI & Automation' },
       skills: [
-        { name: 'AI API Integrations', level: 'advanced', years: 2 },
-        { name: 'n8n', level: 'expert', years: 2 },
-        { name: 'Telegram Bots', level: 'expert', years: 3 },
-        { name: 'Workflow Automation', level: 'expert', years: 3 },
-        { name: 'ComfyUI', level: 'advanced', years: 1 },
-        { name: 'OpenAI API', level: 'advanced', years: 2 },
-        { name: 'LangChain', level: 'intermediate', years: 1 },
+        { name: { uk: 'AI API інтеграції', en: 'AI API Integrations' } },
+        { name: 'n8n' },
+        { name: { uk: 'Telegram-боти', en: 'Telegram Bots' } },
+        { name: { uk: 'Автоматизація процесів', en: 'Workflow Automation' } },
+        { name: 'ComfyUI' },
+        { name: 'OpenAI API' },
+        { name: 'LangChain' },
       ],
     },
   ],
@@ -161,73 +168,54 @@ const cvData = {
     {
       id: 'nutribot',
       name: 'NutriBot',
-      tagline: 'Telegram nutrition assistant with AI food recognition',
-      description: 'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
-      problem: 'Tracking nutrition from meals is tedious and inaccurate, especially when eating out or cooking complex dishes.',
-      contribution: 'Full-stack development: Telegram Bot API, Mini App frontend, AI image recognition pipeline, n8n workflow automation, PostgreSQL/Supabase schema, and Telegram Stars payment integration.',
+      tagline: {
+        uk: 'Telegram-асистент для харчування з AI-розпізнаванням їжі',
+        en: 'Telegram nutrition assistant with AI food recognition',
+      },
+      description: {
+        uk: 'Бот для трекінгу харчування, що ідентифікує страви з фото, розраховує калорії й макронутрієнти та керує підписками через Telegram Stars.',
+        en: 'A nutrition tracking bot that identifies food from photos, calculates calories and macronutrients, and handles subscriptions via Telegram Stars.',
+      },
       techStack: ['TypeScript', 'Node.js', 'Telegraf', 'React', 'Telegram Mini Apps', 'OpenAI Vision API', 'n8n', 'PostgreSQL', 'Supabase', 'Telegram Stars API'],
-      status: 'completed',
       featured: true,
-      images: [],
-      links: [{ type: 'github', url: 'https://github.com/tinkltos/nutribot', label: 'Source Code' }],
-      startDate: '2024-01',
-      endDate: '2024-06',
     },
     {
       id: 'business-crm',
       name: 'Sport Life CRM',
-      tagline: 'Custom CRM and web application',
-      description: 'A business management platform with client management, pipeline tracking, and reporting.',
-      problem: 'Small and medium businesses need CRM solutions that fit their workflows without enterprise complexity or cost.',
-      contribution: 'Architected and built full-stack CRM with React/Angular frontend and Node.js/NestJS backend. Designed REST APIs, implemented PostgreSQL/MongoDB data models, built authentication, role-based access, and real-time notifications.',
+      tagline: { uk: 'Кастомна CRM та вебзастосунок', en: 'Custom CRM and web application' },
+      description: {
+        uk: 'Платформа управління бізнесом із веденням клієнтів, відстеженням воронки продажів та аналітичними звітами.',
+        en: 'A business management platform with client management, pipeline tracking, and reporting.',
+      },
       techStack: ['React', 'Angular', 'TypeScript', 'Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'WebSockets', 'Docker'],
-      status: 'completed',
       featured: true,
-      images: [],
-      links: [{ type: 'github', url: 'https://github.com/tinkltos/sport-life-crm', label: 'Source Code' }],
-      startDate: '2023-03',
-      endDate: '2023-12',
     },
     {
       id: 'local-ai-video-studio',
       name: 'Local AI Video Studio',
-      tagline: 'Local AI video generation desktop app',
-      description: 'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
-      problem: 'Cloud AI video generation has privacy concerns, recurring costs, and requires internet. Local execution solves these but is complex to set up.',
-      contribution: 'Building React frontend with Tauri, Python backend for ComfyUI orchestration, SQLite for local data, workflow queue management, media asset organization, and model management UI.',
+      tagline: { uk: 'Десктопний застосунок для локальної AI-генерації відео', en: 'Local AI video generation desktop app' },
+      description: {
+        uk: 'Десктопний застосунок із пріоритетом приватності для AI-генерації відео, що працює локально з інтеграцією ComfyUI, керуванням процесами та медіабібліотекою.',
+        en: 'A privacy-first desktop application for AI video generation running locally with ComfyUI integration, workflow management, and media library.',
+      },
       techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'ComfyUI', 'SQLite', 'FFmpeg', 'WebSockets', 'Tauri'],
-      status: 'in-progress',
       featured: true,
-      images: [],
-      links: [{ type: 'github', url: 'https://github.com/tinkltos/local-ai-video-studio', label: 'Source Code' }],
-      startDate: '2024-07',
     },
   ],
   languages: [
-    { name: 'English', level: 'fluent' },
-    { name: 'Ukrainian', level: 'native' },
-    { name: 'Russian', level: 'fluent' },
+    { name: { uk: 'Англійська', en: 'English' }, level: { uk: 'вільно', en: 'fluent' } },
+    { name: { uk: 'Українська', en: 'Ukrainian' }, level: { uk: 'рідна', en: 'native' } },
+    { name: { uk: 'Російська', en: 'Russian' }, level: { uk: 'вільно', en: 'fluent' } },
   ],
-  certifications: [
-    {
-      name: 'AWS Certified Solutions Architect',
-      issuer: 'Amazon Web Services',
-      date: '2023-06',
-      url: 'https://aws.amazon.com/certification/',
-    },
-    {
-      name: 'MongoDB Certified Developer',
-      issuer: 'MongoDB',
-      date: '2022-03',
-      url: 'https://university.mongodb.com/certification',
-    },
-  ],
+  // Unverifiable certification claims removed (no credential IDs / verifiable URLs).
+  certifications: [],
 };
 
-function formatDate(dateStr) {
+function formatDate(dateStr, lang = 'en') {
+  const locale = lang === 'uk' ? 'uk-UA' : 'en-US';
   const [year, month] = dateStr.split('-');
   const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
 }
 
 function escapeHtml(text) {
@@ -254,55 +242,56 @@ function generateInlineList(label, items, labelColor = 'var(--color-medium)', it
 }
 
 function generateCVHtml(data, t, lang) {
-  const name = typeof data.personalInfo.name === 'object' ? data.personalInfo.name[lang] : data.personalInfo.name;
-  const headline = typeof data.personalInfo.headline === 'object' ? data.personalInfo.headline[lang] : data.personalInfo.headline;
-  const subtitle = typeof data.personalInfo.subtitle === 'object' ? data.personalInfo.subtitle[lang] : data.personalInfo.subtitle;
-  
+  const name = L(data.personalInfo.name, lang);
+  const headline = L(data.personalInfo.headline, lang);
+  const subtitle = L(data.personalInfo.subtitle, lang);
+
   // Header
   const contacts = [
     `${t.cv.email}: ${data.personalInfo.email}`,
-    `${t.cv.location}: ${data.personalInfo.location}`,
+    `${t.cv.location}: ${L(data.personalInfo.location, lang)}`,
     `GitHub: github.com/tinkltos`,
     `LinkedIn: linkedin.com/in/tinkltos`,
   ].map(c => `<span class="cv-header__contact">${escapeHtml(c)}</span>`).join('');
 
   // Experience
   const experienceHtml = data.experience.map(job => {
-    const achievementsHtml = job.achievements && job.achievements.length
-      ? `<ul class="cv-experience__achievements">${job.achievements.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
+    const achievements = L(job.achievements, lang);
+    const achievementsHtml = achievements && achievements.length
+      ? `<ul class="cv-experience__achievements">${achievements.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
       : '';
     const technologiesHtml = job.technologies && job.technologies.length
       ? generateInlineList(`${t.cv.technologies}: `, job.technologies, 'var(--color-medium)', 'var(--color-accent)')
       : '';
-    const dateRange = `${formatDate(job.startDate)} \u2013 ${job.endDate ? formatDate(job.endDate) : t.cv.present}`;
+    const dateRange = `${formatDate(job.startDate, lang)} \u2013 ${job.endDate ? formatDate(job.endDate, lang) : t.cv.present}`;
 
     return `
       <div class="cv-experience-item">
-        <div class="cv-experience__role">${escapeHtml(job.role)}</div>
+        <div class="cv-experience__role">${escapeHtml(L(job.role, lang))}</div>
         <div class="cv-experience__meta">
-          <span>${escapeHtml(job.company)}</span>
+          <span>${escapeHtml(L(job.company, lang))}</span>
           <span>\u2022</span>
-          <span>${escapeHtml(job.location)}</span>
+          <span>${escapeHtml(L(job.location, lang))}</span>
           <span class="cv-experience__date">${dateRange}</span>
         </div>
-        <p class="cv-experience__description">${escapeHtml(job.description)}</p>
+        <p class="cv-experience__description">${escapeHtml(L(job.description, lang))}</p>
         ${achievementsHtml}
         ${technologiesHtml}
       </div>
     `;
   }).join('');
 
-  // Education
+  // Education (rendered only when real, verifiable entries exist)
   const educationHtml = data.education.map(edu => {
-    const dateRange = `${formatDate(edu.startDate)} \u2013 ${edu.endDate ? formatDate(edu.endDate) : t.cv.present}`;
-    const descHtml = edu.description ? `<p class="cv-education__description">${escapeHtml(edu.description)}</p>` : '';
+    const dateRange = `${formatDate(edu.startDate, lang)} \u2013 ${edu.endDate ? formatDate(edu.endDate, lang) : t.cv.present}`;
+    const descHtml = edu.description ? `<p class="cv-education__description">${escapeHtml(L(edu.description, lang))}</p>` : '';
     return `
       <div class="cv-education-item">
-        <div class="cv-education__degree">${escapeHtml(edu.degree)} in ${escapeHtml(edu.field)}</div>
+        <div class="cv-education__degree">${escapeHtml(L(edu.degree, lang))} ${escapeHtml(t.cv.degreeConnector)} ${escapeHtml(L(edu.field, lang))}</div>
         <div class="cv-education__meta">
-          <span>${escapeHtml(edu.institution)}</span>
+          <span>${escapeHtml(L(edu.institution, lang))}</span>
           <span>\u2022</span>
-          <span>${escapeHtml(edu.location)}</span>
+          <span>${escapeHtml(L(edu.location, lang))}</span>
           <span class="cv-education__date">${dateRange}</span>
         </div>
         ${descHtml}
@@ -312,10 +301,10 @@ function generateCVHtml(data, t, lang) {
 
   // Skills
   const skillsHtml = data.skills.map(category => {
-    const skillNames = category.skills.map(s => s.name);
+    const skillNames = category.skills.map(s => L(s.name, lang));
     return `
       <div class="cv-skills-category">
-        <div class="cv-skills-category__title">${escapeHtml(category.category)}</div>
+        <div class="cv-skills-category__title">${escapeHtml(L(category.category, lang))}</div>
         ${generateInlineList('', skillNames, 'var(--color-dark)', 'var(--color-dark)', 'cv-inline-list__item--dark')}
       </div>
     `;
@@ -326,26 +315,42 @@ function generateCVHtml(data, t, lang) {
   const projectsHtml = featuredProjects.map(project => `
     <div class="cv-project">
       <div class="cv-project__name">${escapeHtml(project.name)}</div>
-      <div class="cv-project__tagline">${escapeHtml(project.tagline)}</div>
-      <p class="cv-project__description">${escapeHtml(project.description)}</p>
+      <div class="cv-project__tagline">${escapeHtml(L(project.tagline, lang))}</div>
+      <p class="cv-project__description">${escapeHtml(L(project.description, lang))}</p>
       ${generateInlineList(`${t.cv.technologies}: `, project.techStack, 'var(--color-medium)', 'var(--color-accent)')}
     </div>
   `).join('');
 
   // Languages
-  const languagesHtml = data.languages.map(l => `${escapeHtml(l.name)} (${escapeHtml(l.level)})`).join(', ');
+  const languagesHtml = data.languages.map(l => `${escapeHtml(L(l.name, lang))} (${escapeHtml(L(l.level, lang))})`).join(', ');
 
-  // Certifications
+  // Certifications (rendered only when verifiable credentials exist)
   const certificationsHtml = data.certifications.map(cert => `
     <div class="cv-certification-item">
       <div class="cv-certification__name">${escapeHtml(cert.name)}</div>
-      <div class="cv-certification__meta">${escapeHtml(cert.issuer)} \u2022 ${formatDate(cert.date)}</div>
+      <div class="cv-certification__meta">${escapeHtml(cert.issuer)} \u2022 ${formatDate(cert.date, lang)}</div>
     </div>
   `).join('');
 
   // Footer
-  const footerDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const footerDate = new Date().toLocaleDateString(lang === 'uk' ? 'uk-UA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const footerText = `${t.cv.generatedOn} ${footerDate} \u2022 ${name} \u2022 ${data.personalInfo.email}`;
+
+  const educationSection = data.education.length
+    ? `
+    <section class="cv-section">
+      <h2 class="cv-section-title">${t.cv.education}</h2>
+      ${educationHtml}
+    </section>`
+    : '';
+
+  const certificationsSection = data.certifications.length
+    ? `
+    <section class="cv-section">
+      <h2 class="cv-section-title">${t.cv.certifications}</h2>
+      ${certificationsHtml}
+    </section>`
+    : '';
 
   return `
     <header class="cv-header">
@@ -357,18 +362,14 @@ function generateCVHtml(data, t, lang) {
 
     <section class="cv-section">
       <h2 class="cv-section-title">${t.cv.professionalSummary}</h2>
-      <p>${escapeHtml(data.summary)}</p>
+      <p>${escapeHtml(L(data.summary, lang))}</p>
     </section>
 
     <section class="cv-section">
       <h2 class="cv-section-title">${t.cv.professionalExperience}</h2>
       ${experienceHtml}
     </section>
-
-    <section class="cv-section">
-      <h2 class="cv-section-title">${t.cv.education}</h2>
-      ${educationHtml}
-    </section>
+    ${educationSection}
 
     <section class="cv-section">
       <h2 class="cv-section-title">${t.cv.technicalSkills}</h2>
@@ -384,11 +385,7 @@ function generateCVHtml(data, t, lang) {
       <h2 class="cv-section-title">${t.cv.languages}</h2>
       <p>${languagesHtml}</p>
     </section>
-
-    <section class="cv-section">
-      <h2 class="cv-section-title">${t.cv.certifications}</h2>
-      ${certificationsHtml}
-    </section>
+    ${certificationsSection}
 
     <footer class="cv-footer">
       ${footerText}

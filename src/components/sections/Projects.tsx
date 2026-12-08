@@ -364,14 +364,14 @@ export function Projects() {
                     </ul>
                   </div>
 
-                  {selectedProject.links.length > 0 && (
-                    <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
-                      <span className="font-mono text-xs text-text-light">
-                        {formatMonthYear(selectedProject.startDate, locale)} –{' '}
-                        {selectedProject.endDate
-                          ? formatMonthYear(selectedProject.endDate, locale)
-                          : t.projects.present}
-                      </span>
+                  <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
+                    <span className="font-mono text-xs text-text-light">
+                      {formatMonthYear(selectedProject.startDate, locale)} –{' '}
+                      {selectedProject.endDate
+                        ? formatMonthYear(selectedProject.endDate, locale)
+                        : t.projects.present}
+                    </span>
+                    {selectedProject.links.length > 0 && (
                       <div className="flex flex-wrap gap-3">
                         {selectedProject.links.map((link) => (
                           <a
@@ -393,8 +393,8 @@ export function Projects() {
                           </a>
                         ))}
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>
