@@ -101,3 +101,24 @@ test('all icons referenced by site.webmanifest exist with matching PNG dimension
     assert.equal(buf.readUInt32BE(20), h, `${icon.src} height must be ${h}`);
   }
 });
+
+test('og-image.jpg is a real JPEG, not an SVG payload (social crawlers reject SVG)', () => {
+  const buf = readFileSync(join(publicDir, 'assets', 'og-image.jpg'));
+  assert.deepEqual([...buf.subarray(0, 3)], [255, 216, 255], 'og-image.jpg must start with the JPEG SOI marker');
+  assert.ok(!buf.subarray(0, 64).toString('latin1').includes('<svg'), 'og-image.jpg must not contain SVG markup');
+  // Parse SOF0 marker to confirm declared dimensions match the og:image:width/height meta.
+  let i = 2;
+  let sof = null;
+  while (i < buf.length - 9) {
+    if (buf[i] !== 255) break;
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      sof = { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+      break;
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  assert.ok(sof, 'og-image.jpg must contain a JPEG SOF marker');
+  assert.equal(sof.w, 1200);
+  assert.equal(sof.h, 630);
+});
