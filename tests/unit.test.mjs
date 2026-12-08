@@ -86,3 +86,18 @@ test('HTML entry points reference the apple-touch-icon', () => {
     );
   }
 });
+
+test('all icons referenced by site.webmanifest exist with matching PNG dimensions', () => {
+  const manifest = JSON.parse(readFileSync(join(publicDir, 'site.webmanifest'), 'utf-8'));
+  const pngIcons = manifest.icons.filter((icon) => icon.type === 'image/png');
+  assert.ok(pngIcons.length >= 3, 'manifest should reference 192, 512 and 512-maskable PNG icons');
+  for (const icon of pngIcons) {
+    const path = join(publicDir, icon.src);
+    assert.ok(existsSync(path), `manifest icon missing on disk: ${icon.src}`);
+    const buf = readFileSync(path);
+    assert.deepEqual([...buf.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${icon.src} is not a valid PNG`);
+    const [w, h] = icon.sizes.split('x').map(Number);
+    assert.equal(buf.readUInt32BE(16), w, `${icon.src} width must be ${w}`);
+    assert.equal(buf.readUInt32BE(20), h, `${icon.src} height must be ${h}`);
+  }
+});

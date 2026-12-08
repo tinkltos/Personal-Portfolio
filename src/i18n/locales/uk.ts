@@ -78,6 +78,7 @@ export const uk = {
     location: 'Локація',
     availability: 'Доступність',
     languages: 'Мови',
+    portraitAlt: 'Тарас Литвинський за роботою',
     communication: 'Комунікація',
     capabilitiesManifest: 'capabilities.manifest',
     domains: 'напрямів',

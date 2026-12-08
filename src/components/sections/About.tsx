@@ -35,7 +35,21 @@ export function About() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="lg:col-span-7 space-y-6 min-w-0"
           >
-            <p className="text-lg text-text leading-relaxed font-normal">{cvSummary}</p>
+            {/* Personal portrait — editorial row with the lead paragraph; monochrome to match the cool dark palette */}
+            <div className="lg:flex lg:items-start lg:gap-8">
+              <figure className="mx-auto mb-2 w-full max-w-[240px] shrink-0 lg:order-2 lg:mx-0 lg:mb-0 lg:w-64">
+                <img
+                  src="/assets/taras-portrait.jpg"
+                  alt={t.about.portraitAlt}
+                  width={640}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-square object-cover rounded-2xl border border-border [filter:grayscale(1)_contrast(1.05)]"
+                />
+              </figure>
+              <p className="text-lg text-text leading-relaxed font-normal min-w-0">{cvSummary}</p>
+            </div>
             <p className="text-base text-text-muted leading-relaxed">{t.about.description1}</p>
             <p className="text-base text-text-muted leading-relaxed">{t.about.description2}</p>
 

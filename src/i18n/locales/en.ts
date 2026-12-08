@@ -78,6 +78,7 @@ export const en = {
     location: 'Location',
     availability: 'Availability',
     languages: 'Languages',
+    portraitAlt: 'Taras Lytvynskyi at work',
     communication: 'Communication',
     capabilitiesManifest: 'capabilities.manifest',
     domains: 'domains',

@@ -1,0 +1,23 @@
+# Security headers for Cloudflare Pages (applied to all paths, copied to dist/_headers).
+#
+# CSP notes:
+# - script-src: 'self' + official Telegram WebApp SDK origin (loaded dynamically
+#   by /telegram-sdk-loader.js only for Mini App launches). No 'unsafe-inline'
+#   needed: the former inline loader script was moved to a static file.
+# - style-src: 'unsafe-inline' is required because framer-motion writes inline
+#   style attributes (transform/opacity animations). Google Fonts stylesheet
+#   origin is allowed for the Inter/JetBrains Mono <link>.
+# - font-src: fonts.gstatic.com serves the font files referenced by Google CSS.
+# - img-src: 'self' only — all page images are local /assets files
+#   (verified: no data: URIs or external image hosts in src/).
+# - frame-ancestors: 'self' + https://web.telegram.org — Telegram Web embeds
+#   Mini Apps in an iframe on that origin. X-Frame-Options is intentionally
+#   omitted: it cannot express an allowlist and is ignored when
+#   frame-ancestors is present anyway.
+# - form-action: contact form builds mailto: links; no other form targets.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'self'; frame-ancestors 'self' https://web.telegram.org; base-uri 'self'; form-action 'self' mailto:; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), accelerometer=(), gyroscope=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

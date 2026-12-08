@@ -107,24 +107,7 @@
     </script>
 
     <!-- Telegram WebApp SDK (loaded only for Mini App launches) -->
-    <script>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var isMiniAppLaunch = params.has('tgWebAppData') || params.has('tgWebAppVersion');
-        if (isMiniAppLaunch) {
-          var script = document.createElement('script');
-          script.src = 'https://telegram.org/js/telegram-web-app.js';
-          script.async = true;
-          script.onload = function () {
-            if (window.Telegram?.WebApp) {
-              window.Telegram.WebApp.ready();
-              window.Telegram.WebApp.expand();
-            }
-          };
-          document.head.appendChild(script);
-        }
-      })();
-    </script>
+    <script src="/telegram-sdk-loader.js"></script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
