@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react';
-import { generateCV } from '../utils/generateCV';
 
 export function useCV() {
   const [generating, setGenerating] = useState(false);
@@ -10,8 +9,11 @@ export function useCV() {
     setError(null);
 
     try {
-      const pdfBytes = await generateCV();
-      const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+      const response = await fetch('/cv.pdf');
+      if (!response.ok) {
+        throw new Error('Failed to fetch CV');
+      }
+      const blob = await response.blob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -21,8 +23,8 @@ export function useCV() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch (err) {
-      setError('Failed to generate CV. Please try again.');
-      console.error('CV generation error:', err);
+      setError('Failed to download CV. Please try again.');
+      console.error('CV download error:', err);
     } finally {
       setGenerating(false);
     }

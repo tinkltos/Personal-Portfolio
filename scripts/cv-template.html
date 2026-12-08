@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taras Lytvynskyi - CV</title>
+  <style>
+    /* ========================================
+       CSS Custom Properties - A4 Print Design
+       ======================================== */
+    :root {
+      --color-dark: #1f2128;
+      --color-medium: #59616b;
+      --color-light: #8c949e;
+      --color-accent: #2648a6;
+      --color-accent-light: #e6edfa;
+      --color-border: #d9dee6;
+      --color-white: #ffffff;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+      --fs-name: 24pt;
+      --fs-headline: 12pt;
+      --fs-subtitle: 9.5pt;
+      --fs-section: 10pt;
+      --fs-body: 9pt;
+      --fs-meta: 8pt;
+      --fs-tech: 8pt;
+      --fs-footer: 7pt;
+
+      --lh-body: 1.5;
+      --lh-tight: 1.4;
+      --lh-relaxed: 1.6;
+
+      --gap-xs: 2px;
+      --gap-sm: 4px;
+      --gap-md: 8px;
+      --gap-lg: 12px;
+      --gap-xl: 16px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: auto;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-dark);
+      background: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ========================================
+       Layout Container
+       ======================================== */
+    .cv-document {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+    }
+
+    /* ========================================
+       Section Titles
+       ======================================== */
+    .cv-section-title {
+      font-size: var(--fs-section);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--gap-xs);
+      padding-bottom: var(--gap-xs);
+      border-bottom: 1px solid var(--color-border);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* ========================================
+       Lists
+       ======================================== */
+    .cv-document ul {
+      list-style-type: disc;
+      padding-left: 18px;
+      margin: var(--gap-sm) 0;
+    }
+
+    .cv-document li {
+      display: list-item;
+      padding-left: 2px;
+      margin-bottom: var(--gap-sm);
+      line-height: var(--lh-relaxed);
+      font-size: var(--fs-body);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cv-document li::marker {
+      font-size: 0.85em;
+      color: var(--color-accent);
+    }
+
+    /* ========================================
+       Inline Technology/Skill Lists
+       ======================================== */
+    .cv-inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--gap-xs) var(--gap-md);
+      margin-bottom: var(--gap-sm);
+      line-height: var(--lh-tight);
+    }
+
+    .cv-inline-list__label {
+      font-weight: 600;
+      font-size: var(--fs-tech);
+      color: var(--color-medium);
+      flex-shrink: 0;
+      margin-right: var(--gap-xs);
+    }
+
+    .cv-inline-list__items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--gap-xs) var(--gap-md);
+      font-size: var(--fs-tech);
+    }
+
+    .cv-inline-list__item {
+      color: var(--color-accent);
+      white-space: nowrap;
+    }
+
+    .cv-inline-list__item--dark {
+      color: var(--color-dark);
+    }
+
+    .cv-inline-list__item--medium {
+      color: var(--color-medium);
+    }
+
+    /* ========================================
+       Experience Items
+       ======================================== */
+    .cv-experience-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: var(--gap-xl);
+    }
+
+    .cv-experience-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-experience__role {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-experience__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--gap-md);
+      font-size: var(--fs-meta);
+      color: var(--color-medium);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-experience__date {
+      color: var(--color-light);
+      font-size: var(--fs-meta);
+    }
+
+    .cv-experience__description {
+      font-size: var(--fs-body);
+      line-height: var(--lh-relaxed);
+      color: var(--color-dark);
+      margin-bottom: var(--gap-md);
+    }
+
+    .cv-experience__achievements {
+      margin-bottom: var(--gap-md);
+    }
+
+    /* ========================================
+       Header
+       ======================================== */
+    .cv-header {
+      margin-bottom: var(--gap-xl);
+    }
+
+    .cv-header__name {
+      font-size: var(--fs-name);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-header__headline {
+      font-size: var(--fs-headline);
+      font-weight: 400;
+      color: var(--color-accent);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-header__subtitle {
+      font-size: var(--fs-subtitle);
+      color: var(--color-medium);
+      line-height: var(--lh-relaxed);
+      max-width: 100%;
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-header__contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-xl);
+      font-size: var(--fs-meta);
+      color: var(--color-light);
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-header__contact {
+      white-space: nowrap;
+    }
+
+    /* ========================================
+       Education
+       ======================================== */
+    .cv-education-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-education-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-education__degree {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-education__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--gap-md);
+      font-size: var(--fs-meta);
+      color: var(--color-medium);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-education__date {
+      color: var(--color-light);
+      font-size: var(--fs-meta);
+    }
+
+    .cv-education__description {
+      font-size: var(--fs-body);
+      line-height: var(--lh-relaxed);
+      color: var(--color-dark);
+      margin-top: var(--gap-sm);
+    }
+
+    /* ========================================
+       Skills Categories
+       ======================================== */
+    .cv-skills-category {
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-skills-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-skills-category__title {
+      font-size: var(--fs-section);
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-sm);
+    }
+
+    /* ========================================
+       Projects
+       ======================================== */
+    .cv-project {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-project:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-project__name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-project__tagline {
+      font-size: var(--fs-body);
+      color: var(--color-accent);
+      margin-bottom: var(--gap-sm);
+    }
+
+    .cv-project__description {
+      font-size: var(--fs-body);
+      line-height: var(--lh-relaxed);
+      color: var(--color-dark);
+      margin-bottom: var(--gap-sm);
+    }
+
+    /* ========================================
+       Languages & Certifications
+       ======================================== */
+    .cv-languages,
+    .cv-certifications {
+      margin-bottom: var(--gap-lg);
+    }
+
+    .cv-certification-item {
+      margin-bottom: var(--gap-md);
+    }
+
+    .cv-certification-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-certification__name {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--gap-xs);
+    }
+
+    .cv-certification__meta {
+      font-size: var(--fs-meta);
+      color: var(--color-medium);
+    }
+
+    /* ========================================
+       Footer
+       ======================================== */
+    .cv-footer {
+      margin-top: var(--gap-xl);
+      padding-top: var(--gap-md);
+      border-top: 0.5px solid var(--color-border);
+      font-size: var(--fs-footer);
+      color: var(--color-light);
+      text-align: left;
+    }
+
+    /* ========================================
+       Print-only adjustments
+       ======================================== */
+    @media print {
+      .cv-document {
+        width: 100%;
+      }
+
+      /* Ensure no content is cut off */
+      .cv-experience-item,
+      .cv-education-item,
+      .cv-skills-category,
+      .cv-project,
+      .cv-certification-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .cv-section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      /* Prevent orphans/widows */
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+    }
+
+    /* ========================================
+       Screen preview (for debugging)
+       ======================================== */
+    @media screen {
+      body {
+        padding: 40px;
+        background: #f5f5f5;
+      }
+
+      .cv-document {
+        max-width: 210mm;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        padding: 15mm 16mm;
+        min-height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-document" id="cv-document">
+    <!-- Content will be injected by JavaScript -->
+  </div>
+
+  <script>
+    // CV Data - will be injected at build time
+    const CV_DATA = window.CV_DATA || {};
+  </script>
+</body>
+</html>
