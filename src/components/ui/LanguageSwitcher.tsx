@@ -74,14 +74,15 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
         >
           <Globe className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{currentLang.label}</span>
-          <motion.svg
+          <motion.div
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.2 }}
-            className="w-3.5 h-3.5 text-text-muted"
+            className="w-3.5 h-3.5 text-text-muted flex items-center justify-center"
             aria-hidden="true"
+            style={{ transformOrigin: 'center center' }}
           >
-            <ChevronDown />
-          </motion.svg>
+            <ChevronDown className="w-3.5 h-3.5" />
+          </motion.div>
         </button>
 
         <AnimatePresence>
@@ -151,14 +152,15 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
       >
         <Globe className="w-3.5 h-3.5" aria-hidden="true" />
         <span>{currentLang.label}</span>
-        <motion.svg
+        <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className="w-3.5 h-3.5 text-text-muted"
+          className="w-3.5 h-3.5 text-text-muted flex items-center justify-center"
           aria-hidden="true"
+          style={{ transformOrigin: 'center center' }}
         >
-          <ChevronDown />
-        </motion.svg>
+          <ChevronDown className="w-3.5 h-3.5" />
+        </motion.div>
       </button>
 
       <AnimatePresence>
@@ -170,7 +172,7 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
             transition={{ duration: 0.15 }}
             ref={dropdownRef}
             className={cn(
-              'absolute right-0 top-full mt-1.5 w-40 rounded-xl bg-[#0e1015] border border-white/10 py-1.5 shadow-xl overflow-hidden z-50',
+              'absolute right-0 top-full mt-1.5 w-40 rounded-xl bg-[#0e1015] border border-white/10 py-1.5 shadow-xl overflow-hidden z-[60]',
               variant === 'mobile' && 'left-0 right-auto w-full'
             )}
             role="listbox"

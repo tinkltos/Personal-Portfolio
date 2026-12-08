@@ -92,7 +92,7 @@ export function Header() {
       role="banner"
     >
       <nav className="container" aria-label="Main navigation">
-        <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
+        <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4 overflow-visible">
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
