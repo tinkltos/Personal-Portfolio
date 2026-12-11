@@ -124,7 +124,7 @@ export const projectsLocalized: Record<'uk' | 'en', Project[]> = {
         },
       ],
       links: [
-        { type: 'demo', url: 'https://t.me/nutribot', label: 'Спробувати бота' },
+        { type: 'demo', url: 'https://t.me/Nutri_ukraine_Bot', label: 'Спробувати бота' },
       ],
       startDate: '2024-01',
       endDate: '2024-06',
