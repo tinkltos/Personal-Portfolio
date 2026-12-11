@@ -10,6 +10,7 @@ import { Experience } from './components/sections/Experience';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { Background } from './components/ui/Background';
+import { Preloader } from './components/ui/Preloader';
 import { I18nProvider, useTranslation, DEFAULT_LOCALE, type Locale } from './i18n';
 import { initTelegram } from './utils/telegram';
 import './App.css';
@@ -150,6 +151,7 @@ function AppContent({ isUnknownRoute }: AppContentProps) {
       <a href="#main-content" className="skip-link">
         {t.common.skipToContent}
       </a>
+      <Preloader />
       <Background />
       <Header />
       <main id="main-content" role="main" className="relative z-10 flex-1">

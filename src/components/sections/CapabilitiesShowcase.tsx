@@ -79,7 +79,7 @@ export function CapabilitiesShowcase() {
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             className="block w-full"
             aria-label={t.showcase.videoLabel}
           />
