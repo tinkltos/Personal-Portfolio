@@ -220,6 +220,9 @@ export const uk = {
       fiverr: {
         title: 'Fiverr',
       },
+      telegram: {
+        title: 'Telegram',
+      },
     },
   },
 

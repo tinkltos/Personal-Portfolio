@@ -218,6 +218,9 @@ export const en = {
       fiverr: {
         title: 'Fiverr',
       },
+      telegram: {
+        title: 'Telegram',
+      },
     },
   },
 

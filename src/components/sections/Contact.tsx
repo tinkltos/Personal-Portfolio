@@ -19,7 +19,7 @@ import { useTranslation, type TranslationKeys } from '../../i18n';
 import { isTelegramMiniApp, telegramOpenLink } from '../../utils/telegram';
 
 type SubjectKey = 'project' | 'freelance' | 'collaboration' | 'job' | 'other';
-type ContactMethodId = 'email' | 'github' | 'linkedin' | 'fiverr';
+type ContactMethodId = 'email' | 'github' | 'linkedin' | 'fiverr' | 'telegram';
 
 interface FormErrors {
   name?: string;
@@ -350,6 +350,14 @@ export function Contact() {
       icon: Briefcase,
       external: true,
     },
+    {
+      id: 'telegram',
+      title: t.contact.methods.telegram.title,
+      subtitle: 't.me/tinkltos',
+      href: 'https://t.me/tinkltos',
+      icon: Send,
+      external: true,
+    }
   ];
 
   return (
