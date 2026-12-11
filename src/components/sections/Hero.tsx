@@ -64,14 +64,14 @@ export function Hero() {
       aria-labelledby="hero-title"
     >
       <div className="container flex-1 flex items-center">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid w-full lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: Primary Editorial Positioning */}
           <div className="lg:col-span-7 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-6"
+              className="mb-6 flex justify-center lg:justify-start"
             >
               <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono text-text-muted">
                 <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -89,7 +89,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold text-text tracking-[-0.035em] leading-[1.08] mb-5"
+              className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold text-text tracking-[-0.035em] leading-[1.08] mb-5 md:text-center lg:text-left"
             >
               {personalInfo.name}
             </motion.h1>
@@ -98,7 +98,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-lg sm:text-xl lg:text-[1.375rem] font-medium text-text/90 tracking-[-0.015em] mb-4"
+              className="text-lg sm:text-xl lg:text-[1.375rem] font-medium text-text/90 tracking-[-0.015em] mb-4 md:text-center lg:text-left"
             >
               {personalInfo.headline}
             </motion.p>
@@ -107,7 +107,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed mb-8"
+              className="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed mb-8 md:max-w-none md:text-center lg:max-w-xl lg:text-left"
             >
               {personalInfo.subtitle} {t.hero.subtitleExtra}
             </motion.p>
@@ -116,7 +116,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 mb-8"
+              className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 mb-8 md:justify-center lg:justify-start"
             >
               <Button
                 as="a"
@@ -127,7 +127,7 @@ export function Hero() {
                 }}
                 variant="primary"
                 size="md"
-                className="col-span-2 sm:w-auto"
+                className="sm:w-auto"
               >
                 <span>{t.hero.viewProjects}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-3"
+              className="flex items-center gap-3 md:justify-center lg:justify-start"
               aria-label={t.common.socialLinks}
             >
               {personalInfo.socialLinks.map((social) => (
@@ -244,7 +244,7 @@ export function Hero() {
                 id={activeTab === 'profile' ? 'hero-panel-profile' : 'hero-panel-runtime'}
                 role="tabpanel"
                 aria-labelledby={activeTab === 'profile' ? 'hero-tab-profile' : 'hero-tab-runtime'}
-                className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-[1.7] overflow-x-auto"
+                className="p-3 sm:p-5 font-mono text-[11px] sm:text-[13px] leading-[1.7] overflow-x-auto"
               >
                 {activeTab === 'profile' ? (
                   <pre className="text-text-muted">
@@ -364,12 +364,12 @@ export function Hero() {
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-300">{t.hero.copied}</span>
+                      <span className="hidden sm:inline text-emerald-300">{t.hero.copied}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
-                      <span>{t.hero.copyEmail}</span>
+                      <span className="hidden sm:inline">{t.hero.copyEmail}</span>
                     </>
                   )}
                 </button>
@@ -389,7 +389,7 @@ function CodeLine({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span className="flex">
       <span
-        className="select-none w-7 shrink-0 text-right pr-3 text-text-light/70"
+        className="select-none w-6 sm:w-7 shrink-0 text-right pr-2 sm:pr-3 text-text-light/70"
         aria-hidden="true"
       >
         {n}

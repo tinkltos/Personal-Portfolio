@@ -35,8 +35,8 @@ export function Footer() {
   return (
     <footer className="relative z-10 border-t border-border bg-bg-deep safe-bottom" role="contentinfo">
       <div className="container py-12 lg:py-16">
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-12">
-          <div className="md:col-span-5 space-y-4">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="md:col-span-2 lg:col-span-5 space-y-4 pt-4">
             <a
               href="#home"
               onClick={(e) => {
@@ -54,7 +54,7 @@ export function Footer() {
               </span>
             </a>
 
-            <p className="text-sm text-text-muted max-w-sm leading-relaxed">
+            <p className="text-sm text-text-muted leading-relaxed">
               {personalInfo.headline}. {personalInfo.subtitle}
             </p>
 
@@ -72,7 +72,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav className="md:col-span-3 space-y-3" aria-label={t.footer.navigation}>
+          <nav className="md:col-span-1 lg:col-span-3 space-y-3" aria-label={t.footer.navigation}>
             <h2 className="font-mono text-xs uppercase tracking-wider text-text-light">
               {t.footer.navigation}
             </h2>
@@ -94,7 +94,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-1 lg:col-span-4 space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-wider text-text-light">
               {t.footer.contact}
             </h2>

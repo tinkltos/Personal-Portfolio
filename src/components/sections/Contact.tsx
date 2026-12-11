@@ -410,12 +410,12 @@ export function Contact() {
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-300">{t.contact.copied}</span>
+                      <span className="hidden sm:inline text-emerald-300">{t.contact.copied}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
-                      <span>{t.contact.copy}</span>
+                      <span className="hidden sm:inline">{t.contact.copy}</span>
                     </>
                   )}
                 </button>
