@@ -38,9 +38,19 @@ export const en = {
     },
   },
 
+  // Capabilities showcase (video section)
+  showcase: {
+    kicker: '01 / Capabilities',
+    title: 'Engineering from concept to product.',
+    subtitle:
+      'A cinematic reel: full stack systems, AI automation and production delivery.',
+    videoLabel:
+      'Cinematic showcase: engineering ideas, building systems, intelligence in motion, from concept to reality.',
+  },
+
   // About
   about: {
-    kicker: '01 / About',
+    kicker: '02 / About',
     title: 'Engineering products end to end.',
     subtitle:
       'From system design and database modeling to refined user interfaces and production deployment.',
@@ -87,7 +97,7 @@ export const en = {
 
   // Projects
   projects: {
-    kicker: '02 / Selected Work',
+    kicker: '03 / Selected Work',
     title: 'Featured Projects',
     subtitle:
       'Production web applications, custom CRM platforms, and AI-powered tools built from architecture to release.',
@@ -114,7 +124,7 @@ export const en = {
 
   // Expertise
   expertise: {
-    kicker: '03 / Technical Stack',
+    kicker: '04 / Technical Stack',
     title: 'Technical Expertise',
     subtitle:
       'Core languages, frameworks, and infrastructure tools I use daily to ship production software.',
@@ -145,7 +155,7 @@ export const en = {
 
   // Experience
   experience: {
-    kicker: '04 / Career',
+    kicker: '05 / Career',
     title: 'Experience & Education',
     subtitle:
       'Progression across frontend interfaces, backend systems, and AI automation products.',
@@ -158,7 +168,7 @@ export const en = {
 
   // Contact
   contact: {
-    kicker: '05 / Get In Touch',
+    kicker: '06 / Get In Touch',
     title: "Let's build something together.",
     subtitle:
       'Available for full-stack product engineering, backend systems, and AI automation projects.',

@@ -27,3 +27,6 @@ playwright-report/
 *.njsproj
 *.sln
 *.sw?
+
+# Video showcase (Remotion) source — local only (contains .env with API keys)
+remotion/

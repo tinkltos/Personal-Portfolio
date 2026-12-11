@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from 'react';
 import { MotionConfig, AnimatePresence } from 'framer-motion';
 import { Header } from './components/sections/Header';
 import { Hero } from './components/sections/Hero';
+import { CapabilitiesShowcase } from './components/sections/CapabilitiesShowcase';
 import { About } from './components/sections/About';
 import { Projects } from './components/sections/Projects';
 import { Expertise } from './components/sections/Expertise';
@@ -153,6 +154,7 @@ function AppContent({ isUnknownRoute }: AppContentProps) {
       <Header />
       <main id="main-content" role="main" className="relative z-10 flex-1">
         <Hero />
+        <CapabilitiesShowcase />
         <About />
         <Projects />
         <Expertise />
